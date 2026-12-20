@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>庇CADソフト アンケート</title>
+<style>
+  :root {
+    --ink: #1f2a37; --sub: #5b6b7c; --line: #dbe2ea;
+    --accent: #1a6dd4; --accent-soft: #e8f1fd; --bg: #f4f6f9;
+    --card: #ffffff; --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #163a5f, #1a6dd4);
+    color: #fff; padding: 28px 20px 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+  header p { margin: 0; font-size: 13px; opacity: .92; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 14px 60px; }
+  .intro {
+    background: #fff8e6; border: 1px solid #f0dfae; border-radius: var(--radius);
+    padding: 14px 16px; font-size: 14px; margin-bottom: 20px;
+  }
+  .qcard {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(20,40,70,.08);
+    padding: 20px 16px; margin-bottom: 18px;
+  }
+  .qtag {
+    display: inline-block; background: var(--accent); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .qtag.important { background: #d43a1a; }
+  .qtext { font-size: 16px; font-weight: 700; margin: 0 0 10px; line-height: 1.55; }
+  .qwhy {
+    font-size: 12.5px; color: var(--sub);
+    border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 14px;
+  }
+  figure { margin: 0 0 14px; text-align: center; }
+  figure svg, table.cmp svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: 11.5px; color: var(--sub); margin-top: 6px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    border: 2px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; margin-bottom: 10px; cursor: pointer;
+    font-size: 15px; transition: border-color .15s, background .15s;
+    min-height: 48px;
+  }
+  .opt input { margin-top: 4px; transform: scale(1.35); flex-shrink: 0; }
+  .opt.selected, .opt:has(input:checked) {
+    border-color: var(--accent); background: var(--accent-soft);
+  }
+  .opt small { display: block; color: var(--sub); font-size: 12px; margin-top: 2px; }
+  textarea, input[type=text], input[type=number] {
+    width: 100%; border: 2px solid var(--line); border-radius: 10px;
+    padding: 11px 12px; font-size: 16px; font-family: inherit; margin-top: 4px;
+  }
+  textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 76px; resize: vertical; }
+  .sublabel { font-size: 13px; font-weight: 600; color: var(--sub); margin: 14px 0 6px; }
+  .rowflex { display: flex; gap: 10px; align-items: center; }
+  .rowflex input[type=number] { width: 110px; }
+  .rowflex span { font-size: 15px; }
+  .submitbtn {
+    width: 100%; padding: 17px; font-size: 18px; font-weight: 700;
+    color: #fff; background: var(--accent); border: none; border-radius: 14px;
+    cursor: pointer; margin-top: 8px; box-shadow: 0 2px 8px rgba(26,109,212,.35);
+  }
+  .submitbtn:active { transform: scale(.98); }
+  .skipnote { text-align: center; font-size: 12px; color: var(--sub); margin-top: 12px; }
+  .sectionhead {
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    margin: 26px 4px 10px; letter-spacing: .04em;
+  }
+  #thanks { display: none; text-align: center; padding: 60px 20px; }
+  #thanks .big { font-size: 44px; margin-bottom: 14px; }
+  #thanks h2 { font-size: 19px; }
+  #thanks p { font-size: 14px; color: var(--sub); }
+  .err { color: #d43a1a; font-size: 13px; display: none; text-align: center; margin-top: 10px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; table-layout: fixed; }
+  table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 7px 8px; text-align: center; }
+  table.cmp th { background: #f0f4f9; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>庇の図面を自動で作るソフト<br>開発アンケート</h1>
+  <p>前田さんの息子さんが開発中のソフトを、実際の仕事に合う形にするための質問です。所用時間: 5〜10分</p>
+</header>
+<main>
+  <div class="intro">
+    分からない質問は「分からない」を選んで大丈夫です。<br>
+    全部に無理に答えなくても、分かるところだけ送ってもらえれば助かります。
+  </div>
+
+  <form id="survey">
+
+  <!-- ================= R1 ================= -->
+  <div class="sectionhead">■ 調整プレートとボルト位置について(一番大事)</div>
+
+  <div class="qcard" id="q-r1">
+    <span class="qtag important">R1</span>
+    <p class="qtext">パネルの実際の幅(ロットごとのズレ)は、図面を描く時点で分かっていますか?</p>
+    <p class="qwhy">なぜ聞くか: ズレが事前に分かるならソフトの計算に入れられます。現場で調整するなら、図面には公称寸法だけ書く形になります。</p>
+    <figure>
+      <svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="55" width="520" height="30" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <g stroke="#1a6dd4" stroke-width="1">
+          <line x1="130" y1="55" x2="130" y2="85"/><line x1="240" y1="55" x2="240" y2="85"/>
+          <line x1="350" y1="55" x2="350" y2="85"/><line x1="460" y1="55" x2="460" y2="85"/>
+        </g>
+        <text x="75" y="75" font-size="13" text-anchor="middle" fill="#1f2a37">パネル</text>
+        <text x="185" y="75" font-size="13" text-anchor="middle" fill="#1f2a37">パネル</text>
+        <text x="295" y="75" font-size="13" text-anchor="middle" fill="#1f2a37">パネル</text>
+        <text x="405" y="75" font-size="13" text-anchor="middle" fill="#1f2a37">パネル</text>
+        <text x="505" y="75" font-size="13" text-anchor="middle" fill="#1f2a37">…</text>
+        <g fill="#d43a1a">
+          <circle cx="45" cy="110" r="4"/><circle cx="155" cy="110" r="4"/>
+          <circle cx="265" cy="110" r="4"/><circle cx="375" cy="110" r="4"/><circle cx="485" cy="110" r="4"/>
+        </g>
+        <text x="280" y="135" font-size="11.5" text-anchor="middle" fill="#d43a1a">ボルトの位置は199.7mmピッチできまる</text>
+        <text x="280" y="42" font-size="11.5" text-anchor="middle" fill="#5b6b7c">パネルの幅はロットごとに少しずつ違う(0.3mm程度)</text>
+      </svg>
+      <figcaption>パネルの幅がバラついても、図面を描く時点でその量が分かるのか?という質問です</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="r1" value="発注時に実寸が分かる(アルフィンから連絡)"><span>発注のときに実寸が分かる<small>アルフィンから連絡がある等</small></span></label>
+    <label class="opt"><input type="radio" name="r1" value="現場で測って調整する"><span>現場で測って調整する</span></label>
+    <label class="opt"><input type="radio" name="r1" value="その他・分からない"><span>その他・分からない</span></label>
+    <p class="sublabel">補足があれば(なくてもOK)</p>
+    <textarea name="r1_note" placeholder="例: 納品書に実寸が書いてある 等"></textarea>
+  </div>
+
+  <!-- ================= R2 ================= -->
+  <div class="qcard" id="q-r2">
+    <span class="qtag important">R2</span>
+    <p class="qtext">ボルトの位置は、パネル幅のズレに関係なく「レール基準」で決まりますか?それともパネルの実寸に合わせて変えますか?</p>
+    <p class="qwhy">なぜ聞くか: ソフトの計算の核心です。今は「レール基準で固定」のつもりで作っています。</p>
+    <figure>
+      <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a6dd4">A. レール基準で固定</text>
+        <rect x="40" y="28" width="200" height="18" fill="#dde6f0" stroke="#48627e" stroke-width="1.2"/>
+        <g fill="#d43a1a">
+          <circle cx="60" cy="37" r="3.5"/><circle cx="110" cy="37" r="3.5"/>
+          <circle cx="160" cy="37" r="3.5"/><circle cx="210" cy="37" r="3.5"/>
+        </g>
+        <g stroke="#48627e" stroke-width="1" stroke-dasharray="3,2">
+          <line x1="60" y1="60" x2="60" y2="52"/><line x1="110" y1="60" x2="110" y2="52"/>
+          <line x1="160" y1="60" x2="160" y2="52"/><line x1="210" y1="60" x2="210" y2="52"/>
+        </g>
+        <rect x="40" y="60" width="63" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <rect x="103" y="60" width="66" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <rect x="169" y="60" width="64" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <text x="140" y="100" font-size="10.5" text-anchor="middle" fill="#5b6b7c">パネルの幅がズレてもボルトは等間隔のまま</text>
+
+        <text x="420" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a6dd4">B. パネル実寸に連動</text>
+        <rect x="320" y="28" width="200" height="18" fill="#dde6f0" stroke="#48627e" stroke-width="1.2"/>
+        <g fill="#d43a1a">
+          <circle cx="340" cy="37" r="3.5"/><circle cx="393" cy="37" r="3.5"/>
+          <circle cx="449" cy="37" r="3.5"/><circle cx="501" cy="37" r="3.5"/>
+        </g>
+        <rect x="320" y="60" width="63" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <rect x="383" y="60" width="66" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <rect x="449" y="60" width="64" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
+        <text x="420" y="100" font-size="10.5" text-anchor="middle" fill="#5b6b7c">パネルの実寸に合わせてボルトもずれる</text>
+
+        <line x1="40" y1="130" x2="520" y2="130" stroke="#dbe2ea"/>
+        <text x="280" y="158" font-size="12" text-anchor="middle" fill="#1f2a37">どちらのやり方で図面を描いていますか?</text>
+        <text x="280" y="180" font-size="10.5" text-anchor="middle" fill="#5b6b7c">(赤い点 = ボルト、青い四角 = パネル、グレーの板 = 吊元レール)</text>
+      </svg>
+      <figcaption>ボルト位置の決め方が2通り考えられます。実際はどちらですか?</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="r2" value="A: レール基準で固定"><span><b>A</b> ― レール基準で固定<small>ズレに関係なく199.7mmピッチ</small></span></label>
+    <label class="opt"><input type="radio" name="r2" value="B: パネル実寸に連動"><span><b>B</b> ― パネルの実寸に合わせてボルト位置も変える</span></label>
+    <label class="opt"><input type="radio" name="r2" value="分からない"><span>分からない・どちらとも言えない</span></label>
+    <p class="sublabel">補足があれば(なくてもOK)</p>
+    <textarea name="r2_note"></textarea>
+  </div>
+
+  <!-- ================= R3 ================= -->
+  <div class="qcard" id="q-r3">
+    <span class="qtag important">R3</span>
+    <p class="qtext">調整プレートは図面に描きますか?描くなら位置と表現方法、入れる条件・幅の決め方を教えてください</p>
+    <p class="qwhy">なぜ聞くか: 図面に出るならソフトで描けるようにします。幅に決まりがあれば自動計算できます。</p>
+    <figure>
+      <svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="45" width="520" height="34" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <rect x="20" y="45" width="46" height="34" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
+        <text x="43" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">調整?</text>
+        <rect x="494" y="45" width="46" height="34" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
+        <text x="517" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">調整?</text>
+        <rect x="255" y="45" width="50" height="34" fill="#ffe8c8" stroke="#d48a1a" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="280" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">or 中央?</text>
+        <text x="280" y="30" font-size="11.5" text-anchor="middle" fill="#5b6b7c">オレンジ色 = 調整プレートの候補位置</text>
+        <text x="280" y="108" font-size="11.5" text-anchor="middle" fill="#5b6b7c">図面に描くなら、どこに入れますか? 幅はどう決めますか?</text>
+      </svg>
+      <figcaption>調整プレートのイメージ(累積ズレを吸収するための部材)</figcaption>
+    </figure>
+    <p class="sublabel">図面への描き方</p>
+    <label class="opt"><input type="radio" name="r3_draw" value="図面に描く"><span>図面に描く</span></label>
+    <label class="opt"><input type="radio" name="r3_draw" value="図面には描かない(施工上の注意だけ)"><span>図面には描かない<small>施工上の注意・現場対応だけ</small></span></label>
+    <label class="opt"><input type="radio" name="r3_draw" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">入れる場所・条件・幅の決め方(分かる範囲で)</p>
+    <textarea name="r3_note" placeholder="例: いつも端に入れる。幅は現場合わせ。〇mm以上のときだけ入れる 等"></textarea>
+  </div>
+
+  <!-- ================= R4 ================= -->
+  <div class="qcard" id="q-r4">
+    <span class="qtag">R4</span>
+    <p class="qtext">短い庇(4m以下)でも調整プレートを使いますか?</p>
+    <p class="qwhy">なぜ聞くか: 最初のソフトは4mまでの庇を対象に作っているので、その範囲で必要かどうか知りたいです。</p>
+    <label class="opt"><input type="radio" name="r4" value="短い庇でも使う"><span>短い庇(4m以下)でも使う</span></label>
+    <label class="opt"><input type="radio" name="r4" value="長い庇だけ使う"><span>長い庇だけ使う<small>何メートル以上か分かれば下に書いてください</small></span></label>
+    <label class="opt"><input type="radio" name="r4" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足(何m以上で使うか等)</p>
+    <textarea name="r4_note"></textarea>
+  </div>
+
+  <!-- ================= R5 ================= -->
+  <div class="sectionhead">■ 実際の仕事の範囲について</div>
+
+  <div class="qcard" id="q-r5">
+    <span class="qtag">R5</span>
+    <p class="qtext">全長4mを超える長い庇の案件はどのくらいありますか?</p>
+    <p class="qwhy">なぜ聞くか: アルフィンの公開データは4mまでしかありません。長い案件が多いと、ジョイントのルールも必要になります。</p>
+    <figure>
+      <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="240" height="26" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <text x="140" y="58" font-size="12" text-anchor="middle" fill="#1f2a37">4mまでの庇</text>
+        <rect x="20" y="78" width="520" height="26" fill="#fff3e0" stroke="#d48a1a" stroke-width="1.5"/>
+        <line x1="300" y1="78" x2="300" y2="104" stroke="#d48a1a" stroke-width="2" stroke-dasharray="4,3"/>
+        <line x1="430" y1="78" x2="430" y2="104" stroke="#d48a1a" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="280" y="96" font-size="12" text-anchor="middle" fill="#8a5a10">長い庇(破線 = ジョイントのつなぎ目)</text>
+        <text x="280" y="24" font-size="11.5" text-anchor="middle" fill="#5b6b7c">長い庇は何枚かを繋いで作る</text>
+      </svg>
+      <figcaption>「100枚使うと3cmズレる」= 20m級の案件もある、ということですね?</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="r5" value="ほとんどない"><span>ほとんどない</span></label>
+    <label class="opt"><input type="radio" name="r5" value="1〜2割くらい"><span>1〜2割くらい</span></label>
+    <label class="opt"><input type="radio" name="r5" value="3〜5割くらい"><span>3〜5割くらい</span></label>
+    <label class="opt"><input type="radio" name="r5" value="半分以上"><span>半分以上</span></label>
+    <p class="sublabel">長いときのジョイント(つなぎ)は図面にどう描いていますか?</p>
+    <textarea name="r5_note"></textarea>
+  </div>
+
+  <!-- ================= R6 ================= -->
+  <div class="qcard" id="q-r6">
+    <span class="qtag">R6</span>
+    <p class="qtext">「A/B/Cパターン」とは何ですか?</p>
+    <p class="qwhy">なぜ聞くか: 名前だけだと図面のどこが変わるか分からず、ソフトに組み込めません。代表の図面があればLINEで送ってください。</p>
+    <label class="opt"><input type="radio" name="r6" value="アルフィンの仕様"><span>アルフィンの仕様</span></label>
+    <label class="opt"><input type="radio" name="r6" value="会社独自の納まり"><span>会社独自の納まり</span></label>
+    <label class="opt"><input type="radio" name="r6" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">内容が分かれば教えてください</p>
+    <textarea name="r6_note" placeholder="例: 支持条件の違いでAは〇〇、Bは… 等"></textarea>
+  </div>
+
+  <!-- ================= R7 ================= -->
+  <div class="qcard" id="q-r7">
+    <span class="qtag">R7</span>
+    <p class="qtext">入隅・出隅(コーナー)は普通のAD2で扱いますか?</p>
+    <p class="qwhy">なぜ聞くか: コーナーがあると端部の寸法やボルト位置が変わる可能性があります。最初のソフトを「まっすぐな壁専用」にするかの判断材料です。</p>
+    <figure>
+      <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+        <text x="120" y="16" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a6dd4">入隅(いりすみ)</text>
+        <rect x="55" y="24" width="12" height="80" fill="#c8d2dd"/>
+        <rect x="67" y="92" width="95" height="12" fill="#c8d2dd"/>
+        <rect x="71" y="30" width="10" height="58" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1"/>
+        <rect x="81" y="82" width="76" height="10" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1"/>
+        <text x="112" y="55" font-size="10.5" fill="#1a6dd4">内側の角に沿ってL字に曲がる</text>
+
+        <text x="420" y="16" font-size="12" font-weight="bold" text-anchor="middle" fill="#d48a1a">出隅(でずみ)</text>
+        <rect x="350" y="24" width="12" height="80" fill="#c8d2dd"/>
+        <rect x="258" y="24" width="92" height="12" fill="#c8d2dd"/>
+        <rect x="364" y="40" width="10" height="60" fill="#fff3e0" stroke="#d48a1a" stroke-width="1"/>
+        <rect x="262" y="40" width="102" height="10" fill="#fff3e0" stroke="#d48a1a" stroke-width="1"/>
+        <text x="420" y="120" font-size="10.5" fill="#8a5a10">外側の角を回り込む</text>
+        <text x="280" y="128" font-size="9.5" text-anchor="middle" fill="#5b6b7c">グレー = 壁、色付き = 庇(平面から見たイメージ)</text></svg>
+    </figure>
+    <label class="opt"><input type="radio" name="r7" value="扱う"><span>扱う(コーナーの案件がある)</span></label>
+    <label class="opt"><input type="radio" name="r7" value="扱わない・ほとんどない"><span>扱わない・ほとんどない</span></label>
+    <label class="opt"><input type="radio" name="r7" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">扱う場合、図面のどこが変わりますか?</p>
+    <textarea name="r7_note"></textarea>
+  </div>
+
+  <!-- ================= R8 ================= -->
+  <div class="sectionhead">■ 納品の形と今の作業について</div>
+
+  <div class="qcard" id="q-r8">
+    <span class="qtag">R8</span>
+    <p class="qtext">お客さんに出す図面はどの形が多いですか?</p>
+    <p class="qwhy">なぜ聞くか: ソフトの出力の作りが根本から変わります。大事な分かれ道です。</p>
+    <table class="cmp">
+      <tr><th>A. 独立A3図面</th><th>B. 挿し込み用</th></tr>
+      <tr>
+        <td>
+          <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="8" width="170" height="115" fill="#fff" stroke="#48627e" stroke-width="2"/>
+            <rect x="22" y="15" width="156" height="101" fill="none" stroke="#48627e" stroke-width="0.8"/>
+            <line x1="35" y1="40" x2="165" y2="40" stroke="#1a6dd4" stroke-width="2"/>
+            <g fill="#d43a1a"><circle cx="50" cy="40" r="2.5"/><circle cx="90" cy="40" r="2.5"/><circle cx="130" cy="40" r="2.5"/></g>
+            <rect x="40" y="55" width="120" height="35" fill="#e8f1fd" stroke="#1a6dd4"/>
+            <rect x="15" y="100" width="170" height="16" fill="#f0f4f9" stroke="#48627e" stroke-width="0.8"/>
+            <text x="100" y="112" font-size="9" text-anchor="middle" fill="#5b6b7c">1枚の図面として完成</text>
+          </svg>
+        </td>
+        <td>
+          <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="8" width="170" height="115" fill="#f7f9fb" stroke="#9fb0c2" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="100" y="24" font-size="9" text-anchor="middle" fill="#5b6b7c">もうある建物の図面</text>
+            <line x1="30" y1="60" x2="185" y2="60" stroke="#9fb0c2" stroke-width="1.5"/>
+            <rect x="60" y="40" width="80" height="20" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="2"/>
+            <text x="100" y="54" font-size="9" text-anchor="middle" fill="#1a6dd4">庇の図形を挿入</text>
+            <text x="100" y="112" font-size="9" text-anchor="middle" fill="#5b6b7c">図形だけ欲しい</text>
+          </svg>
+        </td>
+      </tr>
+    </table>
+    <label class="opt"><input type="radio" name="r8" value="A: 独立したA3図面が多い"><span><b>A</b> ― 独立したA3図面が多い</span></label>
+    <label class="opt"><input type="radio" name="r8" value="B: 既存図面への挿入が多い"><span><b>B</b> ― 既存図面への挿し込みが多い</span></label>
+    <label class="opt"><input type="radio" name="r8" value="両方ある"><span>両方ある</span></label>
+  </div>
+
+  <!-- ================= R9 ================= -->
+  <div class="qcard" id="q-r9">
+    <span class="qtag">R9</span>
+    <p class="qtext">図面データの形式はDXFで足りますか?DWGじゃないとダメですか?</p>
+    <p class="qwhy">なぜ聞くか: DXFは作りやすいですが、DWGは形式が特殊で手間が大きいです。必須かどうかで開発計画が変わります。</p>
+    <label class="opt"><input type="radio" name="r9" value="DXFで足りる"><span>DXFで足りる</span></label>
+    <label class="opt"><input type="radio" name="r9" value="DWGが必須"><span>DWGが必須</span></label>
+    <label class="opt"><input type="radio" name="r9" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">DWG必須なら理由を教えてください</p>
+    <textarea name="r9_note"></textarea>
+  </div>
+
+  <!-- ================= R10 ================= -->
+  <div class="qcard" id="q-r10">
+    <span class="qtag">R10</span>
+    <p class="qtext">今1件のボルトピッチ図を作るのに何分かかっていますか?一番時間がかかるのはどの作業ですか?</p>
+    <p class="qwhy">なぜ聞くか: 「何分短縮できたか」を社長さんに数字で示すために必要です。一番時間がかかる部分を外すと、使われないソフトになります。</p>
+    <p class="sublabel">かかる時間(だいたいでOK)</p>
+    <div class="rowflex">
+      <input type="number" name="r10_minutes" min="1" max="600" placeholder="30">
+      <span>分くらい</span>
+    </div>
+    <p class="sublabel">一番時間がかかる・面倒な作業はどれ?</p>
+    <label class="opt"><input type="radio" name="r10_task" value="寸法の計算"><span>寸法の計算</span></label>
+    <label class="opt"><input type="radio" name="r10_task" value="図面データの選択"><span>図面データの選択</span></label>
+    <label class="opt"><input type="radio" name="r10_task" value="壁の詳細図"><span>壁の詳細図</span></label>
+    <label class="opt"><input type="radio" name="r10_task" value="物件情報の転記"><span>物件情報の転記</span></label>
+    <label class="opt"><input type="radio" name="r10_task" value="既存図面への挿入"><span>既存図面への挿入</span></label>
+    <label class="opt"><input type="radio" name="r10_task" value="その他"><span>その他</span></label>
+    <textarea name="r10_note" placeholder="その他の場合の内容や補足"></textarea>
+  </div>
+
+  <!-- ================= R11 ================= -->
+  <div class="qcard" id="q-r11">
+    <span class="qtag important">R11(最重要のお願い)</span>
+    <p class="qtext">実際にお客さんに納めた図面(PDFかDXF)を2〜3件見せてもらえませんか?</p>
+    <p class="qwhy">なぜ聞くか: これがソフトが出す図面の「正解」になります。これが無いと、会社が実際に必要としている図面とズレたものができます。</p>
+    <p style="font-size:14px">欲しいもの:</p>
+    <ul style="font-size:14px; padding-left: 22px; margin-top: 4px;">
+      <li>普通の納品図面 2〜3件</li>
+      <li>できれば <b>調整プレートが描かれている図面</b></li>
+      <li>できれば <b>長い庇(4m超)の図面</b></li>
+    </ul>
+    <p style="font-size:14px">そのときの<b>全長・出幅・壁の種類</b>も分かれば教えてください。<br>
+    ファイルは<b>LINEでそのまま送ってもらえればOK</b>です。</p>
+    <label class="opt"><input type="radio" name="r11" value="LINEで図面を送れる"><span>LINEで図面を送れる</span></label>
+    <label class="opt"><input type="radio" name="r11" value="社外秘なので相談が必要"><span>社外秘なので相談が必要</span></label>
+    <label class="opt"><input type="radio" name="r11" value="今は無理"><span>今は無理</span></label>
+    <p class="sublabel">補足があれば</p>
+    <textarea name="r11_note"></textarea>
+  </div>
+
+  <button type="submit" class="submitbtn">回答テキストを作成する</button>
+  <p class="skipnote">分からない所は空欄でも大丈夫です。お手数をおかけします。</p>
+  </form>
+
+  <div id="thanks">
+    <div class="big">✅</div>
+    <h2>回答テキストをコピーしました</h2>
+    <p>下のボタンからLINEを開いて、息子さんとのトークに<br><b>貼り付けて送信</b>してください。</p>
+    <textarea id="answertext" readonly style="min-height:180px; font-size:12.5px; margin-top:10px;"></textarea>
+    <button type="button" class="submitbtn" id="copybtn" style="margin-top:14px;">もう一度コピーする</button>
+    <a id="linebtn" class="submitbtn" style="display:block; text-decoration:none; background:#06c755; margin-top:10px;" href="#" target="_blank">LINEで送る(アプリが開きます)</a>
+    <p style="font-size:12px; color:#5b6b7c; margin-top:12px;">LINEボタンで上手くいかない場合は、上のコピーボタンでコピーして<br>LINEのトーク画面に長押し→貼り付けで送ってください。<br>図面の写真やファイルもLINEでそのまま送って大丈夫です。</p>
+  </div>
+</main>
+
+<script>
+const LABELS = {
+  r1: 'R1 実寸が分かる時点', r2: 'R2 ボルト位置の決め方',
+  r3_draw: 'R3 調整プレートの図面描画', r4: 'R4 短い庇での調整プレート',
+  r5: 'R5 4m超の案件の割合', r6: 'R6 A/B/Cパターン',
+  r7: 'R7 入隅出隅', r8: 'R8 納品図面の形', r9: 'R9 図面形式',
+  r10_task: 'R10 一番時間がかかる作業', r11: 'R11 図面提供'
+};
+const NOTES = {
+  r1_note: 'R1補足', r2_note: 'R2補足', r3_note: 'R3補足(場所・条件・幅)',
+  r4_note: 'R4補足', r5_note: 'R5 ジョイントの描き方', r6_note: 'R6 パターン内容',
+  r7_note: 'R7 変わる箇所', r9_note: 'R9 DWGの理由', r10_note: 'R10補足', r11_note: 'R11補足'
+};
+
+function collect() {
+  const form = document.getElementById('survey');
+  const lines = ['【庇CADアンケート回答】'];
+  let count = 0;
+  for (const [key, label] of Object.entries(LABELS)) {
+    const el = form.elements[key];
+    if (el && el.value) { lines.push(label + ': ' + el.value); count++; }
+  }
+  const mins = form.elements['r10_minutes'];
+  if (mins && mins.value) lines.push('R10 1件あたりの作業時間: 約' + mins.value + '分');
+  for (const [key, label] of Object.entries(NOTES)) {
+    const el = form.elements[key];
+    if (el && el.value && el.value.trim()) lines.push(label + ': ' + el.value.trim());
+  }
+  return { text: lines.join('\n'), count };
+}
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch(e) {
+    const ta = document.getElementById('answertext');
+    ta.focus(); ta.select();
+    try { return document.execCommand('copy'); } catch(e2) { return false; }
+  }
+}
+
+document.getElementById('survey').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const { text } = collect();
+  const form = e.target;
+  form.style.display = 'none';
+  document.querySelectorAll('.sectionhead,.intro').forEach(el => el.style.display = 'none');
+  const th = document.getElementById('thanks');
+  th.style.display = 'block';
+  document.getElementById('answertext').value = text;
+  const ok = await copyText(text);
+  if (!ok) {
+    th.querySelector('h2').textContent = '回答テキストができました';
+    th.querySelector('p').innerHTML = '下のテキストを<b>全選択してコピー</b>し、<br>LINEで息子さんに送ってください。';
+  }
+  const share = 'https://line.me/R/share?text=' + encodeURIComponent(text);
+  document.getElementById('linebtn').href = share;
+  window.scrollTo(0, 0);
+});
+
+document.getElementById('copybtn').addEventListener('click', async function() {
+  const t = document.getElementById('answertext').value;
+  const ok = await copyText(t);
+  this.textContent = ok ? 'コピーしました ✓' : 'コピーできませんでした';
+  setTimeout(() => { this.textContent = 'もう一度コピーする'; }, 2000);
+});
+</script>
+</body>
+</html>
