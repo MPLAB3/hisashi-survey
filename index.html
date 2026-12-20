@@ -38,7 +38,7 @@
     margin-bottom: 10px;
   }
   .qtag.important { background: #d43a1a; }
-  .qtext { font-size: 16px; font-weight: 700; margin: 0 0 10px; line-height: 1.55; }
+  .qtext { font-size: 16px; font-weight: 700; margin: 0 0 10px; line-height: 1.55; text-wrap: balance; }
   .qwhy {
     font-size: 12.5px; color: var(--sub);
     border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 14px;
@@ -126,8 +126,8 @@
           <circle cx="45" cy="110" r="4"/><circle cx="155" cy="110" r="4"/>
           <circle cx="265" cy="110" r="4"/><circle cx="375" cy="110" r="4"/><circle cx="485" cy="110" r="4"/>
         </g>
-        <text x="280" y="135" font-size="11.5" text-anchor="middle" fill="#d43a1a">ボルトの位置は199.7mmピッチできまる</text>
-        <text x="280" y="42" font-size="11.5" text-anchor="middle" fill="#5b6b7c">パネルの幅はロットごとに少しずつ違う(0.3mm程度)</text>
+        <text x="280" y="135" font-size="12.5" text-anchor="middle" fill="#d43a1a">ボルトの位置は199.7mmピッチできまる</text>
+        <text x="280" y="42" font-size="12.5" text-anchor="middle" fill="#5b6b7c">パネルの幅はロットごとに少しずつ違う(0.3mm程度)</text>
       </svg>
       <figcaption>パネルの幅がバラついても、図面を描く時点でその量が分かるのか?という質問です</figcaption>
     </figure>
@@ -158,7 +158,7 @@
         <rect x="40" y="60" width="63" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
         <rect x="103" y="60" width="66" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
         <rect x="169" y="60" width="64" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
-        <text x="140" y="100" font-size="10.5" text-anchor="middle" fill="#5b6b7c">パネルの幅がズレてもボルトは等間隔のまま</text>
+        <text x="140" y="102" font-size="12" text-anchor="middle" fill="#5b6b7c">パネルがズレてもボルトは等間隔</text>
 
         <text x="420" y="18" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a6dd4">B. パネル実寸に連動</text>
         <rect x="320" y="28" width="200" height="18" fill="#dde6f0" stroke="#48627e" stroke-width="1.2"/>
@@ -169,11 +169,11 @@
         <rect x="320" y="60" width="63" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
         <rect x="383" y="60" width="66" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
         <rect x="449" y="60" width="64" height="22" fill="#e8f1fd" stroke="#1a6dd4"/>
-        <text x="420" y="100" font-size="10.5" text-anchor="middle" fill="#5b6b7c">パネルの実寸に合わせてボルトもずれる</text>
+        <text x="420" y="102" font-size="12" text-anchor="middle" fill="#5b6b7c">パネルに合わせてボルトもずれる</text>
 
         <line x1="40" y1="130" x2="520" y2="130" stroke="#dbe2ea"/>
-        <text x="280" y="158" font-size="12" text-anchor="middle" fill="#1f2a37">どちらのやり方で図面を描いていますか?</text>
-        <text x="280" y="180" font-size="10.5" text-anchor="middle" fill="#5b6b7c">(赤い点 = ボルト、青い四角 = パネル、グレーの板 = 吊元レール)</text>
+        <text x="280" y="158" font-size="13.5" text-anchor="middle" fill="#1f2a37">どちらのやり方で図面を描いていますか?</text>
+        <text x="280" y="182" font-size="12" text-anchor="middle" fill="#5b6b7c">(赤い点 = ボルト、青い四角 = パネル、グレーの板 = 吊元レール)</text>
       </svg>
       <figcaption>ボルト位置の決め方が2通り考えられます。実際はどちらですか?</figcaption>
     </figure>
@@ -190,16 +190,16 @@
     <p class="qtext">調整プレートは図面に描きますか?描くなら位置と表現方法、入れる条件・幅の決め方を教えてください</p>
     <p class="qwhy">なぜ聞くか: 図面に出るならソフトで描けるようにします。幅に決まりがあれば自動計算できます。</p>
     <figure>
-      <svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="45" width="520" height="34" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
-        <rect x="20" y="45" width="46" height="34" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
-        <text x="43" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">調整?</text>
-        <rect x="494" y="45" width="46" height="34" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
-        <text x="517" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">調整?</text>
-        <rect x="255" y="45" width="50" height="34" fill="#ffe8c8" stroke="#d48a1a" stroke-width="1.2" stroke-dasharray="4,3"/>
-        <text x="280" y="66" font-size="10.5" text-anchor="middle" fill="#8a5a10">or 中央?</text>
-        <text x="280" y="30" font-size="11.5" text-anchor="middle" fill="#5b6b7c">オレンジ色 = 調整プレートの候補位置</text>
-        <text x="280" y="108" font-size="11.5" text-anchor="middle" fill="#5b6b7c">図面に描くなら、どこに入れますか? 幅はどう決めますか?</text>
+      <svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="24" font-size="13" text-anchor="middle" fill="#5b6b7c">オレンジ色 = 調整プレートの候補位置</text>
+        <rect x="20" y="45" width="520" height="36" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <rect x="20" y="45" width="58" height="36" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
+        <text x="49" y="68" font-size="13" text-anchor="middle" fill="#8a5a10">調整?</text>
+        <rect x="482" y="45" width="58" height="36" fill="#ffd9a0" stroke="#d48a1a" stroke-width="1.5"/>
+        <text x="511" y="68" font-size="13" text-anchor="middle" fill="#8a5a10">調整?</text>
+        <rect x="252" y="45" width="56" height="36" fill="#ffe8c8" stroke="#d48a1a" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <text x="280" y="102" font-size="13" text-anchor="middle" fill="#8a5a10">↑または中央?</text>
+        <text x="280" y="136" font-size="12.5" text-anchor="middle" fill="#5b6b7c">図面に描くなら、どこに入れますか? 幅はどう決めますか?</text>
       </svg>
       <figcaption>調整プレートのイメージ(累積ズレを吸収するための部材)</figcaption>
     </figure>
@@ -231,14 +231,15 @@
     <p class="qtext">全長4mを超える長い庇の案件はどのくらいありますか?</p>
     <p class="qwhy">なぜ聞くか: アルフィンの公開データは4mまでしかありません。長い案件が多いと、ジョイントのルールも必要になります。</p>
     <figure>
-      <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="40" width="240" height="26" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
-        <text x="140" y="58" font-size="12" text-anchor="middle" fill="#1f2a37">4mまでの庇</text>
-        <rect x="20" y="78" width="520" height="26" fill="#fff3e0" stroke="#d48a1a" stroke-width="1.5"/>
-        <line x1="300" y1="78" x2="300" y2="104" stroke="#d48a1a" stroke-width="2" stroke-dasharray="4,3"/>
-        <line x1="430" y1="78" x2="430" y2="104" stroke="#d48a1a" stroke-width="2" stroke-dasharray="4,3"/>
-        <text x="280" y="96" font-size="12" text-anchor="middle" fill="#8a5a10">長い庇(破線 = ジョイントのつなぎ目)</text>
-        <text x="280" y="24" font-size="11.5" text-anchor="middle" fill="#5b6b7c">長い庇は何枚かを繋いで作る</text>
+      <svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg">
+        <text x="280" y="22" font-size="13" text-anchor="middle" fill="#5b6b7c">長い庇は何枚かを繋いで作る</text>
+        <rect x="30" y="40" width="208" height="28" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <text x="134" y="59" font-size="13" text-anchor="middle" fill="#1f2a37">4mまでの庇(1枚もの)</text>
+        <rect x="30" y="88" width="500" height="28" fill="#fff3e0" stroke="#d48a1a" stroke-width="1.5"/>
+        <line x1="196" y1="88" x2="196" y2="116" stroke="#d48a1a" stroke-width="3" stroke-dasharray="6,4"/>
+        <line x1="363" y1="88" x2="363" y2="116" stroke="#d48a1a" stroke-width="3" stroke-dasharray="6,4"/>
+        <text x="280" y="106" font-size="13" text-anchor="middle" fill="#8a5a10">長い庇(破線 = ジョイントのつなぎ目)</text>
+        <text x="280" y="134" font-size="12" text-anchor="middle" fill="#5b6b7c">4mを超えると、このような長い庇になります</text>
       </svg>
       <figcaption>「100枚使うと3cmズレる」= 20m級の案件もある、ということですね?</figcaption>
     </figure>
@@ -268,21 +269,21 @@
     <p class="qtext">入隅・出隅(コーナー)は普通のAD2で扱いますか?</p>
     <p class="qwhy">なぜ聞くか: コーナーがあると端部の寸法やボルト位置が変わる可能性があります。最初のソフトを「まっすぐな壁専用」にするかの判断材料です。</p>
     <figure>
-      <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
-        <text x="120" y="16" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a6dd4">入隅(いりすみ)</text>
-        <rect x="55" y="24" width="12" height="80" fill="#c8d2dd"/>
-        <rect x="67" y="92" width="95" height="12" fill="#c8d2dd"/>
-        <rect x="71" y="30" width="10" height="58" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1"/>
-        <rect x="81" y="82" width="76" height="10" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1"/>
-        <text x="112" y="55" font-size="10.5" fill="#1a6dd4">内側の角に沿ってL字に曲がる</text>
+      <svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg">
+        <!-- 入隅: 壁の内側の角に沿って庇が折れる -->
+        <text x="140" y="18" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a6dd4">入隅(いりずみ)</text>
+        <path d="M80,34 V108 H224" stroke="#97a6b5" stroke-width="16" fill="none" stroke-linecap="square"/>
+        <path d="M102,38 V86 H216" stroke="#1a6dd4" stroke-width="9" fill="none"/>
+        <text x="140" y="140" font-size="12.5" text-anchor="middle" fill="#1a6dd4">建物の内側の角に沿って折れる</text>
 
-        <text x="420" y="16" font-size="12" font-weight="bold" text-anchor="middle" fill="#d48a1a">出隅(でずみ)</text>
-        <rect x="350" y="24" width="12" height="80" fill="#c8d2dd"/>
-        <rect x="258" y="24" width="92" height="12" fill="#c8d2dd"/>
-        <rect x="364" y="40" width="10" height="60" fill="#fff3e0" stroke="#d48a1a" stroke-width="1"/>
-        <rect x="262" y="40" width="102" height="10" fill="#fff3e0" stroke="#d48a1a" stroke-width="1"/>
-        <text x="420" y="120" font-size="10.5" fill="#8a5a10">外側の角を回り込む</text>
-        <text x="280" y="128" font-size="9.5" text-anchor="middle" fill="#5b6b7c">グレー = 壁、色付き = 庇(平面から見たイメージ)</text></svg>
+        <!-- 出隅: 壁の外側の角を庇が回り込む -->
+        <text x="420" y="18" font-size="14" font-weight="bold" text-anchor="middle" fill="#d48a1a">出隅(でずみ)</text>
+        <path d="M360,34 V108 H504" stroke="#97a6b5" stroke-width="16" fill="none" stroke-linecap="square"/>
+        <path d="M338,38 V130 H496" stroke="#d48a1a" stroke-width="9" fill="none"/>
+        <text x="420" y="152" font-size="12.5" text-anchor="middle" fill="#8a5a10">建物の外側の角を回り込む</text>
+
+        <text x="280" y="166" font-size="11" text-anchor="middle" fill="#5b6b7c">太いグレーの線 = 壁、色の線 = 庇(上から見た平面図)</text>
+      </svg>
     </figure>
     <label class="opt"><input type="radio" name="r7" value="扱う"><span>扱う(コーナーの案件がある)</span></label>
     <label class="opt"><input type="radio" name="r7" value="扱わない・ほとんどない"><span>扱わない・ほとんどない</span></label>
@@ -327,6 +328,7 @@
     <label class="opt"><input type="radio" name="r8" value="A: 独立したA3図面が多い"><span><b>A</b> ― 独立したA3図面が多い</span></label>
     <label class="opt"><input type="radio" name="r8" value="B: 既存図面への挿入が多い"><span><b>B</b> ― 既存図面への挿し込みが多い</span></label>
     <label class="opt"><input type="radio" name="r8" value="両方ある"><span>両方ある</span></label>
+    <label class="opt"><input type="radio" name="r8" value="分からない"><span>分からない</span></label>
   </div>
 
   <!-- ================= R9 ================= -->
@@ -381,6 +383,34 @@
     <textarea name="r11_note"></textarea>
   </div>
 
+  <!-- ================= R12 ================= -->
+  <div class="qcard" id="q-r12">
+    <span class="qtag important">R12</span>
+    <p class="qtext">壁の種類(RC・ALC・鉄骨・木造など)が変わるとき、図面の何が変わりますか?</p>
+    <p class="qwhy">なぜ聞くか: 壁の種類はソフトの入力項目になっています。「ボルトの位置そのものが変わる」のか「壁の詳細図が入れ替わるだけ」なのかで、ソフトの計算の作りが大きく変わります。</p>
+    <figure>
+      <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="30" width="24" height="70" fill="#c8d2dd"/>
+        <rect x="44" y="55" width="180" height="20" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <g fill="#d43a1a"><circle cx="70" cy="65" r="3.5"/><circle cx="120" cy="65" r="3.5"/><circle cx="170" cy="65" r="3.5"/></g>
+        <text x="120" y="20" font-size="12" text-anchor="middle" fill="#1f2a37">RC(コンクリート)の壁</text>
+
+        <rect x="300" y="30" width="24" height="70" fill="#d8c8b0"/>
+        <rect x="324" y="55" width="180" height="20" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <g fill="#d43a1a"><circle cx="352" cy="65" r="3.5"/><circle cx="406" cy="65" r="3.5"/><circle cx="456" cy="65" r="3.5"/></g>
+        <text x="400" y="20" font-size="12" text-anchor="middle" fill="#1f2a37">木造の壁</text>
+        <text x="280" y="122" font-size="11.5" text-anchor="middle" fill="#d43a1a">壁が変わるとボルトの位置(赤い点)も変えていますか?</text>
+      </svg>
+      <figcaption>壁の種類ごとに、ボルト位置の計算を変える必要があるか?という質問です</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="r12" value="詳細図が入れ替わるだけ(ボルト位置は同じ)"><span>詳細図が入れ替わるだけ<small>ボルトの位置は壁によらず同じ</small></span></label>
+    <label class="opt"><input type="radio" name="r12" value="ボルト位置も変える"><span>ボルトの位置も変える<small>柱・間柱の位置に合わせる等</small></span></label>
+    <label class="opt"><input type="radio" name="r12" value="壁の種類はほぼ決まっている"><span>壁の種類はほぼ決まっている<small>いつも同じ壁種別が多い等</small></span></label>
+    <label class="opt"><input type="radio" name="r12" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(どう変えるか等)</p>
+    <textarea name="r12_note" placeholder="例: 木造は柱の位置に合わせるので毎回バラバラ 等"></textarea>
+  </div>
+
   <button type="submit" class="submitbtn" id="sendbtn">回答を送信する</button>
   <p class="skipnote">分からない所は空欄でも大丈夫です。途中で閉じても入力は残ります。<br>お手数をおかけします。</p>
   </form>
@@ -406,12 +436,14 @@ const LABELS = {
   r3_draw: 'R3 調整プレートの図面描画', r4: 'R4 短い庇での調整プレート',
   r5: 'R5 4m超の案件の割合', r6: 'R6 A/B/Cパターン',
   r7: 'R7 入隅出隅', r8: 'R8 納品図面の形', r9: 'R9 図面形式',
-  r10_task: 'R10 一番時間がかかる作業', r11: 'R11 図面提供'
+  r10_task: 'R10 一番時間がかかる作業', r11: 'R11 図面提供',
+  r12: 'R12 壁種類による図面の変化'
 };
 const NOTES = {
   r1_note: 'R1補足', r2_note: 'R2補足', r3_note: 'R3補足(場所・条件・幅)',
   r4_note: 'R4補足', r5_note: 'R5 ジョイントの描き方', r6_note: 'R6 パターン内容',
-  r7_note: 'R7 変わる箇所', r9_note: 'R9 DWGの理由', r10_note: 'R10補足', r11_note: 'R11補足'
+  r7_note: 'R7 変わる箇所', r9_note: 'R9 DWGの理由', r10_note: 'R10補足', r11_note: 'R11補足',
+  r12_note: 'R12補足'
 };
 
 function collect() {
