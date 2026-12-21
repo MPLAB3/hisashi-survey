@@ -413,6 +413,133 @@
     <textarea name="r12_note" placeholder="例: 木造は柱の位置に合わせるので毎回バラバラ 等"></textarea>
   </div>
 
+
+  <!-- ================= 第2弾 図面確認 T1-T5 ================= -->
+  <div class="qcard" style="background:#eef6ff; border-color:#1a6dd4;">
+    <p class="qtext" style="margin:0;">▼ ここから第2弾です(5問)</p>
+    <p class="qwhy" style="margin:6px 0 0;">いただいた図面13件を詳しく調べたところ、ルールが分からない所が5つ出てきました。図を見ながら答えてください。</p>
+  </div>
+
+  <!-- ================= T1 ================= -->
+  <div class="qcard" id="q-t1">
+    <span class="qtag important">T1</span>
+    <p class="qtext">T材(化粧樋)のボルト位置は199.7mm以外になることがありますか?</p>
+    <p class="qwhy">なぜ聞くか: いただいた図面(出幅500・長さ1200・T材)では、ボルトの間隔が199.7mmだけでなく149.7mmや249.7mmが混ざっていました。S材やN材は全部199.7mmできれいに並んでいるのに、T材だけ違います。理由が分からないとT材の図面が作れません。</p>
+    <figure>
+      <svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="80" x2="520" y2="80" stroke="#1f2a37" stroke-width="5"/>
+        <g fill="#d43a1a">
+          <circle cx="120" cy="80" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="260" cy="80" r="5"/>
+          <circle cx="360" cy="80" r="5"/><circle cx="440" cy="80" r="5"/><circle cx="500" cy="80" r="5"/>
+        </g>
+        <text x="160" y="55" font-size="13" text-anchor="middle" fill="#1f2a37">199.7</text>
+        <text x="230" y="105" font-size="13" text-anchor="middle" fill="#d43a1a" font-weight="bold">149.7?</text>
+        <text x="310" y="55" font-size="13" text-anchor="middle" fill="#d43a1a" font-weight="bold">249.7?</text>
+        <text x="400" y="105" font-size="13" text-anchor="middle" fill="#1f2a37">199.7</text>
+        <text x="470" y="55" font-size="13" text-anchor="middle" fill="#1f2a37">199.7</text>
+        <text x="280" y="140" font-size="12.5" text-anchor="middle" fill="#5b6b7c">実際の図面では赤い所が199.7ではありませんでした</text>
+      </svg>
+      <figcaption>長さ1200・T材の図面にあったボルト間隔。<br>なぜずれているのか知りたいです</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="t1" value="排水口を避けるため"><span>排水口(落とし口)を避けるため<small>穴とボルトが重ならないようにずらす</small></span></label>
+    <label class="opt"><input type="radio" name="t1" value="T材は元々こういうルール"><span>T材は元々そういう決まり<small>T材独自のルールがある</small></span></label>
+    <label class="opt"><input type="radio" name="t1" value="その案件だけの特別対応"><span>その案件だけの特別対応<small>通常は199.7で揃っている</small></span></label>
+    <label class="opt"><input type="radio" name="t1" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(ずらし方の決まり等)</p>
+    <textarea name="t1_note" placeholder="例: 落とし口から150mm以内にボルトが来たらずらす 等"></textarea>
+  </div>
+
+  <!-- ================= T2 ================= -->
+  <div class="qcard" id="q-t2">
+    <span class="qtag important">T2</span>
+    <p class="qtext">両はしのパネル(100型と50型)の決まりはこれで合っていますか?</p>
+    <p class="qwhy">なぜ聞くか: 図面を調べると、長さの100の位が偶数(1200・2600等)では110と90の「100型」、奇数(2300等)では60と40の「50型」が使われているように見えます。ただ1件だけ(長さ1300)合わない図面があり、本当の決まりを確認したいです。</p>
+    <figure>
+      <table style="width:100%; border-collapse:collapse; font-size:13.5px; background:#fff;">
+        <tr style="background:#1a6dd4; color:#fff;"><th style="padding:8px;">長さの例</th><th style="padding:8px;">100の位</th><th style="padding:8px;">はしのパネル</th></tr>
+        <tr><td style="padding:8px; text-align:center; border-bottom:1px solid #dde5ee;">1200 / 2600 / 4400</td><td style="padding:8px; text-align:center; border-bottom:1px solid #dde5ee;">偶数</td><td style="padding:8px; text-align:center; border-bottom:1px solid #dde5ee;"><b>100型</b>(左110・右90)</td></tr>
+        <tr><td style="padding:8px; text-align:center;">2300 / 12500</td><td style="padding:8px; text-align:center;">奇数</td><td style="padding:8px; text-align:center;"><b>50型</b>(左60・右40)</td></tr>
+      </table>
+      <figcaption>図面から読み取った決まりの予想。合っていますか?</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="t2" value="その通り"><span>その通り<small>この決まりで合っている</small></span></label>
+    <label class="opt"><input type="radio" name="t2" value="違う(正しい決まりを補足に書く)"><span>違う<small>正しい決まりを下の補足に書きます</small></span></label>
+    <label class="opt"><input type="radio" name="t2" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば</p>
+    <textarea name="t2_note" placeholder="例: 長さ1300の図面は凡例の張り間違い 等"></textarea>
+  </div>
+
+  <!-- ================= T3 ================= -->
+  <div class="qcard" id="q-t3">
+    <span class="qtag important">T3</span>
+    <p class="qtext">「指定割付」の図面は、お客さんからどういう形で指定が来ますか?</p>
+    <p class="qwhy">なぜ聞くか: 図面の中に「指定割付」という特別なものがありました(長さ16200の案件)。普通の自動計算とは違う割付のようです。どう指定されるか分かれば、ソフトに入力できるようにできます。</p>
+    <label class="opt"><input type="radio" name="t3" value="割付図や寸法表が客から来る"><span>割付図や寸法表がお客さんから来る<small>それを見て手で描く</small></span></label>
+    <label class="opt"><input type="radio" name="t3" value="口頭や簡単なメモで来る"><span>口頭や簡単なメモで来る</span></label>
+    <label class="opt"><input type="radio" name="t3" value="めったにない"><span>めったにない<small>ソフトの対象外でよい</small></span></label>
+    <label class="opt"><input type="radio" name="t3" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(どんな指定が多いか等)</p>
+    <textarea name="t3_note" placeholder="例: ゼネコンから割付図がPDFで来る 等"></textarea>
+  </div>
+
+  <!-- ================= T4 ================= -->
+  <div class="qcard" id="q-t4">
+    <span class="qtag important">T4</span>
+    <p class="qtext">排水が片側だけのとき、反対側の端はどうなりますか?</p>
+    <p class="qwhy">なぜ聞くか: 説明書に「片側排水のときフタで閉じる」とありますが、右排水と左排水で同じ側(右側)を閉じるように読めてしまい、本当かどうか分かりません。図のどちらが正しいか教えてください。</p>
+    <figure>
+      <svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="22" font-size="13.5" text-anchor="middle" fill="#1f2a37" font-weight="bold">A案: 排水と反対側を閉じる</text>
+        <rect x="30" y="40" width="220" height="24" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <rect x="30" y="40" width="16" height="24" fill="#5b6b7c"/>
+        <text x="38" y="82" font-size="12" text-anchor="middle" fill="#5b6b7c">フタ</text>
+        <path d="M238 66 L238 82 M232 76 L238 84 L244 76" stroke="#1a6dd4" stroke-width="2.5" fill="none"/>
+        <text x="238" y="98" font-size="12" text-anchor="middle" fill="#1a6dd4">右排水</text>
+
+        <text x="420" y="22" font-size="13.5" text-anchor="middle" fill="#1f2a37" font-weight="bold">B案: いつも右側を閉じる</text>
+        <rect x="310" y="40" width="220" height="24" fill="#fff3e8" stroke="#d43a1a" stroke-width="1.5"/>
+        <rect x="514" y="40" width="16" height="24" fill="#5b6b7c"/>
+        <text x="522" y="82" font-size="12" text-anchor="middle" fill="#5b6b7c">フタ</text>
+        <path d="M518 66 L518 82" stroke="#fff" stroke-width="0" fill="none"/>
+        <path d="M514 66 L514 84 M508 78 L514 86 L520 78" stroke="#d43a1a" stroke-width="2.5" fill="none" opacity="0.3"/>
+        <text x="420" y="120" font-size="12" text-anchor="middle" fill="#d43a1a">排水口とフタが同じ側に?</text>
+        <text x="280" y="165" font-size="12.5" text-anchor="middle" fill="#5b6b7c">右排水の例。普通はA案だと思いますが確認したいです</text>
+      </svg>
+      <figcaption>片側排水のときの「フタ閉じ」のルールはどちら?</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="t4" value="A: 排水と反対側を閉じる"><span>A案: 排水と反対側を閉じる<small>右排水なら左端をフタで閉じる</small></span></label>
+    <label class="opt"><input type="radio" name="t4" value="B: いつも決まった側を閉じる"><span>B案: いつも決まった側を閉じる</span></label>
+    <label class="opt"><input type="radio" name="t4" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば</p>
+    <textarea name="t4_note"></textarea>
+  </div>
+
+  <!-- ================= T5 ================= -->
+  <div class="qcard" id="q-t5">
+    <span class="qtag important">T5</span>
+    <p class="qtext">長い庇を分けるとき、1本1本の長さはどう決めますか?</p>
+    <p class="qwhy">なぜ聞くか: 長い庇(9m・12.5m・18m等)の図面では、レールが2本以上に分かれていて、それぞれ長さが少し違います。全部同じ長さではありません。どういう決まりで分けているか分かれば、ソフトで自動計算できます。</p>
+    <figure>
+      <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="35" width="160" height="22" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <rect x="196" y="35" width="170" height="22" fill="#fde8e8" stroke="#d43a1a" stroke-width="1.5"/>
+        <rect x="372" y="35" width="158" height="22" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <text x="110" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">2945.6</text>
+        <text x="281" y="25" font-size="12.5" text-anchor="middle" fill="#d43a1a">3195.2?</text>
+        <text x="451" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">3145.3?</text>
+        <text x="280" y="85" font-size="12.5" text-anchor="middle" fill="#5b6b7c">例: 長さ9000の図面では3本の長さがバラバラでした</text>
+        <text x="280" y="105" font-size="12.5" text-anchor="middle" fill="#5b6b7c">均等ではなく、何か決まりがありそうです</text>
+      </svg>
+      <figcaption>分割したレールの長さの決め方を知りたいです</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="t5" value="真ん中を長く端を短く等の決まりがある"><span>決まりがある<small>どんな決まりか補足に書きます</small></span></label>
+    <label class="opt"><input type="radio" name="t5" value="現場や納まりで毎回決める"><span>現場や納まりで毎回決める<small>決まりはない</small></span></label>
+    <label class="opt"><input type="radio" name="t5" value="アルフィンが決めて連絡が来る"><span>アルフィンが決めて連絡が来る</span></label>
+    <label class="opt"><input type="radio" name="t5" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(決まりの内容等)</p>
+    <textarea name="t5_note" placeholder="例: 均等に近くなるようにして端で調整 等"></textarea>
+  </div>
+
   <button type="submit" class="submitbtn" id="sendbtn">回答を送信する</button>
   <p class="skipnote">分からない所は空欄でも大丈夫です。途中で閉じても入力は残ります。<br>お手数をおかけします。</p>
   </form>
@@ -439,13 +566,16 @@ const LABELS = {
   r5: 'R5 4m超の案件の割合', r6: 'R6 A/B/Cパターン',
   r7: 'R7 入隅出隅', r8: 'R8 納品図面の形', r9: 'R9 図面形式',
   r10_task: 'R10 一番時間がかかる作業', r11: 'R11 図面提供',
-  r12: 'R12 壁種類による図面の変化'
+  r12: 'R12 壁種類による図面の変化',
+  t1: 'T1 T材ボルト199.7以外の理由', t2: 'T2 端部パネル型の決まり',
+  t3: 'T3 指定割付の指定方法', t4: 'T4 片側排水のフタ閉じ', t5: 'T5 分割レール長の決め方'
 };
 const NOTES = {
   r1_note: 'R1補足', r2_note: 'R2補足', r3_note: 'R3補足(場所・条件・幅)',
   r4_note: 'R4補足', r5_note: 'R5 ジョイントの描き方', r6_note: 'R6 パターン内容',
   r7_note: 'R7 変わる箇所', r8_note: 'R8補足', r9_note: 'R9 DWGの理由', r10_note: 'R10補足', r11_note: 'R11補足',
-  r12_note: 'R12補足'
+  r12_note: 'R12補足',
+  t1_note: 'T1補足', t2_note: 'T2補足', t3_note: 'T3補足', t4_note: 'T4補足', t5_note: 'T5補足'
 };
 
 function collect() {
