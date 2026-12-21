@@ -416,8 +416,8 @@
 
   <!-- ================= 第2弾 図面確認 T1-T5 ================= -->
   <div class="qcard" style="background:#eef6ff; border-color:#1a6dd4;">
-    <p class="qtext" style="margin:0;">▼ ここから第2弾です(5問) — <b>ここだけお答えください</b></p>
-    <p class="qwhy" style="margin:6px 0 0;">上のR1〜R12には<b>前回のご回答がすでに入っています</b>(内容の確認・修正もできます)。<br>いただいた図面13件を詳しく調べたところ、ルールが分からない所が5つ出てきました。図を見ながら答えてください。</p>
+    <p class="qtext" style="margin:0;">▼ ここから第2弾です(7問) — <b>ここだけお答えください</b></p>
+    <p class="qwhy" style="margin:6px 0 0;">上のR1〜R12には<b>前回のご回答がすでに入っています</b>(内容の確認・修正もできます)。<br>いただいた図面13件を詳しく調べたところ、ルールが分からない所が7つ出てきました。図を見ながら答えてください。</p>
   </div>
 
   <!-- ================= T1 ================= -->
@@ -524,11 +524,11 @@
         <rect x="30" y="35" width="160" height="22" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
         <rect x="196" y="35" width="170" height="22" fill="#fde8e8" stroke="#d43a1a" stroke-width="1.5"/>
         <rect x="372" y="35" width="158" height="22" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
-        <text x="110" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">2945.6</text>
-        <text x="281" y="25" font-size="12.5" text-anchor="middle" fill="#d43a1a">3195.2?</text>
-        <text x="451" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">3145.3?</text>
-        <text x="280" y="85" font-size="12.5" text-anchor="middle" fill="#5b6b7c">例: 長さ9000の図面では3本の長さがバラバラでした</text>
-        <text x="280" y="105" font-size="12.5" text-anchor="middle" fill="#5b6b7c">均等ではなく、何か決まりがありそうです</text>
+        <text x="110" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">3195.2</text>
+        <text x="281" y="25" font-size="12.5" text-anchor="middle" fill="#d43a1a">2596.1</text>
+        <text x="451" y="25" font-size="12.5" text-anchor="middle" fill="#1f2a37">3195.2</text>
+        <text x="280" y="85" font-size="12.5" text-anchor="middle" fill="#5b6b7c">例: 長さ9000の図面では両端が長く真ん中が短い割り方でした</text>
+        <text x="280" y="105" font-size="12.5" text-anchor="middle" fill="#5b6b7c">均等でもなく、何か決まりがありそうです</text>
       </svg>
       <figcaption>分割したレールの長さの決め方を知りたいです</figcaption>
     </figure>
@@ -538,6 +538,45 @@
     <label class="opt"><input type="radio" name="t5" value="分からない"><span>分からない</span></label>
     <p class="sublabel">補足があれば(決まりの内容等)</p>
     <textarea name="t5_note" placeholder="例: 均等に近くなるようにして端で調整 等"></textarea>
+  </div>
+
+
+  <!-- ================= T6 ================= -->
+  <div class="qcard" id="q-t6">
+    <span class="qtag important">T6</span>
+    <p class="qtext">図面の下にあるタイトル欄(工事名・お客さん名など)は、<br>誰がどうやって入れていますか?</p>
+    <p class="qwhy">なぜ聞くか: いただいた図面には下に「工事名称」「元請」「図番」などの欄がありました。ソフトで図面を出すとき、この欄に何を入れるかで入力画面の作りが変わります。</p>
+    <label class="opt"><input type="radio" name="t6" value="毎回手で入力している"><span>毎回手で入力している<small>工事名・元請名などをその都度打ち込む</small></span></label>
+    <label class="opt"><input type="radio" name="t6" value="アルフィンからの資料を転記する"><span>アルフィンからの資料を転記する<small>注文書等に書かれた内容を写す</small></span></label>
+    <label class="opt"><input type="radio" name="t6" value="空欄や決まった内容で出すことが多い"><span>空欄や決まった内容で出すことが多い</span></label>
+    <label class="opt"><input type="radio" name="t6" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(どの欄が必要か等)</p>
+    <textarea name="t6_note" placeholder="例: 工事名称と元請は必須、図番は適当でよい 等"></textarea>
+  </div>
+
+  <!-- ================= T7 ================= -->
+  <div class="qcard" id="q-t7">
+    <span class="qtag important">T7</span>
+    <p class="qtext">吊元カバー(上)(下)の寸法はどう決まりますか?</p>
+    <p class="qwhy">なぜ聞くか: 前回の回答で「図面には吊元レールの切断寸法・取付穴ピッチ・吊元の上下カバーの寸法が必要」と教えてもらいました。レールと穴の決まりは分かってきましたが、上下カバーの寸法の決まりだけ分かっていません。</p>
+    <figure>
+      <svg viewBox="0 0 560 110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="45" width="480" height="16" fill="#e8f1fd" stroke="#1a6dd4" stroke-width="1.5"/>
+        <rect x="40" y="30" width="480" height="10" fill="#d8e8d0" stroke="#1a7a34" stroke-width="1.2"/>
+        <rect x="40" y="66" width="480" height="10" fill="#d8e8d0" stroke="#1a7a34" stroke-width="1.2"/>
+        <text x="530" y="40" font-size="12" fill="#1a7a34">カバー上</text>
+        <text x="530" y="58" font-size="12" fill="#1a6dd4">レール</text>
+        <text x="530" y="74" font-size="12" fill="#1a7a34">カバー下</text>
+        <text x="280" y="100" font-size="12.5" text-anchor="middle" fill="#5b6b7c">カバーはレールと同じ長さ? 少し短い・長い?</text>
+      </svg>
+      <figcaption>上下カバーとレールの長さの関係を知りたいです</figcaption>
+    </figure>
+    <label class="opt"><input type="radio" name="t7" value="レールと同じ長さ"><span>レールと同じ長さ</span></label>
+    <label class="opt"><input type="radio" name="t7" value="レールより少し違う決まりがある"><span>レールより少し違う決まりがある<small>決まりを補足に書きます</small></span></label>
+    <label class="opt"><input type="radio" name="t7" value="分割の場合と1枚もので違う"><span>分割の場合と1枚もので違う</span></label>
+    <label class="opt"><input type="radio" name="t7" value="分からない"><span>分からない</span></label>
+    <p class="sublabel">補足があれば(何mm違うか等)</p>
+    <textarea name="t7_note"></textarea>
   </div>
 
   <button type="submit" class="submitbtn" id="sendbtn">回答を送信する</button>
@@ -568,14 +607,16 @@ const LABELS = {
   r10_task: 'R10 一番時間がかかる作業', r11: 'R11 図面提供',
   r12: 'R12 壁種類による図面の変化',
   t1: 'T1 T材ボルト199.7以外の理由', t2: 'T2 端部パネル型の決まり',
-  t3: 'T3 指定割付の指定方法', t4: 'T4 片側排水のフタ閉じ', t5: 'T5 分割レール長の決め方'
+  t3: 'T3 指定割付の指定方法', t4: 'T4 片側排水のフタ閉じ', t5: 'T5 分割レール長の決め方',
+  t6: 'T6 タイトル欄の入力方法', t7: 'T7 吊元カバー寸法の決まり'
 };
 const NOTES = {
   r1_note: 'R1補足', r2_note: 'R2補足', r3_note: 'R3補足(場所・条件・幅)',
   r4_note: 'R4補足', r5_note: 'R5 ジョイントの描き方', r6_note: 'R6 パターン内容',
   r7_note: 'R7 変わる箇所', r8_note: 'R8補足', r9_note: 'R9 DWGの理由', r10_note: 'R10補足', r11_note: 'R11補足',
   r12_note: 'R12補足',
-  t1_note: 'T1補足', t2_note: 'T2補足', t3_note: 'T3補足', t4_note: 'T4補足', t5_note: 'T5補足'
+  t1_note: 'T1補足', t2_note: 'T2補足', t3_note: 'T3補足', t4_note: 'T4補足', t5_note: 'T5補足',
+  t6_note: 'T6補足', t7_note: 'T7補足'
 };
 
 function collect() {
