@@ -416,8 +416,8 @@
 
   <!-- ================= 第2弾 図面確認 T1-T5 ================= -->
   <div class="qcard" style="background:#eef6ff; border-color:#1a6dd4;">
-    <p class="qtext" style="margin:0;">▼ ここから第2弾です(5問)</p>
-    <p class="qwhy" style="margin:6px 0 0;">いただいた図面13件を詳しく調べたところ、ルールが分からない所が5つ出てきました。図を見ながら答えてください。</p>
+    <p class="qtext" style="margin:0;">▼ ここから第2弾です(5問) — <b>ここだけお答えください</b></p>
+    <p class="qwhy" style="margin:6px 0 0;">上のR1〜R12には<b>前回のご回答がすでに入っています</b>(内容の確認・修正もできます)。<br>いただいた図面13件を詳しく調べたところ、ルールが分からない所が5つ出てきました。図を見ながら答えてください。</p>
   </div>
 
   <!-- ================= T1 ================= -->
@@ -635,6 +635,58 @@ function loadDraft() {
   } catch(e) {}
 }
 function clearDraft() { try { localStorage.removeItem(LS_KEY); } catch(e) {} }
+
+// ---- 第1弾 回答済み内容のプリフィル(2026-12-21 ご回答分) ----
+const PREFILL = {
+  r1: '発注時に実寸が分かる(アルフィンから連絡)',
+  r2: 'A: レール基準で固定',
+  r3_draw: '図面に描く',
+  r4: '長い庇だけ使う',
+  r5: '1〜2割くらい',
+  r6: '分からない',
+  r7: '扱わない・ほとんどない',
+  r8: 'A: 独立したA3図面が多い',
+  r9: 'DXFで足りる',
+  r10_task: '寸法の計算',
+  r11: 'LINEで図面を送れる',
+  r12: '壁の種類はほぼ決まっている'
+};
+const PREFILL_NOTES = {
+  r1_note: '・アルミ形材の寸法と施工時に発生するアルミ形材同士の隙間を勘案するとピッチは199.7mmとなります\n・本体パネルには必ず右から、1、2、3と番号を記入します\n・パネルの勘合部の構造より、施工説明書にて必ず右のパネルより組立を開始します',
+  r3_note: '・「調整ジョイントパネル」の図面表記は四角で囲んだ「JP」とします',
+  r4_note: '・15m以上に1ヶ所入れます\n基本ルールは15m以上に1ヶ所。30m以上は2ヶ所という様に入れます\n・入れる箇所は中央又は施工で発生するズレを吸収する意味もあり、中央左側に入れます',
+  r5_note: '・作成する図面は、完成図・施工用の図面ですが、製作用の図面でもあります\n・吊元レールの切断寸法及び取り付け穴のピッチ。及び、吊元の上下カバーの寸法が必要となります',
+  r7_note: '品番:AD2は出入隅を禁止しています',
+  r8_note: '・先端部材がG材の場合には、先端樋から壁側に着込む横樋及びたてといの納まりの判る、別添図面のタテ樋図面が有ります',
+  r9_note: '・あらゆるお客様CAD環境でCAD図面が開くように、拡張子をDXFで提供します',
+  r10_note: '・今回自動作図に求める作図作業は出幅、長さ、先端部材の形状、及び、吊元の躯体構造',
+  r11_note: '図面のデータは枚数が多いためメールにて送付したい',
+  r12_note: '第一段階では壁の種類を指定しない図とする\n次の第二段階で作業に入れたい\n(木造後付け、鉄骨、RC、ALC、ECP(押出コンクリートパネル))'
+};
+function applyPrefill() {
+  for (const [name, value] of Object.entries(PREFILL)) {
+    const radios = formEl.querySelectorAll('input[type=radio][name="' + name + '"]');
+    radios.forEach(r => { if (r.value === value) r.checked = true; });
+  }
+  for (const [name, value] of Object.entries(PREFILL_NOTES)) {
+    const el = formEl.elements[name];
+    if (el) el.value = value;
+  }
+  const mins = formEl.elements['r10_minutes'];
+  if (mins && !mins.value) mins.value = '30';
+  // 回答済みバッジを各カードに付ける
+  ['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','r12'].forEach(id => {
+    const card = document.getElementById('q-' + id);
+    if (card) {
+      const tag = document.createElement('span');
+      tag.textContent = '✓ 回答済み';
+      tag.style.cssText = 'display:inline-block; background:#e8f8ec; color:#1a7a34; border:1px solid #1a7a34; border-radius:12px; font-size:11.5px; padding:2px 10px; margin-left:8px; vertical-align:middle;';
+      const qtag = card.querySelector('.qtag');
+      if (qtag) qtag.after(tag);
+    }
+  });
+}
+applyPrefill();
 loadDraft();
 formEl.addEventListener('input', saveDraft);
 formEl.addEventListener('change', saveDraft);
