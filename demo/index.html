@@ -37,7 +37,7 @@
 <main>
   <div class="card">
     <h1>庇(ひさし)図面 自動生成デモ</h1>
-    <p style="margin:2px 0; font-size:14px;">下の数字を変えると、<b>図面がその場で自動で描き直されます</b>。<br>試しに長さを変えてみてください。</p>
+    <p style="margin:2px 0; font-size:14px;">下の数字を変えると、<b>図面がその場で<br>自動で描き直されます</b>。<br>試しに長さを変えてみてください。</p>
     <div class="inputs">
       <div class="inp">
         <label>長さ L(mm)</label>
@@ -98,13 +98,13 @@
   const inD = document.getElementById('inD');
   for (let L = 900; L <= 4000; L += 100){
     const o = document.createElement('option');
-    o.value = L; o.textContent = L.toLocaleString() + (L === 4000 ? ' (ご指定の条件)' : '');
+    o.value = L; o.textContent = L.toLocaleString();
     if (L === 4000) o.selected = true;
     inL.appendChild(o);
   }
   [300,400,500,600,700,800,900,1000].forEach(D=>{
     const o = document.createElement('option');
-    o.value = D; o.textContent = D + (D === 1000 ? ' (ご指定の条件)' : '');
+    o.value = D; o.textContent = D;
     if (D === 1000) o.selected = true;
     inD.appendChild(o);
   });
