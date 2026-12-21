@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>庇CADデモ — 図面自動生成</title>
+<style>
+  body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; margin:0; background:#f4f6fa; color:#1f2a37; line-height:1.65;}
+  main{max-width:860px; margin:0 auto; padding:14px;}
+  .card{background:#fff; border:1px solid #dde5ee; border-radius:14px; padding:18px; margin:12px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  h1{font-size:20px; margin:4px 0 2px;}
+  .cond{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+  .cond span{background:#eef6ff; border:1px solid #1a6dd4; color:#1a6dd4; border-radius:20px; padding:5px 14px; font-size:14.5px; font-weight:bold;}
+  .flow{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin:8px 0; font-size:14.5px;}
+  .flow .step{background:#f0f4f8; border-radius:8px; padding:6px 12px; font-weight:bold;}
+  .flow .arrow{color:#1a6dd4; font-size:18px;}
+  img.preview{width:100%; border:1px solid #dde5ee; border-radius:8px; background:#fff;}
+  a.dl{display:block; text-align:center; text-decoration:none; font-weight:bold; font-size:16px; padding:14px; border-radius:10px; margin:10px 0;}
+  a.dxf{background:#1a6dd4; color:#fff;}
+  a.pdf{background:#d43a1a; color:#fff;}
+  .note{font-size:13.5px; color:#5b6b7c;}
+  table.chk{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px;}
+  table.chk th{background:#1a6dd4; color:#fff; padding:6px;}
+  table.chk td{border-bottom:1px solid #dde5ee; padding:6px; text-align:center;}
+  .cap{font-size:12.5px; color:#5b6b7c; text-align:center; margin-top:4px;}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>庇(ひさし)図面の自動生成デモ</h1>
+    <p style="margin:4px 0 0; font-size:14.5px;">下の条件を入力するだけで、この図面が<b>数秒</b>で出ます。</p>
+    <div class="cond">
+      <span>出幅 D=1000</span><span>長さ L=4000</span><span>先端部材 S材</span><span>吊元 指定無し</span>
+    </div>
+    <div class="flow">
+      <span class="step">条件を入力</span><span class="arrow">→</span>
+      <span class="step">寸法を自動計算</span><span class="arrow">→</span>
+      <span class="step">図面を自動描画</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:17px;">生成された図面(A3横)</h1>
+    <a href="ad2s_d1000w4000_demo.pdf" target="_blank"><img class="preview" src="preview.png" alt="生成図面プレビュー"></a>
+    <p class="cap">タップするとPDFが開きます(拡大して見られます)</p>
+    <a class="dl dxf" href="ad2s_d1000w4000_demo.dxf" download>DXF図面をダウンロード</a>
+    <a class="dl pdf" href="ad2s_d1000w4000_demo.pdf" target="_blank">PDFを開く</a>
+    <p class="note">DXFはJW_CADやAutoCADで開けます。開いたCADで編集もできます。</p>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:17px;">計算の正しさについて</h1>
+    <p style="font-size:14px; margin:4px 0;">ボルト位置やレール寸法は、アルフィン公式のボルトピッチ表と一致することを確認済みです。</p>
+    <table class="chk">
+      <tr><th>項目</th><th>この図面</th><th>公式ピッチ表</th></tr>
+      <tr><td>吊元レール寸法</td><td>3994</td><td>3994 ✓</td></tr>
+      <tr><td>ボルトスパン</td><td>@199.7×18</td><td>@199.7×18 ✓</td></tr>
+      <tr><td>中央部寸法</td><td>3594.6</td><td>3594.6 ✓</td></tr>
+      <tr><td>両端寸法</td><td>199.7ずつ</td><td>199.7ずつ ✓</td></tr>
+      <tr><td>パネル番号</td><td>右端が1番</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:17px;">このデモについて</h1>
+    <p style="font-size:14px; margin:4px 0;">
+      現在1件30分かかっている図面のうち、寸法計算と割付の部分を自動化するものです。<br>
+      このデモは開発の最初の確認用で、見た目の細部(アルフィン図枠・詳細図など)は本番に向けてさらに近づけていきます。<br>
+      気になる点・ここが違うという点があれば、LINEで教えてください。
+    </p>
+  </div>
+</main>
+</body>
+</html>
