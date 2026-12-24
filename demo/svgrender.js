@@ -1,7 +1,7 @@
 /* シーンをSVGに描画(モデル座標8400x5940をビューポートに縮尺) */
 function sceneToSVGElement(scene, width) {
   const NS = "http://www.w3.org/2000/svg";
-  const W = 8400, H = 5940;
+  const W = 420 * (scene.N || 20), H = 297 * (scene.N || 20);  // A3×N倍の用紙
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("width", width || "100%");
