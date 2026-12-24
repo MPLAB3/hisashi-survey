@@ -824,11 +824,17 @@
             const [gs, ge, gc] = groups[gi];
             if (gc > 0) {
               dimH(scene, x0 + gs, x0 + ge, dimY, CONV.fmt(Math.round((ge - gs) * 10) / 10));
-              scene.text(x0 + (gs + ge) / 2, dimY - scene.ps(4), `\uFF08\uFF20199.7\uFF58${gc}\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+              scene.text(x0 + (gs + ge) / 2, dimY - scene.ps(4), `\uFF08@199.7\xD7${gc}\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
             }
             if (gi < groups.length - 1) {
               const nx = groups[gi + 1][0];
-              dimH(scene, x0 + ge, x0 + nx, dimY, CONV.fmt(Math.round((nx - ge) * 10) / 10));
+              const gapLen = nx - ge;
+              if (Math.abs(gapLen - 399.4) < 1) {
+                dimH(scene, x0 + ge, x0 + ge + 199.7, dimY, "199.7");
+                dimH(scene, x0 + ge + 199.7, x0 + nx, dimY, "199.7");
+              } else {
+                dimH(scene, x0 + ge, x0 + nx, dimY, CONV.fmt(Math.round(gapLen * 10) / 10));
+              }
             }
           }
           for (const ex of [x0, x1, ...groups.flatMap((g2) => [x0 + g2[0], x0 + g2[1]])]) {
