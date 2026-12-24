@@ -122,7 +122,7 @@
 
 <h2>全体の見通し — あと何をすれば完成か</h2>
 <div class="card" style="font-size:13px;line-height:1.7">
-  <b>結論: 図面を自動生成する技術はほぼ完成しています。</b>実際の納品図面13案件を「正解データ」として数値突合し、長さ900mm〜29.5m・全4材質・排水3パターンの図面が実納品と一致して生成できることを検証済みです。ブラウザのデモとWindowsアプリはどちらも今すぐ使えます。<br><br>
+  <b>結論: 図面を自動生成する技術はほぼ完成しています。</b>実際の納品図面13案件を「正解データ」として数値突合し、長さ900mm〜29.5m・全4材質・排水3パターンの図面が実納品と一致して生成できることを検証済みです。ブラウザのデモは本番稼働中・Windowsアプリのインストーラも公開済みです(ただしWindows実機での動作確認は未了 — 確認項目2番)。<br><br>
   <b>完成までに残っていること(依存関係の順):</b>
   <ol style="margin:6px 0 0 20px">
     <li><b>【人間の行動が必要・最優先】アルフィンへの回答メール送信</b> — 「自動作図できます」という回答の下書きは作成済み。前田が内容を確認して送信を承認するだけ。これが契約の起点で、ここが全てのボトルネックです</li>
@@ -166,7 +166,7 @@
   </table></div>
 </div>
 
-<h2>確認事項の状況(T1-T7は12/23に回答済み)</h2>
+<h2>確認事項の状況(T1-T7は回答済み・T8/T9は実装済みのため確認用)</h2>
 <div id="questions"></div>
 
 <h2>確定済み仕様(抜粋)</h2>
@@ -242,36 +242,36 @@ const DATA = {
     {cat:"DXF", title:"A1 テンプレート抽出ツール(Python): 図枠/詳細部品のライブラリ化", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24", note:"完了: frame.dxf(5593件)+静的テキスト65+動的12+タイトル動的8+部品3種抽出。20×20レビュー済(docs/review_A1.md)"},
     {cat:"DXF", title:"A2 シーンモデル設計(デモgen.jsを製品コアに育てる)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24", note:"完了: 実寸mm+印刷不変モデル・cp932/AC1015出力・寸法プリミティブを実装。20×20レビュー済(docs/review_A2.md)"},
     {cat:"DXF", title:"A3 DXF作曲エンジン(テンプレート配置+パラメトリック描画)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24", note:"完了: w2300で検証ALL OK・32サイズ通過・CLI実装。20×20レビュー済(docs/review_A3.md)。以降も全材質・分割・大サイズへ拡張済み"},
-    {cat:"検証", title:"A4 セマンティック検証器(Python+ezdxfで独立実装)", status:"done", phase:"A", created:"2026-12-24", note:"完了: w2300/w4400/w6500の3検証器+分割配分・大サイズボルト・全範囲走査(5600件)の計6系統を恒久化。全ALL OK"},
-    {cat:"検証", title:"A5 単体案件の突合検証+ラスタ視覚回帰(d700w2300等)", status:"done", phase:"A", created:"2026-12-24", note:"完了: 3図面でセマンティック突合+ラスタ重畳を確立。全体一致度98%(残は半径5mmネジアーク等の微細要素)"},
+    {cat:"検証", title:"A4 セマンティック検証器(Python+ezdxfで独立実装)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25", note:"完了: w2300/w4400/w6500の3検証器+分割配分・大サイズボルト・全範囲走査(5600件)の計6系統を恒久化。全ALL OK"},
+    {cat:"検証", title:"A5 単体案件の突合検証+ラスタ視覚回帰(d700w2300等)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25", note:"完了: 3図面でセマンティック突合+ラスタ重畳を確立。全体一致度98%(残は半径5mmネジアーク等の微細要素)"},
     {cat:"UI", title:"B1 CLI版ジェネレータ(バッチ生成・検証用)", status:"done", phase:"B", done:"2026-12-24", created:"2026-12-24"},
-    {cat:"DXF", title:"T-A10 レイアウト一般化: N選択規則・L>2700配置再編・大サイズ検証", status:"done", phase:"A", created:"2026-12-24", note:"完了: N20/30/50/60/80のシート選択とレイアウトを確立。w9000/w12500/w18000/w29500のボルト・ピッチ注記が完全一致"},
+    {cat:"DXF", title:"T-A10 レイアウト一般化: N選択規則・L>2700配置再編・大サイズ検証", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25", note:"完了: N20/30/50/60/80のシート選択とレイアウトを確立。w9000/w12500/w18000/w29500のボルト・ピッチ注記が完全一致"},
     {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"done", done:"2026-12-24", phase:"B", created:"2026-12-24", note:"落とし口の口径・形状は標準部品か要確認(次回質問候補)"},
-    {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"todo", phase:"B", created:"2026-12-24", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
-    {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
-    {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24",
+    {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"waiting", phase:"B", created:"2026-12-24", note:"T6回答の転記元。父親経由で実物をもらう(人間の行動待ち)"},
+    {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
+    {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
       note:"完了: Windowsインストーラ(NSIS exe)がGitHub Actionsで自動ビルド・リリース公開済み"},
-    {cat:"長尺", title:"D1 分割エンジン実装(2分割w4400/w6500・3-8分割w9000-29500すべて実績完全一致)", status:"done", phase:"D", created:"2026-12-24", completed:"2026-12-24"},
-    {cat:"長尺", title:"D2 長尺実図面5件との突合でセグメント長ルールを逆算", status:"done", phase:"D", created:"2026-12-24",
+    {cat:"長尺", title:"D1 分割エンジン実装(2分割w4400/w6500・3-8分割w9000-29500すべて実績完全一致)", status:"done", phase:"D", created:"2026-12-24", done:"2026-12-25", completed:"2026-12-24"},
+    {cat:"長尺", title:"D2 長尺実図面5件との突合でセグメント長ルールを逆算", status:"done", phase:"D", created:"2026-12-24", done:"2026-12-25",
       note:"完了: 配分ソルバがw9000/w12500/w18000/w29500全4件でボルト位置・ピッチ注記完全一致。T9確認は検証済みのため形式的な確認に格下げ"},
     {cat:"長尺", title:"D3 JP挿入ロジック(15mごと/中央左/−10〜+8mm)", status:"todo", phase:"D", created:"2026-12-24"},
     {cat:"DXF", title:"T-A6 寸法プリミティブ構造の解析(矢印形状/テキスト配置)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24",
       note:"20x20レビュー済。矢印なし・両端0.7mm(印刷)空け・文字2.6mm不変を確立"},
     {cat:"DXF", title:"T-A9 座標系/縮尺の解析(用紙座標とS=1:10等の関係)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24",
       note:"20x20レビュー済。幾何は実寸1:1・用紙倍率Nは可変(第1段階はx20)・印刷基準の不変則を確立"},
-    {cat:"検証", title:"T-A7 出力バージョン決定(AC1015 ANSI_932 vs AC1021 UTF-8)", status:"done", phase:"A", created:"2026-12-24",
+    {cat:"検証", title:"T-A7 出力バージョン決定(AC1015 ANSI_932 vs AC1021 UTF-8)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25",
       note:"完了: AC1015+cp932で実納品13件と一致。実機開き検証は別タスク(AutoCAD実機)で管理"},
-    {cat:"検証", title:"T-A8 実納品DXF期待値抽出器(突合マスタ生成)", status:"done", phase:"A", created:"2026-12-24", note:"完了: 抽出パイプライン確立。断面・詳細・シート2まで全スタンプを実績抽出で構築"},
-    {cat:"UI", title:"T-B5 Tauriスパイク(既存デモUIをデスクトップexe化する実証)", status:"done", phase:"B", created:"2026-12-24", note:"完了: B4として製品化まで到達"},
-    {cat:"DXF", title:"C1 N材対応(先端部品の抽出と配置)", status:"done", phase:"C", created:"2026-12-24", note:"完了: N20/N30両対応。三角金具+壁側フィルタを抽出。w4400で206/206線完全一致"},
+    {cat:"検証", title:"T-A8 実納品DXF期待値抽出器(突合マスタ生成)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25", note:"完了: 抽出パイプライン確立。断面・詳細・シート2まで全スタンプを実績抽出で構築"},
+    {cat:"UI", title:"T-B5 Tauriスパイク(既存デモUIをデスクトップexe化する実証)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: B4として製品化まで到達"},
+    {cat:"DXF", title:"C1 N材対応(先端部品の抽出と配置)", status:"done", phase:"C", created:"2026-12-24", done:"2026-12-25", note:"完了: N20/N30両対応。三角金具+壁側フィルタを抽出。w4400で206/206線完全一致"},
     // --- 回答待ち ---
-    {cat:"DXF", title:"C3 T材対応(通常割付でOK・特別ルール不要と判明)", status:"done", phase:"C", created:"2026-12-24", note:"完了: 化粧樋J字の先端金具+壁側を抽出実装。w3500_DRと重畳一致。残: N30は参照なし"},
-    {cat:"DXF", title:"C4 端部パネル型の実装(L%200ルール確定済み)", status:"done", phase:"C", created:"2026-12-24", note:"T2回答「その通り」で仮説が正式確定"},
+    {cat:"DXF", title:"C3 T材対応(通常割付でOK・特別ルール不要と判明)", status:"done", phase:"C", created:"2026-12-24", done:"2026-12-25", note:"完了: 化粧樋J字の先端金具+壁側を抽出実装。w3500_DRと重畳一致。残: N30は参照なし"},
+    {cat:"DXF", title:"C4 端部パネル型の実装(L%200ルール確定済み)", status:"done", phase:"C", created:"2026-12-24", done:"2026-12-25", note:"T2回答「その通り」で仮説が正式確定"},
     {cat:"DXF", title:"C5 排水3パターン+フタ閉じの実装", status:"done", done:"2026-12-24", phase:"C", created:"2026-12-24", note:"T4回答: 両端/右/左+フタは排水反対側で確定。w3500_DR逆測で注記配置も実装済み"},
-    {cat:"DXF", title:"C6 吊元カバー寸法の実装", status:"done", phase:"C", created:"2026-12-24", note:"完了: 実績調査で分割図面にカバー注記がないことを発見。非分割のみ注記・分割時は省略が正しい仕様と確定"},
+    {cat:"DXF", title:"C6 吊元カバー寸法の実装", status:"done", phase:"C", created:"2026-12-24", done:"2026-12-25", note:"完了: 実績調査で分割図面にカバー注記がないことを発見。非分割のみ注記・分割時は省略が正しい仕様と確定"},
     {cat:"長尺", title:"D4 指定割付(スコープ外に決定)", status:"out", phase:"D", created:"2026-12-24", note:"完了: 三方樋全構造(側面樋チャンネル・先端樋口・壁ドレン)+第2シート(樋部材標準図/分割ジョイント詳細図の2バリアント)まで実装"},
     // --- 第2段階以降 ---
-    {cat:"第2+", title:"C2 G材+タテ樋図面", status:"done", phase:"C", created:"2026-12-24", note:"完了: 三方樋全構造+第2シート(樋部材標準図/分割ジョイント詳細図)まで実装。w2600/w9000と重畳一致"},
+    {cat:"第2+", title:"C2 G材+タテ樋図面", status:"done", phase:"C", created:"2026-12-24", done:"2026-12-25", note:"完了: 三方樋全構造+第2シート(樋部材標準図/分割ジョイント詳細図)まで実装。w2600/w9000と重畳一致"},
     {cat:"第2+", title:"E1 壁種類5種(木造/鉄骨/RC/ALC/ECP)", status:"todo", phase:"E", created:"2026-12-24"},
     {cat:"第2+", title:"E2 サポートポール(第3段階)", status:"todo", phase:"E", created:"2026-12-24"},
     {cat:"第2+", title:"E3 LED照明(第4段階)", status:"todo", phase:"E", created:"2026-12-24"},
@@ -291,8 +291,8 @@ const DATA = {
     {id:"T4", title:"片側排水でフタを閉じるのは排水と反対側か?", impact:"排水図面の注記(C5)", status:"answered", answered:"2026-12-23", answer:"A: 排水と反対側を閉じる(両端/右/左の3パターン)", asked:"2026-12-21"},
     {id:"T5", title:"分割レールの長さはどう決めるか?", impact:"分割エンジンの確定(D1)。ただし実データ逆算を並行実施", status:"answered", answered:"2026-12-23", answer:"真ん中を長く端を短く。形材は輸送のため4000mm以下が根本制約", asked:"2026-12-21"},
     {id:"T6", title:"タイトル欄(工事名等)は誰がどう入れるか?", impact:"入力UIの設計(B3)", status:"answered", answered:"2026-12-23", answer:"アルフィンの資料(作図依頼書)を転記する", asked:"2026-12-21"},
-    {id:"T9", title:"3分割以上の配分ルール確認(実績逆測データ付き)", impact:"L8000以上対応の最終ブロッカー。実績逆測: w9000=45P→[14,16,15]P(中央最長)・w18000=90P→[18x5]均等・w12500は内側16P均等+端部調整・w29500内側18P。内側セグメントはピッチ整数倍で均等寄り、端部に端数。均等割できるのに中央を1P長くする理由(例:w9000で[15,15,15]でなく[14,16,15])が不明 — パネル割付との兼ね合いか?", status:"draft", asked:"2026-12-24"},
-    {id:"T8", title:"排水のデフォルトは両端排水か?平面図でのフタ表現の確認", impact:"排水3パターン実装(T4回答済みだが図面表現の検証証拠が不足)。w1600(T材)ではフタ側のみ平面図に矩形あり。w2300/w6500は両端に矩形風の表現があるが両端排水のデフォルトと矛盾する可能性", status:"draft", asked:"2026-12-24"},
+    {id:"T9", title:"3分割以上の配分ルール確認(実績逆測データ付き)", impact:"【確認のみ・実装済み】配分ソルバは実績4案件と完全一致済みで、回答がなくてもL8000以上は生成可能。確認すると安心度が上がる程度。実績逆測: w9000=45P→[14,16,15]P(中央最長)・w18000=90P→[18x5]均等・w12500は内側16P均等+端部調整・w29500内側18P。内側セグメントはピッチ整数倍で均等寄り、端部に端数。均等割できるのに中央を1P長くする理由(例:w9000で[15,15,15]でなく[14,16,15])が不明 — パネル割付との兼ね合いか?", status:"draft", asked:"2026-12-24"},
+    {id:"T8", title:"排水のデフォルトは両端排水か?平面図でのフタ表現の確認", impact:"【確認のみ・実装済み】排水3パターンは実装・デプロイ済み。デフォルトが両端排水で正しいかの最終確認。w1600(T材)ではフタ側のみ平面図に矩形あり。w2300/w6500は両端に矩形風の表現があるが両端排水のデフォルトと矛盾する可能性", status:"draft", asked:"2026-12-24"},
     {id:"T7", title:"吊元カバー(上)(下)の寸法の決まりは?", impact:"製作図要素(C6)", status:"answered", answered:"2026-12-23", answer:"分割なしはレール同長。2分割はレール継ぎ右199.7にカバー継ぎ", asked:"2026-12-21"},
     {id:"B1", title:"アルフィンへの実現可否回答<span style=\"white-space:nowrap\">(ドラフト済み・送信承認)</span>", impact:"契約の起点。送らないと話が進まない", status:"waiting", asked:"2026-12-21", who:"ユーザ"}
   ],
@@ -304,11 +304,11 @@ const DATA = {
     ["レール長","round1(L×0.9985)、庇L=レール+10"],
     ["出入隅","AD2は禁止(製品仕様)"],
     ["納品形式","DXF・独立A3図面"],
-    ["第1段階","壁種類指定なし・まっすぐ・L=900-4000・D=300-1000"],
+    ["第1段階","壁種類指定なし・まっすぐ・L=900-29500・D=300-1000・先端材S/N/G/T・排水3パターン"],
     ["JP","四角囲み「JP」表記・15mごと1ヶ所・中央/中央左・調整−10〜+8mm"],
-    ["分割","形材は輸送上4000mm以下が根本制約(T5確定)。分割数配分は実図面で検証中(D2)"],
+    ["分割","形材は輸送上4000mm以下が根本制約(T5確定)。配分ソルバは実績4案件(9m/12.5m/18m/29.5m)と完全一致で検証済み"],
     ["端部パネル","L%200=100→50型、L%200=0→100型(T2確定)"],
-    ["排水","両端/右/左の3パターン。フタは排水と反対側(T4確定)"],
+    ["排水","両端/右/左の3パターン。フタは排水と反対側(T4確定)。注記配置も実装済み(両端=注記なし)"],
     ["タイトル欄","作図依頼書(営業記入)からの転記(T6確定)"],
     ["指定割付","自動作図のスコープ外(T3確定)"],
     ["T材","通常の対称割付。f2601084は特別オーダで参照除外(T1確定)"],
@@ -396,7 +396,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
 
 /* summary */
 (function(){
-  const t = DATA.tasks;
+  const t = DATA.tasks.filter(x=>x.status!=="out");
   const done = t.filter(x=>x.status==="done").length;
   const total = t.length;
   const wait = t.filter(x=>x.status==="waiting").length;
@@ -413,14 +413,15 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
 /* phases: クリックで展開 — 完了/残りタスク・ブロッカー・次のアクションを表示 */
 (function(){
   $("#phases").innerHTML = DATA.phases.map(p=>{
-    const ts = DATA.tasks.filter(t=>t.phase===p.key);
+    const tsAll = DATA.tasks.filter(t=>t.phase===p.key);
+    const ts = tsAll.filter(t=>t.status!=="out"); // スコープ外は分母から除外
     const done = ts.filter(t=>t.status==="done").length;
     const pct = ts.length? Math.round(done/ts.length*100) : 0;
     const hasBlocker = ts.some(t=>t.status==="blocked"||t.status==="waiting") || (p.blocker && pct<100);
     const cls = pct===100? "done" : (hasBlocker&&p.key!=="A"&&p.key!=="B"&&p.key!=="D" ? "blockedp" : (p.active? "active":""));
-    const doneList = ts.filter(t=>t.status==="done");
-    const remList = ts.filter(t=>t.status!=="done"&&t.status!=="out");
-    const outList = ts.filter(t=>t.status==="out");
+    const doneList = tsAll.filter(t=>t.status==="done");
+    const remList = tsAll.filter(t=>t.status!=="done"&&t.status!=="out");
+    const outList = tsAll.filter(t=>t.status==="out");
     return `<details class="phx ${cls}">
       <summary>
         <div class="dot"></div>
@@ -461,6 +462,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
     if(d>today) break;
     let total=0, done=0;
     for(const t of DATA.tasks){
+      if(t.status==="out") continue; // スコープ外は残数に含めない
       if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
     }
     series.push({d:ds, total, done, rem:total-done});
@@ -583,7 +585,7 @@ $("#questions").innerHTML = DATA.questions.map(q=>
   `<div class="q ${q.status==='answered'?'answered':''}">
     <span class="qid">${q.id}</span>${q.title}
     ${q.answer?`<div style="font-size:12px;margin-top:3px"><b>回答:</b> ${q.answer}</div>`:""}
-    <div class="qmeta"><span style="white-space:nowrap">影響: ${q.impact}</span> ／ <span style="white-space:nowrap">質問日: ${q.asked}</span> ／ <span style="white-space:nowrap">状態: ${q.status==='answered'?('回答済み('+(q.answered||'').slice(5).replace('-','/')+'受領)'):('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)'))}</span></div>
+    <div class="qmeta"><span>影響: ${q.impact}</span> ／ <span style="white-space:nowrap">質問日: ${q.asked}</span> ／ <span style="white-space:nowrap">状態: ${q.status==='answered'?('回答済み('+(q.answered||'').slice(5).replace('-','/')+'受領)'):(q.status==='draft'?'下書き作成済み・未送信(転送は任意 — 逆測で実装済みのため確認用)':('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)')))}</span></div>
   </div>`).join("");
 
 /* specs */
@@ -613,7 +615,7 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
 })();
 
 /* timeline */
-$("#timeline").innerHTML = DATA.events.map(e=>
+$("#timeline").innerHTML = [...DATA.events].sort((a,b)=> b.d.localeCompare(a.d)).map(e=>
   `<div class="ev"><div class="d">${e.d}</div>${e.t}</div>`).join("");
 </script>
 </body>
