@@ -172,7 +172,7 @@ const DATA = {
     {cat:"検証", title:"パネル番号方向の実測検証(右端=1・全サイズ)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
     // --- 進行中 ---
     {cat:"要件", title:"開発プラン策定+管理ダッシュボード構築", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24", note:"以降は運用として継続更新"},
-    {cat:"DXF", title:"A1 テンプレート抽出ツール(Python): 図枠/詳細部品のライブラリ化", status:"todo", phase:"A", created:"2026-12-24", note:"オフライン工具なので製品言語と独立。ezdxf使用"},
+    {cat:"DXF", title:"A1 テンプレート抽出ツール(Python): 図枠/詳細部品のライブラリ化", status:"todo", phase:"A", created:"2026-12-24", note:"オフライン工具なので製品言語と独立。ezdxf使用。半角カナレイヤ名の文字化け対応表が必要"},
     {cat:"DXF", title:"A2 シーンモデル設計(デモgen.jsを製品コアに育てる)", status:"todo", phase:"A", created:"2026-12-24", note:"Tauri決定に伴いJS/TSが製品コア。デモ実装を母体にする"},
     {cat:"DXF", title:"A3 DXF作曲エンジン(テンプレート配置+パラメトリック描画)", status:"todo", phase:"A", created:"2026-12-24"},
     {cat:"検証", title:"A4 セマンティック検証器(Python+ezdxfで独立実装)", status:"todo", phase:"A", created:"2026-12-24", note:"製品コア(JS)と別実装で交差検証。ライブラリの共通バグを見逃さないため"},
@@ -187,11 +187,12 @@ const DATA = {
     {cat:"長尺", title:"D2 長尺実図面5件との突合でセグメント長ルールを逆算", status:"todo", phase:"D", created:"2026-12-24",
       note:"T5回答: 形材は輸送のため4000以下が根本制約。ただしw9000実績は中央2596で端3195より短く、「中央を長く」と矛盾 — 実データで要整合"},
     {cat:"長尺", title:"D3 JP挿入ロジック(15mごと/中央左/−10〜+8mm)", status:"todo", phase:"D", created:"2026-12-24"},
-    {cat:"DXF", title:"T-A6 寸法プリミティブ構造の解析(矢印形状/テキスト配置)", status:"todo", phase:"A", created:"2026-12-24",
-      note:"実納品はDIMENSION不使用・LINE+TEXT分解形式と判明。これの再現が作曲の前提"},
-    {cat:"DXF", title:"T-A9 座標系/縮尺の解析(用紙座標とS=1:10等の関係)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"DXF", title:"T-A6 寸法プリミティブ構造の解析(矢印形状/テキスト配置)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24",
+      note:"20x20レビュー済。矢印なし・両端0.7mm(印刷)空け・文字2.6mm不変を確立"},
+    {cat:"DXF", title:"T-A9 座標系/縮尺の解析(用紙座標とS=1:10等の関係)", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24",
+      note:"20x20レビュー済。幾何は実寸1:1・用紙倍率Nは可変(第1段階はx20)・印刷基準の不変則を確立"},
     {cat:"検証", title:"T-A7 出力バージョン決定(AC1015 ANSI_932 vs AC1021 UTF-8)", status:"todo", phase:"A", created:"2026-12-24",
-      note:"実納品はAC1015+ANSI_932。実機で開き比較して決定"},
+      note:"実納品13件すべてAC1015+cp932で一致を確認。残は生成物の実機開き検証のみ"},
     {cat:"検証", title:"T-A8 実納品DXF期待値抽出器(突合マスタ生成)", status:"todo", phase:"A", created:"2026-12-24", note:"f2601084は特別オーダのため突合母集団から除外(T1指示)"},
     {cat:"UI", title:"T-B5 Tauriスパイク(既存デモUIをデスクトップexe化する実証)", status:"todo", phase:"B", created:"2026-12-24"},
     {cat:"DXF", title:"C1 N材対応(先端部品の抽出と配置)", status:"todo", phase:"C", created:"2026-12-24"},
@@ -257,7 +258,9 @@ const DATA = {
     {d:"2026-12-24", t:"開発プラン策定(20視点レビュー)。このダッシュボードを構築"},
     {d:"2026-12-24", t:"ディープリサーチ+20視点×10ループレビュー。実納品は寸法プリミティブ形式と判明・寸法エンティティ不要で実装単純化"},
     {d:"2026-12-24", t:"20視点×国内外のOSS徹底検証(oss_verification_20p.md)。庇専用OSS非存在を確認・参照実装とezdxf採用資産を特定"},
-    {d:"2026-12-24", t:"アーキテクチャ決定: Tauri方式(Rust+検証済みJS生成エンジン)でオフラインWindows exe。C#/Avalonia案は破棄"}
+    {d:"2026-12-24", t:"アーキテクチャ決定: Tauri方式(Rust+検証済みJS生成エンジン)でオフラインWindows exe。C#/Avalonia案は破棄"},
+    {d:"2026-12-24", t:"レビュー義務ルール制定(AGENTS.md): 実装タスク完了ごとに20視点×20ループを必須化"},
+    {d:"2026-12-24", t:"T-A9/T-A6完了: 実図面の構造を解明 — 幾何は実寸1:1・用紙倍率は可変・文字2.6mm印刷不変・寸法は矢印なし線端のみ。初版仮説の誤りを反証ループで発見し訂正"}
   ]
 };
 /* ============ /DATA ============ */
