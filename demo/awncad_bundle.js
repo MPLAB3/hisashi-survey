@@ -829,7 +829,7 @@
           const totY = dimY + 150;
           scene.line(x0, extY0, x0, totY, "\u5BF8\u6CD5\u7DDA");
           scene.line(x1, extY0, x1, totY, "\u5BF8\u6CD5\u7DDA");
-          dimH(scene, x0 + 14, x1 - 14, totY, CONV.fmt(lay.rail));
+          dimH(scene, x0, x1, totY, CONV.fmt(lay.rail));
         } else {
           const row2 = dimY + scene.ps(10) / 1.5;
           const row3 = dimY + 2 * (scene.ps(10) / 1.5);
@@ -1062,7 +1062,7 @@
             const w = bx1 - bx0, h = 120, bx = bx0 + rx, by = 4645.7;
             scene.rect(bx, by, w, h, T);
             scene.rect(bx + 10, by + 10, w - 20, h - 20, T);
-            scene.text(bx + w / 2, by + h / 2 - 15, label, CONV.TEXT_H_PRINT, "MC", T);
+            scene.text(bx + 61, by + 34.3, label, CONV.TEXT_H_PRINT, "ML", T);
           }
           scene.circle(cx, 4491.1, 64.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
           scene.text(cx - 33, 4475.2, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
