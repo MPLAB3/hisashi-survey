@@ -1294,9 +1294,11 @@
             scene.line(5784.1, 3595.6, 7156.1 + shift, 3595.6, "\u5BF8\u6CD5\u7DDA");
             scene.items.push({ t: "text", x: 6553.3 + shift / 2, y: 3625.6, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
           } else {
-            const secFixed = loadStamp("section_fixed.json");
-            const secTip = loadStamp(tip === "N" ? "section_tip_n.json" : "section_tip.json");
-            placeStampAbs(scene, secFixed, 0, 0);
+            const secFixedCore = loadStamp("section_fixed_core.json");
+            const secTipFit = loadStamp(tip === "N" ? "section_tipfit_n.json" : tip === "T" ? "section_tipfit_t.json" : "section_tipfit_s.json");
+            const secTip = loadStamp(tip === "N" ? "section_tip_n.json" : tip === "T" ? "section_tip_t.json" : "section_tip.json");
+            placeStampAbs(scene, secFixedCore, 0, 0);
+            placeStampAbs(scene, secTipFit, 0, 0);
             placeStampAbs(scene, secTip, shift, 0);
             const SLOPES = [
               [[5779.7, 3179.2], [7153.3, 3227.2]],
