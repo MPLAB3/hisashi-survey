@@ -826,6 +826,10 @@
           dimH(scene, bN, x1, dimY, CONV.fmt(lay.margin));
           scene.text((b0 + bN) / 2, dimY - scene.ps(4), CONV.fmtPitchNote(CONV.PITCH, lay.n), CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
           scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          const totY = dimY + 150;
+          scene.line(x0, extY0, x0, totY, "\u5BF8\u6CD5\u7DDA");
+          scene.line(x1, extY0, x1, totY, "\u5BF8\u6CD5\u7DDA");
+          dimH(scene, x0 + 14, x1 - 14, totY, CONV.fmt(lay.rail));
         } else {
           const row2 = dimY + scene.ps(10) / 1.5;
           const row3 = dimY + 2 * (scene.ps(10) / 1.5);
@@ -943,6 +947,7 @@
         if (split && split.joints.length > 0) {
           for (const j of split.joints) {
             const jx = x0 + j;
+            scene.text(jx + 276.2, yWall + 160.7, "\uFF2A", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
             scene.line(jx, y0, jx, y0 + stripH, "\u672C\u4F53\u30D1\u30CD\u30EB");
             const gTop = yWall - 18, gBot = yWall - 73.5;
             scene.line(jx - 15, gBot + 0.1, jx + 15, gBot + 0.1, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
