@@ -173,7 +173,18 @@
             idx = (idx - 1 + inners.length) % inners.length;
           }
         }
-        const units = [endL, ...inners, endR];
+        const innerSum = inners.reduce((a, b) => a + b, 0);
+        endR = U - endL - innerSum;
+        let units = [endL, ...inners, endR];
+        for (let iter = 0; iter < 200; iter++) {
+          const overIdx = units.findIndex((u) => u > 20 + 1e-9);
+          if (overIdx < 0) break;
+          const excess = units[overIdx] - 20;
+          const slackIdx = units.findIndex((u, i) => i !== overIdx && u + excess <= 20 + 1e-9);
+          if (slackIdx < 0) break;
+          units[overIdx] = 20;
+          units[slackIdx] += excess;
+        }
         const segments = units.map((u) => Math.round(u * PITCH * 10) / 10);
         const joints = [];
         let acc = 0;
