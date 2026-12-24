@@ -825,7 +825,11 @@
         const hl = Math.round((lay.rail + 10) * 10) / 10;
         const hlDimY = capDimY + scene.ps(7);
         scene.line(x0 + 9, hlDimY, x1 - 9, hlDimY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x0 - 5, 3674.4, x0 - 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x1 + 5, 3674.4, x1 + 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
         scene.text((x0 + x1) / 2, capDimY + scene.ps(7.5), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+        const pcx = (x0 + x1) / 2;
+        scene.items.push({ t: "line", x1: pcx, y1: 3633.3, x2: pcx, y2: 4426.7, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
         dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
         const noteY = y0 - scene.ps(7.8);
         scene.text((x0 + x1) / 2, noteY, `\u540A\u5143\u30AB\u30D0\u30FC\uFF0C\u5148\u7AEF\u6750\u3000\uFF2C\uFF1A${CONV.fmt(lay.rail)}`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
