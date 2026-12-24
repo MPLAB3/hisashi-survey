@@ -1202,10 +1202,12 @@
           scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1, y0 + stripH / 2, "\u5F15\u51FA\u7DDA");
         }
         if (nscale === 20) {
+          const inCollision = x1 + 125.7 > 5050 && x1 + 125.7 < 5560;
+          const drop = inCollision ? 70 : 0;
           scene.text(x1 + 125.7, y0 + 550.7, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
           scene.text(x1 + 62.7, y0 + 467.7, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
-          scene.text(x1 + 125.7, y0 - 93.3, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
-          scene.text(x1 + 62.7, y0 - 175.3, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 + 125.7, y0 - 93.3 - drop, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 + 62.7, y0 - 175.3 - drop, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         }
         if (split && split.nSeg > 1) {
           const spanY = y0 - 308.3;
