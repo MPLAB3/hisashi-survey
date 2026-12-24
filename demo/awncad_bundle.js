@@ -1336,7 +1336,7 @@
           const K = 3;
           const tshift = -K * (D - 1e3);
           const secF = loadStamp("section30_fixed.json");
-          const secT = loadStamp("section30_tip.json");
+          const secT = loadStamp(tip === "G" ? "section30_tip_g.json" : "section30_tip.json");
           if (sf === 1) {
             placeStampAbs(scene, secF, 0, 0);
             placeStampAbs(scene, secT, tshift, 0);
