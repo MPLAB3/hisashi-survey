@@ -63,7 +63,10 @@
   .q.answered{border-left-color:var(--done)}
   .q .qid{font-weight:700; margin-right:6px}
   .q .qmeta{font-size:11px; color:var(--sub)}
-  /* timeline */
+  
+
+
+/* timeline */
   .tl{position:relative; padding-left:18px}
   .tl:before{content:""; position:absolute; left:5px; top:4px; bottom:4px; width:2px; background:var(--line)}
   .ev{position:relative; margin-bottom:10px; font-size:12px}
@@ -129,6 +132,10 @@
 
 <h2>活動ログ</h2>
 <div class="card"><div class="tl" id="timeline"></div></div>
+
+<h2>参考資料インベントリ(父親解凍の13案件)</h2>
+<p style="font-size:12px;color:#5b6b7f">前田美好氏が解凍・提供した実納品図面13案件。色は先端材の種別(S=青/N=緑/T=橙/G=紫)、帯はレールで分割数を模式化。×数字は用紙倍率A3×N。<b>実図面そのものはアルフィン著作物のため公開せず、全て自前の模式図</b></p>
+<div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px"></div>
 
 <h2>リンク</h2>
 <div class="links">
@@ -263,6 +270,24 @@ const DATA = {
     {d:"2026-12-24", t:"T-A9/T-A6完了: 実図面の構造を解明 — 幾何は実寸1:1・用紙倍率は可変・文字2.6mm印刷不変・寸法は矢印なし線端のみ。初版仮説の誤りを反証ループで発見し訂正"}
   ]
 };
+
+/* 父親(前田美好)が解凍した参考資料13案件のインベントリ */
+DATA.inventory = [
+  {type:"ad2s", d:700,  w:2300,  num:"d2601036", scale:20, note:"第1段階の突合基準・最短", feat:["分割なし"]},
+  {type:"ad2t", d:500,  w:1200,  num:"f2601084", scale:20, note:"T1で特別オーダと判明・突合から除外", feat:["分割なし","除外"]},
+  {type:"ad2t", d:900,  w:1600,  num:"k2601099", scale:10, note:"右排水・as(後付)。唯一のx10用紙", feat:["分割なし","右排水"]},
+  {type:"ad2n", d:1000, w:1300,  num:"d2601078", scale:20, note:"N材・分割なし", feat:["分割なし"]},
+  {type:"ad2s", d:1000, w:6500,  num:"f2512074", scale:30, note:"2分割の実績参照", feat:["2分割"]},
+  {type:"ad2s", d:700,  w:29500, num:"t2601046", scale:80, note:"最長・as(後付)", feat:["8分割"]},
+  {type:"ad2s", d:1000, w:16200, num:"m2312122", scale:60, note:"指定割付(スコープ外の参照)", feat:["5分割","指定割付"]},
+  {type:"ad2t", d:900,  w:3500,  num:"k2601058", scale:20, note:"DR・食堂入口", feat:["分割なし","DR"]},
+  {type:"ad2n", d:900,  w:4400,  num:"ta2512008", scale:30, note:"N材最長クラス", feat:["2分割"]},
+  {type:"ad2g", d:850,  w:2600,  num:"ta2507112", scale:20, note:"G材・タテ樋図面あり", feat:["分割なし"]},
+  {type:"ad2g", d:850,  w:9000,  num:"f2511102", scale:30, note:"3分割×14/×11/×14構造を解読", feat:["3分割"]},
+  {type:"ad2g", d:850,  w:12500, num:"f2511103", scale:50, note:"4分割", feat:["4分割"]},
+  {type:"ad2g", d:970,  w:18000, num:"ta2605026B-1", scale:60, note:"G材最長", feat:["5分割"]}
+];
+
 /* ============ /DATA ============ */
 
 const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回答待ち", blocked:"ブロック", out:"スコープ外"};
@@ -416,6 +441,44 @@ $("#questions").innerHTML = DATA.questions.map(q=>
 /* specs */
 $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
   `<tr><td style="white-space:nowrap;font-weight:700;width:110px">${k}</td><td>${v}</td></tr>`).join("") + "</table>";
+
+
+/* inventory: 父親解凍の参考資料13案件(模式図付き) */
+(function(){
+  const tcol = {ad2s:"#2f7fd6", ad2n:"#2e9e5b", ad2t:"#e8a13c", ad2g:"#7c6aa8"};
+  const tname = {ad2s:"S材(標準)", ad2n:"N材", ad2t:"T材", ad2g:"G材"};
+  $("#inventory").innerHTML = DATA.inventory.map(it=>{
+    const W=150, H=46;
+    const barW = 110;
+    const segm = parseInt((it.feat.find(f=>f.includes("分割"))||"1分割").replace("分割なし","1分割").replace("分割",""))||1;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+    // セグメント分割されたレールの模式図
+    const sw = barW/segm;
+    for(let i=0;i<segm;i++){
+      svg += `<rect x="${16+i*sw+1.5}" y="14" width="${sw-3}" height="7" rx="1.5" fill="${tcol[it.type]}" opacity="0.85"/>`;
+    }
+    // パネルピッチの目盛り(199.7ピッチのイメージ)
+    const panels = Math.round(it.w/200);
+    for(let i=0;i<=Math.min(panels,40);i++){
+      const px = 16 + barW*i/Math.min(panels,40);
+      svg += `<line x1="${px}" y1="23" x2="${px}" y2="27" stroke="#9aa7b5" stroke-width="0.7"/>`;
+    }
+    svg += `<text x="2" y="20" font-size="7" fill="#5b6b7f">${it.type.replace("ad2","").toUpperCase()}</text>`;
+    svg += `<text x="16" y="36" font-size="7" fill="#5b6b7f">W${it.w.toLocaleString()}</text>`;
+    svg += `<text x="66" y="36" font-size="7" fill="#5b6b7f">D${it.d}</text>`;
+    svg += `<text x="100" y="36" font-size="7" fill="#5b6b7f">×${it.scale}</text>`;
+    svg += `<text x="16" y="44" font-size="6" fill="#9aa7b5">${it.num}</text>`;
+    svg += "</svg>";
+    const feats = it.feat.map(f=>`<span style="font-size:10px;background:#eef2f6;border-radius:3px;padding:0 4px;margin-right:3px">${f}</span>`).join("");
+    return `<div style="border:1px solid #e3e9ef;border-radius:8px;padding:8px;background:#fff">
+      <div style="font-size:12px;font-weight:700">${tname[it.type]||it.type}</div>
+      ${svg}
+      <div style="margin:3px 0">${feats}</div>
+      <div style="font-size:10px;color:#5b6b7f">${it.note}</div>
+    </div>`;
+  }).join("");
+})();
+
 
 /* timeline */
 $("#timeline").innerHTML = DATA.events.map(e=>
