@@ -866,7 +866,11 @@
         scene.text(cx - 14, 4448.1, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
         scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
         scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        for (const fx of [cx - 3 * 199.7, cx + 3 * 199.7]) {
+        const P = 199.7;
+        const railHalf = (x1 - x0) / 2;
+        let k = 3;
+        while (k > 1 && k * P > railHalf - P) k--;
+        for (const fx of [cx - k * P, cx + k * P]) {
           const top = 3274.6, bot = 3197.6, hw = 64.5, stem = 23.3, stemTop = 3380.1;
           scene.line(fx - hw, top, fx, bot, T);
           scene.line(fx, bot, fx + hw, top, T);
