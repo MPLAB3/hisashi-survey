@@ -955,9 +955,12 @@
         scene.items.push({ t: "line", x1: pcx, y1: NA.centerBot, x2: pcx, y2: NA.centerTop, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
         dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
         const noteY = y0 - scene.ps(7.8);
-        scene.text((x0 + x1) / 2, noteY, `\u540A\u5143\u30AB\u30D0\u30FC\uFF0C\u5148\u7AEF\u6750\u3000\uFF2C\uFF1A${CONV.fmt(lay.rail)}`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
-        scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1 + scene.ps(12.5), noteY + scene.ps(2.6), "\u5F15\u51FA\u7DDA");
-        scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1, y0 + stripH / 2, "\u5F15\u51FA\u7DDA");
+        const isSplit = split && split.joints.length > 0;
+        if (!isSplit) {
+          scene.text((x0 + x1) / 2, noteY, `\u540A\u5143\u30AB\u30D0\u30FC\uFF0C\u5148\u7AEF\u6750\u3000L\uFF1A${CONV.fmt(lay.rail)}`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+          scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1 + scene.ps(12.5), noteY + scene.ps(2.6), "\u5F15\u51FA\u7DDA");
+          scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1, y0 + stripH / 2, "\u5F15\u51FA\u7DDA");
+        }
         scene.text(x1 + scene.ps(6.3), y0 + D / 2 + scene.ps(4), "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         scene.text(x1 + scene.ps(6.3), y0 + D / 2 - scene.ps(0.1), "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         if (split && split.nSeg > 1) {
