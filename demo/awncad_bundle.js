@@ -1632,6 +1632,12 @@
                   }
                 }
               }
+              staticItems = staticItems.filter((it) => {
+                if (it.t !== "line") return true;
+                const isH1438 = Math.abs(it.y1 - 1438.5) < 1 && Math.abs(it.y1 - it.y2) < 0.01 && Math.max(it.x1, it.x2) > 2150 && Math.min(it.x1, it.x2) < 4400;
+                const isV2157 = Math.abs(it.x1 - 2157.8) < 1 && Math.abs(it.x1 - it.x2) < 0.01 && Math.max(it.y1, it.y2) > 1300;
+                return !(isH1438 || isV2157);
+              });
             }
           }
           if (N >= 50) {
@@ -1652,6 +1658,7 @@
           placeStatic(scene, staticItems);
           if (tip === "G" && N === 20) {
             placeStampAbs(scene, loadStamp("g_endcap_sheet1.json"), 0, 0);
+            placeStampAbs(scene, loadStamp("g_tipend_detail.json"), 0, 0);
           }
         }
         const FW = 420 * N, FH = 297 * N;
