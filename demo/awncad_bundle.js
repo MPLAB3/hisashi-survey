@@ -1655,10 +1655,20 @@
               });
             }
           }
+          if ((tip === "T" || tip === "N") && N === 20) {
+            staticItems = staticItems.filter((it) => {
+              const x = it.x !== void 0 ? it.x : (it.x1 + it.x2) / 2;
+              const y = it.y !== void 0 ? it.y : (it.y1 + it.y2) / 2;
+              return !(x > 4400 && x < 5700 && y > 700 && y < 2450);
+            });
+          }
           placeStatic(scene, staticItems);
           if (tip === "G" && N === 20) {
             placeStampAbs(scene, loadStamp("g_endcap_sheet1.json"), 0, 0);
             placeStampAbs(scene, loadStamp("g_tipend_detail.json"), 0, 0);
+          }
+          if ((tip === "T" || tip === "N") && N === 20) {
+            placeStampAbs(scene, loadStamp(tip === "T" ? "t_tipdetail.json" : "n_tipdetail.json"), 0, 0);
           }
         }
         const FW = 420 * N, FH = 297 * N;
@@ -1845,7 +1855,7 @@
         } else if (N >= 30) {
           const sf = N / 30;
           scene.items.push({ t: "text", x: 7089 * sf, y: 3346 * sf, s: tipLabel, h: 75 * sf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-        } else if (!(tip === "G" && N === 20)) {
+        } else if (!(N === 20 && (tip === "G" || tip === "T" || tip === "N"))) {
           scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
