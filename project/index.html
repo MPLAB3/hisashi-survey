@@ -101,9 +101,10 @@
 <div class="chartbox" id="burndown"></div>
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
-  <span><i style="background:#e05252"></i>総タスク数(スコープ)</span>
+  <span><i style="background:repeating-linear-gradient(90deg,#9aa7b4 0 6px,transparent 6px 10px)"></i>理想線(毎日均等に進めた場合のペース)</span>
+  <span><i style="background:#e8a13c"></i>スコープ増(タスク追加)</span>
 </div>
-<div class="note">タスクの追加(スコープ増)も線に反映。実納品図面の受領で正確なスコープが見えたため12/21に総数が増えている=悪いことではなく「見通しが正確になった」意味。</div>
+<div class="note">monday.com式バーンダウン: 青の実績線がグレーの理想線より下なら予定より速い・上なら遅れ。理想線は「現在の全スコープを1月末(仮目標)までに均等に終わらせるペース」。オレンジの縦線はタスク追加(スコープ増)で線が跳ね上がる理由 — 12/21の増加は実納品図面の受領で見通しが正確になった証拠。</div>
 
 <h2>カテゴリ別内訳(ブレイクダウン)</h2>
 <div class="chartbox" id="breakdown"></div>
@@ -344,56 +345,76 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   }).join("");
 })();
 
-/* burndown: 残タスク数1本線。スコープ増の日は注記。完了はテキスト表示 */
+/* burndown: monday.com式 — 実績線(青) + 理想線(グレー破線・開始時スコープ→目標日に0) */
 (function(){
   const parse = s => new Date(s+"T00:00:00");
   const start = parse(DATA.startDate);
-  const end = parse(DATA.updated);
-  const days = [];
-  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) days.push(new Date(d));
+  const today = parse(DATA.updated);
+  const TARGET = "2027-01-31"; // 仮目標: プロトタイプ完成=1月末(期限は未合意のため仮)
+  const target = parse(TARGET);
   const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const series = days.map(d=>{
+  // 全日列(開始〜目標)
+  const days = [];
+  for(let d=new Date(start); d<=target; d.setDate(d.getDate()+1)) days.push(new Date(d));
+  // 実績: 今日までの残数
+  const series = [];
+  for(const d of days){
     const ds = fmt(d);
+    if(d>today) break;
     let total=0, done=0;
     for(const t of DATA.tasks){
       if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
     }
-    return {d:ds, total, done, rem:total-done};
-  });
-  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=16, PR=16;
-  const maxV = Math.max(...series.map(s=>s.rem), 5);
-  const x = i => PL + (W-PL-PR) * (days.length===1?0:i/(days.length-1));
+    series.push({d:ds, total, done, rem:total-done});
+  }
+  const cur = series[series.length-1];
+  const totalNow = cur.total;
+  const W=Math.max(560, days.length*16), H=240, PL=34, PB=30, PT=18, PR=16;
+  const maxV = Math.max(totalNow, ...series.map(s=>s.rem), 5);
+  const x = d => PL + (W-PL-PR) * ((d-start)/(target-start));
+  const xi = i => x(days[i]);
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
   let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+  // グリッド
   for(let v=0; v<=maxV; v+=Math.ceil(maxV/5)){
     g += `<line x1="${PL}" y1="${y(v)}" x2="${W-PR}" y2="${y(v)}" stroke="#eef2f6"/>`;
     g += `<text x="${PL-5}" y="${y(v)+4}" font-size="10" fill="#8a97a5" text-anchor="end">${v}</text>`;
   }
-  series.forEach((s,i)=>{
-    if(i%Math.ceil(days.length/7)===0 || i===series.length-1)
-      g += `<text x="${x(i)}" y="${H-8}" font-size="9" fill="#8a97a5" text-anchor="middle">${s.d.slice(5)}</text>`;
+  // X軸ラベル(週1程度)
+  const step = Math.ceil(days.length/8);
+  days.forEach((d,i)=>{
+    if(i%step===0 || i===days.length-1)
+      g += `<text x="${xi(i)}" y="${H-8}" font-size="9" fill="#8a97a5" text-anchor="middle">${fmt(d).slice(5)}</text>`;
   });
-  // 残数エリア+線
-  const pts = series.map((s,i)=>`${x(i)},${y(s.rem)}`).join(" ");
-  const base = `${x(series.length-1)},${y(0)} ${x(0)},${y(0)}`;
-  g += `<polygon points="${pts} ${base}" fill="#2f7fd6" opacity="0.12"/>`;
+  // 今日より未来を薄く shading
+  g += `<rect x="${x(today)}" y="${PT}" width="${x(target)-x(today)}" height="${y(0)-PT}" fill="#f7fafc"/>`;
+  // 理想線: (開始, 現在の総スコープ) → (目標日, 0) のグレー破線
+  g += `<line x1="${x(start)}" y1="${y(totalNow)}" x2="${x(target)}" y2="${y(0)}" stroke="#9aa7b4" stroke-width="1.5" stroke-dasharray="6,4"/>`;
+  g += `<text x="${x(target)-6}" y="${y(0)-8}" font-size="9" fill="#9aa7b4" text-anchor="end">理想線(1月末に0)</text>`;
+  // 実績線(今日まで)
+  const pts = series.map((s)=>`${x(parse(s.d))},${y(s.rem)}`).join(" ");
+  const base = `${x(parse(cur.d))},${y(0)} ${x(start)},${y(0)}`;
+  g += `<polygon points="${pts} ${base}" fill="#2f7fd6" opacity="0.10"/>`;
   g += `<polyline points="${pts}" fill="none" stroke="#2f7fd6" stroke-width="2.5" stroke-linejoin="round"/>`;
-  series.forEach((s,i)=>{
-    g += `<circle cx="${x(i)}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6"><title>${s.d}: 残${s.rem}件(完了累積${s.done})</title></circle>`;
+  series.forEach((s)=>{
+    g += `<circle cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6"><title>${s.d}: 残${s.rem}件(完了累積${s.done})</title></circle>`;
   });
-  // スコープ増加の注記(前日比で総数が増えた日)
+  // スコープ増の注記
   for(let i=1;i<series.length;i++){
     const inc = series[i].total - series[i-1].total;
     if(inc>=3){
-      g += `<line x1="${x(i)}" y1="${y(series[i].rem)}" x2="${x(i)}" y2="${y(maxV)}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
-      g += `<text x="${x(i)}" y="${y(maxV)+12}" font-size="9" fill="#e8a13c" text-anchor="middle">+${inc}件</text>`;
+      const xx = x(parse(series[i].d));
+      g += `<line x1="${xx}" y1="${y(series[i].rem)}" x2="${xx}" y2="${y(maxV)}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
+      g += `<text x="${xx-4}" y="${y(maxV)+11}" font-size="9" fill="#e8a13c" text-anchor="end">+${inc}件</text>`;
     }
   }
+  // 今日マーカー
+  g += `<line x1="${x(today)}" y1="${PT}" x2="${x(today)}" y2="${y(0)}" stroke="#c7d2dc" stroke-width="1"/>`;
+  g += `<text x="${x(today)+3}" y="${y(0)-6}" font-size="9" fill="#8a97a5">今日</text>`;
   // 終端ラベル
-  const last = series[series.length-1];
-  const pct = last.total? Math.round(last.done/last.total*100):0;
-  g += `<text x="${x(series.length-1)-6}" y="${y(last.rem)+18}" font-size="12" font-weight="bold" fill="#2f7fd6" text-anchor="end">残り${last.rem}件</text>`;
-  g += `<text x="${PL}" y="${PT-4}" font-size="10" fill="#1d7a3f">完了累積${last.done}件(${pct}%)</text>`;
+  const pct = cur.total? Math.round(cur.done/cur.total*100):0;
+  g += `<text x="${x(today)-5}" y="${y(cur.rem)-8}" font-size="12" font-weight="bold" fill="#2f7fd6" text-anchor="end">残り${cur.rem}件</text>`;
+  g += `<text x="${PL}" y="${PT-5}" font-size="10" fill="#1d7a3f">完了累積${cur.done}件(${pct}%)</text>`;
   g += "</svg>";
   $("#burndown").innerHTML = g;
 })();
