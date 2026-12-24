@@ -1075,8 +1075,21 @@
           }
         }
       }
-      function placeTitleFields(scene, meta) {
+      function placeTitleFields(scene, meta, nscale = 20) {
         const F = (x, y, h, s) => scene.items.push({ t: "text", x, y, s, h, align: "ML", layer: "\u67A0", rot: 0 });
+        if (nscale === 30) {
+          if (meta.projectName) {
+            F(9780, 531, 90, meta.projectName);
+            if (meta.projectName2) F(9780, 403, 90, meta.projectName2);
+          }
+          if (meta.drawingNo) F(9751, 240, 69, meta.drawingNo);
+          if (meta.dateLong) F(11327, 667, 60, meta.dateLong);
+          if (meta.person1) F(10435, 237, 75, meta.person1);
+          if (meta.person2) F(10996, 237, 75, meta.person2);
+          if (meta.sheetNo !== void 0) F(11663, 272, 69, meta.sheetNo);
+          F(8758, 372, 90, meta.product || "\uFF21\uFF24\uFF12\uFF33");
+          return;
+        }
         if (meta.projectName) F(6480, 320, 60, meta.projectName);
         if (meta.drawingNo) F(6500, 160, 46, meta.drawingNo);
         if (meta.dateLong) F(7545, 444, 40, meta.dateLong);
@@ -1151,7 +1164,7 @@
           scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         }
         drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
-        if (N === 20) placeTitleFields(scene, meta);
+        placeTitleFields(scene, meta, N);
         return { scene, lay, comp };
       }
       if (typeof module !== "undefined") module.exports = { compose: compose2 };
