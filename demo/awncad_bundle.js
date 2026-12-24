@@ -1610,6 +1610,21 @@
               return true;
             });
           }
+          if (N >= 50) {
+            const SECBOX = {
+              50: [11822, 18666, 1939, 4887],
+              60: [13780, 22106, 2200, 6212],
+              80: [13065, 22319, 2864, 6635]
+            }[N];
+            if (SECBOX) {
+              const [bx0, bx1, by0, by1] = SECBOX;
+              staticItems = staticItems.filter((it) => {
+                const x = it.x !== void 0 ? it.x : (it.x1 + it.x2) / 2;
+                const y = it.y !== void 0 ? it.y : (it.y1 + it.y2) / 2;
+                return !(x > bx0 && x < bx1 && y > by0 && y < by1);
+              });
+            }
+          }
           placeStatic(scene, staticItems);
         }
         const FW = 420 * N, FH = 297 * N;
@@ -1725,33 +1740,40 @@
           const dx1 = drain === "right" ? px1 - 652 : px0 + 652 - 520;
           T2(dx1, py + 215, "\u843D\u3057\u53E3 30\u03C6");
         }
-        if (N >= 30 && N < 50) {
+        if (N >= 30) {
           const sf = N / 30;
           const K = 3;
           const tshift = -K * (D - 1e3);
           const isG30 = tip === "G";
+          const ANCHOR = { 30: [5236.8, 3003.7], 50: [17460, 3687], 60: [20906, 5012], 80: [20810, 5135] }[N] || [5236.8, 3003.7];
+          const ox = ANCHOR[0] - 5236.8 * sf, oy = ANCHOR[1] - 3003.7 * sf;
           const secF = loadStamp(isG30 ? "section30_g_wallzone.json" : "section30_fixed.json");
           const secT = loadStamp(isG30 ? "section30_g_tipzone.json" : tip === "N" ? "section30_tipfit_n.json" : "section30_tip.json");
-          if (sf === 1) {
-            placeStampAbs(scene, secF, 0, 0);
-            placeStampAbs(scene, secT, tshift, 0);
-          } else {
-            for (const it of secF) {
-              const q = Object.assign({}, it);
-              for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) if (typeof q[k] === "number") q[k] = q[k] * sf;
-              scene.items.push(q);
+          const DROPLBL = /* @__PURE__ */ new Set(["\u65AD\u9762\u56F3", "S=1:10", "\u5148\u7AEF\u4E0B\u7AEF", "\u540A\u5143\u4E0B\u7AEF", "2.0\xB0\u4EE5\u4E0A"]);
+          const filterLbl = (arr) => N >= 50 ? arr.filter((p) => !(p.t === "text" && DROPLBL.has(String(p.s || "").trim()))) : arr;
+          const isX = (k) => k === "x" || k === "x1" || k === "x2" || k === "cx";
+          const isY = (k) => k === "y" || k === "y1" || k === "y2" || k === "cy";
+          for (const it of filterLbl(secF)) {
+            const q = Object.assign({}, it);
+            for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) {
+              if (typeof q[k] !== "number") continue;
+              q[k] = q[k] * sf + (isX(k) ? ox : isY(k) ? oy : 0);
             }
-            for (const it of secT) {
-              const q = Object.assign({}, it);
-              for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) if (typeof q[k] === "number") q[k] = q[k] * sf + (k.startsWith("x") || k === "cx" ? tshift : 0);
-              scene.items.push(q);
+            scene.items.push(q);
+          }
+          for (const it of filterLbl(secT)) {
+            const q = Object.assign({}, it);
+            for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) {
+              if (typeof q[k] !== "number") continue;
+              q[k] = q[k] * sf + (isX(k) ? tshift * sf + ox : isY(k) ? oy : 0);
             }
+            scene.items.push(q);
           }
           if (isG30) {
             for (const p2 of loadStamp("section30_g_span.json")) {
               if (p2.t !== "line") continue;
               const tipIs1 = p2.x1 < p2.x2;
-              scene.line((p2.x1 + (tipIs1 ? tshift : 0)) * sf, p2.y1 * sf, (p2.x2 + (tipIs1 ? 0 : tshift)) * sf, p2.y2 * sf, p2.layer);
+              scene.line((p2.x1 + (tipIs1 ? tshift : 0)) * sf + ox, p2.y1 * sf + oy, (p2.x2 + (tipIs1 ? 0 : tshift)) * sf + ox, p2.y2 * sf + oy, p2.layer);
             }
           } else {
             const S30 = [
@@ -1761,15 +1783,27 @@
               [[5240.3, 2904.7], [2279.8, 2801.4]]
             ];
             for (const [[wx, wy], [tx, ty]] of S30) {
-              scene.line(wx * sf, wy * sf, (tx + tshift) * sf, ty * sf, "\u672C\u4F53\u30D1\u30CD\u30EB");
+              scene.line(wx * sf + ox, wy * sf + oy, (tx + tshift) * sf + ox, ty * sf + oy, "\u672C\u4F53\u30D1\u30CD\u30EB");
             }
-            scene.items.push({ t: "line", x1: (1859.2 + tshift) * sf, y1: 2814.1 * sf, x2: 5056.9 * sf, y2: 2814.1 * sf, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+            scene.items.push({ t: "line", x1: (1859.2 + tshift) * sf + ox, y1: 2814.1 * sf + oy, x2: 5056.9 * sf + ox, y2: 2814.1 * sf + oy, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
           }
-          scene.line((2286.7 + tshift) * sf, 3577.5 * sf, 5244.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
-          scene.line((2265.7 + tshift) * sf, 3244.5 * sf, (2265.7 + tshift) * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
-          scene.line(5265.7 * sf, 3391.6 * sf, 5265.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
-          scene.items.push({ t: "text", x: (3636 + tshift / 2) * sf, y: 3593 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
-          scene.items.push({ t: "text", x: 2831.09 * sf, y: 5430.29 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 90 });
+          scene.line((2286.7 + tshift) * sf + ox, 3577.5 * sf + oy, 5244.7 * sf + ox, 3577.5 * sf + oy, "\u5BF8\u6CD5\u7DDA");
+          scene.line((2265.7 + tshift) * sf + ox, 3244.5 * sf + oy, (2265.7 + tshift) * sf + ox, 3577.5 * sf + oy, "\u5BF8\u6CD5\u7DDA");
+          scene.line(5265.7 * sf + ox, 3391.6 * sf + oy, 5265.7 * sf + ox, 3577.5 * sf + oy, "\u5BF8\u6CD5\u7DDA");
+          scene.items.push({ t: "text", x: (3636 + tshift / 2) * sf + ox, y: 3593 * sf + oy, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+          if (N < 50) {
+            scene.items.push({ t: "text", x: 2831.09 * sf, y: 5430.29 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 90 });
+          }
+          if (N >= 50) {
+            const LBL = {
+              50: { "\u65AD\u9762\u56F3": [15138, 2532, 150], "S=1:10": [16344, 2531, 150], "\u5148\u7AEF\u4E0B\u7AEF": [12524, 2839, 130], "\u540A\u5143\u4E0B\u7AEF": [12519, 3550, 130], "2.0\xB0\u4EE5\u4E0A": [16251, 3160, 130] },
+              60: { "\u65AD\u9762\u56F3": [17717, 2845, 180], "S=1:10": [17572, 2474, 180], "\u5148\u7AEF\u4E0B\u7AEF": [14154, 4006, 153], "\u540A\u5143\u4E0B\u7AEF": [14148, 4844, 153], "2.0\xB0\u4EE5\u4E0A": [19500, 4050, 156] },
+              80: { "\u65AD\u9762\u56F3": [17695, 3187, 240], "S=1:10": [19501, 3187, 240], "\u5148\u7AEF\u4E0B\u7AEF": [14112, 3984, 208], "\u540A\u5143\u4E0B\u7AEF": [14105, 5129, 208], "2.0\xB0\u4EE5\u4E0A": [19200, 4300, 208] }
+            }[N];
+            for (const [s, [lx, ly, lh]] of Object.entries(LBL)) {
+              scene.items.push({ t: "text", x: lx, y: ly, s, h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+            }
+          }
         }
         const TIPLABEL = { S: "\uFF33\u6750\uFF08\u5148\u7AEF\u5316\u7CA7\u6750\uFF09", T: "\uFF34\u6750\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "G\u6750\uFF08\u6A0B\u4ED8\uFF09", N: "\uFF2E\u6750\uFF08\u5316\u7CA7\u6A0B\u7121\uFF09" };
         const tipLabel = TIPLABEL[tip] || TIPLABEL.S;
