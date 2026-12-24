@@ -823,6 +823,8 @@
         scene.text(x0 + 34.4, capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         scene.text(x1 - scene.ps(20), capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         const hl = Math.round((lay.rail + 10) * 10) / 10;
+        const hlDimY = capDimY + scene.ps(7);
+        scene.line(x0 + 9, hlDimY, x1 - 9, hlDimY, "\u5BF8\u6CD5\u7DDA");
         scene.text((x0 + x1) / 2, capDimY + scene.ps(7.5), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
         dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
         const noteY = y0 - scene.ps(7.8);
@@ -860,10 +862,12 @@
         scene.text(cx - 14, 4448.1, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
         scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
         scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        for (const fx of [x0 + 613, x0 + 1747]) {
-          const top = 3274.6, bot = 3197.6, hw = 64.5;
+        for (const fx of [cx - 3 * 199.7, cx + 3 * 199.7]) {
+          const top = 3274.6, bot = 3197.6, hw = 64.5, stem = 23.3, stemTop = 3380.1;
           scene.line(fx - hw, top, fx, bot, T);
           scene.line(fx, bot, fx + hw, top, T);
+          scene.line(fx - stem, top, fx - stem, stemTop, T);
+          scene.line(fx + stem, top, fx + stem, stemTop, T);
         }
       }
       if (typeof module !== "undefined") module.exports = { drawAnnotations };
