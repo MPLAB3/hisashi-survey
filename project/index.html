@@ -291,8 +291,9 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   const end = parse(DATA.updated);
   const days = [];
   for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) days.push(new Date(d));
+  const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const series = days.map(d=>{
-    const ds = d.toISOString().slice(0,10);
+    const ds = fmt(d);
     let total=0, done=0;
     for(const t of DATA.tasks){
       if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
@@ -387,7 +388,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
 $("#questions").innerHTML = DATA.questions.map(q=>
   `<div class="q ${q.status==='answered'?'answered':''}">
     <span class="qid">${q.id}</span>${q.title}
-    <div class="qmeta">影響: ${q.impact} ／ 質問日: ${q.asked} ／ 状態: ${q.status==='waiting'?('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)')):'回答済み'}</div>
+    <div class="qmeta"><span style="white-space:nowrap">影響: ${q.impact}</span> ／ <span style="white-space:nowrap">質問日: ${q.asked}</span> ／ <span style="white-space:nowrap">状態: ${q.status==='waiting'?('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)')):'回答済み'}</span></div>
   </div>`).join("");
 
 /* specs */
