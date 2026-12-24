@@ -146,7 +146,7 @@ const DATA = {
 
   phases: [
     {key:"A", name:"Phase A: 第1段階コア縦スライス", desc:"図枠抽出+DXF作曲+突合検証(S材分割なし)", active:true},
-    {key:"B", name:"Phase B: 入力・UI層", desc:"CLI→入力拡張→WPF Windowsアプリ"},
+    {key:"B", name:"Phase B: 入力・UI層", desc:"CLI→入力拡張→Tauriデスクトップアプリ"},
     {key:"C", name:"Phase C: バリエーション拡張", desc:"N/T/G材・排水対応(T1-T7で確定)"},
     {key:"D", name:"Phase D: 長尺分割", desc:"分割エンジン+JP挿入(データ逆算は先行可)"},
     {key:"E", name:"Phase E: 第2〜4段階", desc:"壁種類5種→サポートポール→LED(契約後)"},
@@ -171,27 +171,28 @@ const DATA = {
     {cat:"検証", title:"公式ボルトピッチ表との数値一致確認(W4000)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
     {cat:"検証", title:"パネル番号方向の実測検証(右端=1・全サイズ)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
     // --- 進行中 ---
-    {cat:"要件", title:"開発プラン策定+管理ダッシュボード構築", status:"doing", phase:"A", created:"2026-12-24"},
+    {cat:"要件", title:"開発プラン策定+管理ダッシュボード構築", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-24", note:"以降は運用として継続更新"},
     {cat:"DXF", title:"A1 テンプレート抽出ツール(Python): 図枠/詳細部品のライブラリ化", status:"todo", phase:"A", created:"2026-12-24", note:"オフライン工具なので製品言語と独立。ezdxf使用"},
-    {cat:"DXF", title:"A2 シーンモデル設計(デモgen.jsを製品コアに育てる)", status:"doing", phase:"A", created:"2026-12-24", note:"Tauri決定に伴いJS/TSが製品コア。デモ実装を母体にする"},
+    {cat:"DXF", title:"A2 シーンモデル設計(デモgen.jsを製品コアに育てる)", status:"todo", phase:"A", created:"2026-12-24", note:"Tauri決定に伴いJS/TSが製品コア。デモ実装を母体にする"},
     {cat:"DXF", title:"A3 DXF作曲エンジン(テンプレート配置+パラメトリック描画)", status:"todo", phase:"A", created:"2026-12-24"},
-    {cat:"検証", title:"A4 セマンティック検証器(Python+ezdxfで独立実装)", status:"todo", phase:"A", created:"2026-12-24", note:"製品のACadSharpと別実装で交差検証"},
+    {cat:"検証", title:"A4 セマンティック検証器(Python+ezdxfで独立実装)", status:"todo", phase:"A", created:"2026-12-24", note:"製品コア(JS)と別実装で交差検証。ライブラリの共通バグを見逃さないため"},
     {cat:"検証", title:"A5 単体案件の突合検証+ラスタ視覚回帰(d700w2300等)", status:"todo", phase:"A", created:"2026-12-24"},
     {cat:"UI", title:"B1 CLI版ジェネレータ(バッチ生成・検証用)", status:"todo", phase:"B", created:"2026-12-24"},
-    {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"todo", phase:"B", created:"2026-12-24"},
+    {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"todo", phase:"B", created:"2026-12-24", note:"落とし口の口径・形状は標準部品か要確認(次回質問候補)"},
+    {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"todo", phase:"B", created:"2026-12-24", note:"T6回答の転記元。父親経由で実物をもらう"},
     {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"todo", phase:"B", created:"2026-12-24"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"todo", phase:"B", created:"2026-12-24",
       note:"12/24決定: 検証済みJS生成エンジンを内包したオフラインWindows exe。Avalonia/C#案は破棄"},
     {cat:"長尺", title:"D1 分割エンジンの仮説実装(×14/×11/×14構造は解読済み)", status:"todo", phase:"D", created:"2026-12-24"},
     {cat:"長尺", title:"D2 長尺実図面5件との突合でセグメント長ルールを逆算", status:"todo", phase:"D", created:"2026-12-24",
-      note:"T5回答: 形材は輸送のため4000以下が根本制約。中央を長く端を短く"},
+      note:"T5回答: 形材は輸送のため4000以下が根本制約。ただしw9000実績は中央2596で端3195より短く、「中央を長く」と矛盾 — 実データで要整合"},
     {cat:"長尺", title:"D3 JP挿入ロジック(15mごと/中央左/−10〜+8mm)", status:"todo", phase:"D", created:"2026-12-24"},
     {cat:"DXF", title:"T-A6 寸法プリミティブ構造の解析(矢印形状/テキスト配置)", status:"todo", phase:"A", created:"2026-12-24",
       note:"実納品はDIMENSION不使用・LINE+TEXT分解形式と判明。これの再現が作曲の前提"},
     {cat:"DXF", title:"T-A9 座標系/縮尺の解析(用紙座標とS=1:10等の関係)", status:"todo", phase:"A", created:"2026-12-24"},
     {cat:"検証", title:"T-A7 出力バージョン決定(AC1015 ANSI_932 vs AC1021 UTF-8)", status:"todo", phase:"A", created:"2026-12-24",
       note:"実納品はAC1015+ANSI_932。実機で開き比較して決定"},
-    {cat:"検証", title:"T-A8 実納品DXF期待値抽出器(突合マスタ生成)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"検証", title:"T-A8 実納品DXF期待値抽出器(突合マスタ生成)", status:"todo", phase:"A", created:"2026-12-24", note:"f2601084は特別オーダのため突合母集団から除外(T1指示)"},
     {cat:"UI", title:"T-B5 Tauriスパイク(既存デモUIをデスクトップexe化する実証)", status:"todo", phase:"B", created:"2026-12-24"},
     {cat:"DXF", title:"C1 N材対応(先端部品の抽出と配置)", status:"todo", phase:"C", created:"2026-12-24"},
     // --- 回答待ち ---
@@ -215,26 +216,31 @@ const DATA = {
   ],
 
   questions: [
-    {id:"T1", title:"T材でボルト間隔が199.7以外(149.7/249.7)になる理由は?", impact:"T材の図面が作れない(C3)", status:"answered", answer:"その案件だけの特別対応。f2601084は参考資料から除外。通常は149.8/199.7", asked:"2026-12-21"},
-    {id:"T2", title:"端部パネル50型/100型の決まり(偶数/奇数仮説)は<span style=\"white-space:nowrap\">正しいか?</span>", impact:"端部納まりの寸法(C4)", status:"answered", answer:"その通り(偶数/奇数仮説が確定)", asked:"2026-12-21"},
-    {id:"T3", title:"指定割付はどう指定されてくるか(図面/寸法リスト)?", impact:"指定割付入力の設計(D4)", status:"answered", answer:"割付図や寸法表が客から来る。指定割付は自動作図から除外", asked:"2026-12-21"},
-    {id:"T4", title:"片側排水でフタを閉じるのは排水と反対側か?", impact:"排水図面の注記(C5)", status:"answered", answer:"A: 排水と反対側を閉じる(両端/右/左の3パターン)", asked:"2026-12-21"},
-    {id:"T5", title:"分割レールの長さはどう決めるか?", impact:"分割エンジンの確定(D1)。ただし実データ逆算を並行実施", status:"answered", answer:"真ん中を長く端を短く。形材は輸送のため4000mm以下が根本制約", asked:"2026-12-21"},
-    {id:"T6", title:"タイトル欄(工事名等)は誰がどう入れるか?", impact:"入力UIの設計(B3)", status:"answered", answer:"アルフィンの資料(作図依頼書)を転記する", asked:"2026-12-21"},
-    {id:"T7", title:"吊元カバー(上)(下)の寸法の決まりは?", impact:"製作図要素(C6)", status:"answered", answer:"分割なしはレール同長。2分割はレール継ぎ右199.7にカバー継ぎ", asked:"2026-12-21"},
+    {id:"T1", title:"T材でボルト間隔が199.7以外(149.7/249.7)になる理由は?", impact:"T材の図面が作れない(C3)", status:"answered", answered:"2026-12-23", answer:"その案件だけの特別対応。f2601084は参考資料から除外。通常は149.8/199.7", asked:"2026-12-21"},
+    {id:"T2", title:"端部パネル50型/100型の決まり(偶数/奇数仮説)は<span style=\"white-space:nowrap\">正しいか?</span>", impact:"端部納まりの寸法(C4)", status:"answered", answered:"2026-12-23", answer:"その通り(偶数/奇数仮説が確定)", asked:"2026-12-21"},
+    {id:"T3", title:"指定割付はどう指定されてくるか(図面/寸法リスト)?", impact:"指定割付入力の設計(D4)", status:"answered", answered:"2026-12-23", answer:"割付図や寸法表が客から来る。指定割付は自動作図から除外", asked:"2026-12-21"},
+    {id:"T4", title:"片側排水でフタを閉じるのは排水と反対側か?", impact:"排水図面の注記(C5)", status:"answered", answered:"2026-12-23", answer:"A: 排水と反対側を閉じる(両端/右/左の3パターン)", asked:"2026-12-21"},
+    {id:"T5", title:"分割レールの長さはどう決めるか?", impact:"分割エンジンの確定(D1)。ただし実データ逆算を並行実施", status:"answered", answered:"2026-12-23", answer:"真ん中を長く端を短く。形材は輸送のため4000mm以下が根本制約", asked:"2026-12-21"},
+    {id:"T6", title:"タイトル欄(工事名等)は誰がどう入れるか?", impact:"入力UIの設計(B3)", status:"answered", answered:"2026-12-23", answer:"アルフィンの資料(作図依頼書)を転記する", asked:"2026-12-21"},
+    {id:"T7", title:"吊元カバー(上)(下)の寸法の決まりは?", impact:"製作図要素(C6)", status:"answered", answered:"2026-12-23", answer:"分割なしはレール同長。2分割はレール継ぎ右199.7にカバー継ぎ", asked:"2026-12-21"},
     {id:"B1", title:"アルフィンへの実現可否回答<span style=\"white-space:nowrap\">(ドラフト済み・送信承認)</span>", impact:"契約の起点。送らないと話が進まない", status:"waiting", asked:"2026-12-21", who:"ユーザ"}
   ],
 
   specs: [
     ["ボルト位置","レール基準で固定(パネル実寸に連動しない)"],
-    ["ボルトピッチ","199.7mm(形材寸法+隙間の勘案値)"],
+    ["ボルトピッチ","199.7mm厳密(形材寸法+隙間の勘案値。ロットズレは図面に反映しない)"],
     ["パネル番号","右端を1として左へ2,3,…(施工も右から)"],
     ["レール長","round1(L×0.9985)、庇L=レール+10"],
     ["出入隅","AD2は禁止(製品仕様)"],
     ["納品形式","DXF・独立A3図面"],
     ["第1段階","壁種類指定なし・まっすぐ・L=900-4000・D=300-1000"],
     ["JP","四角囲み「JP」表記・15mごと1ヶ所・中央/中央左・調整−10〜+8mm"],
-    ["分割","4001-8000は2分割・8001-12000は3分割・レールとカバーで分割位置をずらす"],
+    ["分割","形材は輸送上4000mm以下が根本制約(T5確定)。分割数配分は実図面で検証中(D2)"],
+    ["端部パネル","L%200=100→50型、L%200=0→100型(T2確定)"],
+    ["排水","両端/右/左の3パターン。フタは排水と反対側(T4確定)"],
+    ["タイトル欄","作図依頼書(営業記入)からの転記(T6確定)"],
+    ["指定割付","自動作図のスコープ外(T3確定)"],
+    ["T材","通常の対称割付。f2601084は特別オーダで参照除外(T1確定)"],
     ["入力","出幅・長さ・先端部材形状・吊元躯体構造(+排水仕様が必要)"],
     ["現行作業","1件30分・ボトルネックは寸法計算"]
   ],
@@ -247,9 +253,9 @@ const DATA = {
     {d:"2026-12-21", t:"13図面の精査レビュー。T材不等ピッチ等の重大発見"},
     {d:"2026-12-21", t:"対話式デモ公開。公式ピッチ表と数値一致を確認"},
     {d:"2026-12-21", t:"第2弾質問T1-T7公開。アルフィン回答ドラフト作成"},
-    {d:"2026-12-24", t:"開発プラン策定(20視点レビュー)。このダッシュボードを構築"},
-    {d:"2026-12-24", t:"ディープリサーチ+20視点×10ループレビュー。実納品は寸法プリミティブ形式と判明・UIはAvaloniaに方針変更・寸法エンティティ不要で実装単純化"},
     {d:"2026-12-23", t:"第2弾アンケート回答(T1-T7)を受領 — ブロッカーほぼ全滅。T材は特別対応除外・指定割付はスコープ外・輸送制約4000判明"},
+    {d:"2026-12-24", t:"開発プラン策定(20視点レビュー)。このダッシュボードを構築"},
+    {d:"2026-12-24", t:"ディープリサーチ+20視点×10ループレビュー。実納品は寸法プリミティブ形式と判明・寸法エンティティ不要で実装単純化"},
     {d:"2026-12-24", t:"20視点×国内外のOSS徹底検証(oss_verification_20p.md)。庇専用OSS非存在を確認・参照実装とezdxf採用資産を特定"},
     {d:"2026-12-24", t:"アーキテクチャ決定: Tauri方式(Rust+検証済みJS生成エンジン)でオフラインWindows exe。C#/Avalonia案は破棄"}
   ]
@@ -338,8 +344,8 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
 /* breakdown: stacked horizontal bars per category */
 (function(){
   const cats = [...new Set(DATA.tasks.map(t=>t.cat))];
-  const order = ["done","doing","todo","waiting","blocked"];
-  const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252"};
+  const order = ["done","doing","todo","waiting","blocked","out"];
+  const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252",out:"#7c6aa8"};
   const rows = cats.map(c=>{
     const ts = DATA.tasks.filter(t=>t.cat===c);
     const cnt = {}; order.forEach(o=>cnt[o]=ts.filter(t=>t.status===o).length);
@@ -401,7 +407,7 @@ $("#questions").innerHTML = DATA.questions.map(q=>
   `<div class="q ${q.status==='answered'?'answered':''}">
     <span class="qid">${q.id}</span>${q.title}
     ${q.answer?`<div style="font-size:12px;margin-top:3px"><b>回答:</b> ${q.answer}</div>`:""}
-    <div class="qmeta"><span style="white-space:nowrap">影響: ${q.impact}</span> ／ <span style="white-space:nowrap">質問日: ${q.asked}</span> ／ <span style="white-space:nowrap">状態: ${q.status==='answered'?'回答済み(12/23受領)':('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)'))}</span></div>
+    <div class="qmeta"><span style="white-space:nowrap">影響: ${q.impact}</span> ／ <span style="white-space:nowrap">質問日: ${q.asked}</span> ／ <span style="white-space:nowrap">状態: ${q.status==='answered'?('回答済み('+(q.answered||'').slice(5).replace('-','/')+'受領)'):('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)'))}</span></div>
   </div>`).join("");
 
 /* specs */
