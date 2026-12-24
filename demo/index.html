@@ -82,6 +82,10 @@
           <option value="atozuke">木造後付け(下地補強あり)</option>
         </select>
       </div>
+      <div class="inp">
+        <label>指定割付</label>
+        <input id="inSplit" placeholder="例) 15,17,17,17,15" style="width:170px">
+      </div>
     </div>
     <div class="vals" id="vals"></div>
     <div class="warn" id="warn"></div>
@@ -151,7 +155,13 @@
   const fmt = v => (Math.abs(v - Math.round(v)) < 0.001) ? String(Math.round(v)) : v.toFixed(1);
   let lastScene = null, lastL = 2300, lastD = 700;
 
-  function meta() {
+  function parseSplit() {
+  const v = document.getElementById("inSplit").value.trim();
+  if (!v) return null;
+  const arr = v.split(/[,,、\s]+/).map(Number).filter(n => Number.isFinite(n) && n > 0);
+  return arr.length >= 2 ? arr : null;
+}
+function meta() {
     const today = new Date();
     const yy = String(today.getFullYear()).slice(2);
     const mm = String(today.getMonth()+1).padStart(2,'0');
@@ -173,7 +183,7 @@
     err.style.display = 'none';
     let r;
     try {
-      r = AwningCAD.compose({ L, D, tip: document.getElementById("inTip").value, meta: meta(), drain: document.getElementById("inDrain").value, wallType: document.getElementById("inWall").value });
+      r = AwningCAD.compose({ L, D, tip: document.getElementById("inTip").value, meta: meta(), drain: document.getElementById("inDrain").value, wallType: document.getElementById("inWall").value, splitSpec: parseSplit() });
     } catch(e) {
       err.textContent = "生成エラー: " + e.message;
       err.style.display = 'block';
@@ -201,8 +211,21 @@
       `<tr><td>庇L(端部フタ込)</td><td>${fmt(hl)}</td></tr>` +
       `<tr><td>パネル番号</td><td>右端が1番(右から施工)</td></tr>`;
     const w = document.getElementById('warn');
+    let warns = [];
     if (L > 2700) {
-      w.textContent = `L=${L}は内容(寸法・割付)は正確です。L≤2700では実納品と同じレイアウトで再現され、それ以上でも断面図との衝突がないことを検証済みです。`;
+      warns.push(`L=${L}は内容(寸法・割付)は正確です。L≤2700では実納品と同じレイアウトで再現され、それ以上でも断面図との衝突がないことを検証済みです。`);
+    }
+    // 指定割付の合計チェック — レール長(L×0.9985)と±5mm以内でないと自動配分にフォールバックされる
+    const sp = parseSplit();
+    if (sp) {
+      const rail = Math.round(L * 0.9985 * 10) / 10;
+      const total = sp.reduce((a, b) => a + b, 0) * 199.7;
+      if (Math.abs(total - rail) >= 5) {
+        warns.push(`指定割付の合計(${fmt(total)})がレール長(${fmt(rail)})と合いません。自動配分で出力されています — 合計が${(rail/199.7).toFixed(1)}パネル分になるよう調整してください`);
+      }
+    }
+    if (warns.length) {
+      w.innerHTML = warns.join('<br>');
       w.style.display = 'block';
     } else {
       w.style.display = 'none';
@@ -211,6 +234,8 @@
   inL.addEventListener('change', regen);
   inTip.addEventListener('change', regen);
   inDrain.addEventListener('change', regen);
+  document.getElementById('inWall').addEventListener('change', regen);
+  document.getElementById('inSplit').addEventListener('input', regen);
   inD.addEventListener('change', regen);
   ['mProject','mNo','mP1','mP2'].forEach(id => document.getElementById(id).addEventListener('input', regen));
   regen();

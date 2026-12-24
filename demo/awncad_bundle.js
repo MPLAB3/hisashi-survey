@@ -1295,7 +1295,7 @@
           bigScale: f
         };
       }
-      function compose2({ L, D, tip, meta = {}, drain = "both", wallType = "standard" }) {
+      function compose2({ L, D, tip, meta = {}, drain = "both", wallType = "standard", splitSpec = null }) {
         const layPre = boltLayout(L);
         const LAYOUT = selectLayout(L, layPre.rail);
         const N = LAYOUT.N;
@@ -1308,7 +1308,28 @@
         scene.line(FW, 0, FW, FH, "DEFPOINTS");
         scene.line(FW, FH, 0, FH, "DEFPOINTS");
         scene.line(0, FH, 0, 0, "DEFPOINTS");
-        const split = splitLayout(L);
+        let split = splitLayout(L);
+        let isCustomSplit = false;
+        if (Array.isArray(splitSpec) && splitSpec.length >= 2) {
+          const rail = lay.rail;
+          const units = splitSpec.map((v) => Math.round(v));
+          const totalMm = units.reduce((a, b) => a + b, 0) * 199.7;
+          if (Math.abs(totalMm - rail) < 5) {
+            const joints = [];
+            let acc = 0;
+            for (let i = 0; i < units.length - 1; i++) {
+              acc += units[i];
+              joints.push(Math.round(acc * 199.7 * 10) / 10);
+            }
+            split = {
+              nSeg: units.length,
+              joints,
+              omit: joints.map((j) => Math.round((j - 199.7) * 10) / 10),
+              segments: units.map((u) => Math.round(u * 199.7 * 10) / 10)
+            };
+            isCustomSplit = true;
+          }
+        }
         const cx0 = Math.round((INNER_HALF_CENTER * N - lay.rail / 2) * 10) / 10;
         const frontX0 = N >= 30 ? cx0 : LAYOUT.front.x0;
         drawFrontView(scene, frontX0, LAYOUT.front.y0, lay, L, split, N);
@@ -1363,6 +1384,12 @@
           scene.items.push({ t: "text", x: 11558 * bf, y: 7599 * bf, s: Lfmt, h: 90 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         } else {
           scene.items.push({ t: "text", x: 7759, y: 5043, s: Lfmt, h: 60, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        }
+        if (isCustomSplit) {
+          const bf = N >= 30 ? N / 20 : 1;
+          const lx = N >= 30 ? 7759 * (N / 20) : 7759;
+          const ly = N >= 30 ? 5043 * (N / 20) : 5043;
+          scene.items.push({ t: "text", x: lx + 24 * bf, y: ly + 150 * bf, s: "\u6307\u5B9A\u5272\u4ED8", h: 60 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         if (drain === "right" || drain === "left") {
           const bf = N >= 30 ? N / 20 : 1;
