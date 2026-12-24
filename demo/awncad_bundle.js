@@ -1282,22 +1282,35 @@
           scene.line(6987.8, 1379.9, 6015.3, 1346, "\u672C\u4F53\u30D1\u30CD\u30EB");
           scene.line(6988.1, 1371.9, 6011.6, 1337.8, "\u672C\u4F53\u30D1\u30CD\u30EB");
           const shift = 2 * (D - 700);
-          const secFixed = loadStamp("section_fixed.json");
-          const secTip = loadStamp("section_tip.json");
-          placeStampAbs(scene, secFixed, 0, 0);
-          placeStampAbs(scene, secTip, shift, 0);
-          const SLOPES = [
-            [[5779.7, 3179.2], [7153.3, 3227.2]],
-            [[5777.2, 3249.2], [7150.9, 3297.2]],
-            [[5777.4, 3245.2], [7151, 3293.2]],
-            [[5779.6, 3183.2], [7153.2, 3231.2]]
-          ];
-          for (const [[wx, wy], [tx, ty]] of SLOPES) {
-            scene.line(wx, wy, tx + shift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          if (tip === "G") {
+            const gshift = 2 * (D - 850);
+            placeStampAbs(scene, loadStamp("section_g_tipzone.json"), 0, 0);
+            placeStampAbs(scene, loadStamp("section_g_wallzone.json"), gshift, 0);
+            for (const p of loadStamp("section_g_span.json")) {
+              if (p.t !== "line") continue;
+              const w1 = p.x1 > p.x2;
+              scene.line(p.x1 + (w1 ? gshift : 0), p.y1, p.x2 + (w1 ? 0 : gshift), p.y2, p.layer);
+            }
+            scene.line(5784.1, 3595.6, 7156.1 + shift, 3595.6, "\u5BF8\u6CD5\u7DDA");
+            scene.items.push({ t: "text", x: 6553.3 + shift / 2, y: 3625.6, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+          } else {
+            const secFixed = loadStamp("section_fixed.json");
+            const secTip = loadStamp(tip === "N" ? "section_tip_n.json" : "section_tip.json");
+            placeStampAbs(scene, secFixed, 0, 0);
+            placeStampAbs(scene, secTip, shift, 0);
+            const SLOPES = [
+              [[5779.7, 3179.2], [7153.3, 3227.2]],
+              [[5777.2, 3249.2], [7150.9, 3297.2]],
+              [[5777.4, 3245.2], [7151, 3293.2]],
+              [[5779.6, 3183.2], [7153.2, 3231.2]]
+            ];
+            for (const [[wx, wy], [tx, ty]] of SLOPES) {
+              scene.line(wx, wy, tx + shift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            }
+            scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+            scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
+            scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
           }
-          scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
-          scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
-          scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
           scene.items.push({ t: "text", x: 1488, y: 3216, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 90 });
         }
         const Lfmt = "L=" + L.toLocaleString("en-US").replace(/,/g, ",");
