@@ -1245,7 +1245,7 @@
           bigScale: f
         };
       }
-      function compose2({ L, D, tip, meta = {} }) {
+      function compose2({ L, D, tip, meta = {}, drain = "both" }) {
         const layPre = boltLayout(L);
         const LAYOUT = selectLayout(L, layPre.rail);
         const N = LAYOUT.N;
@@ -1298,6 +1298,26 @@
           scene.items.push({ t: "text", x: 11558 * bf, y: 7599 * bf, s: Lfmt, h: 90 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         } else {
           scene.items.push({ t: "text", x: 7759, y: 5043, s: Lfmt, h: 60, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        }
+        if (drain === "right" || drain === "left") {
+          const bf = N >= 30 ? N / 20 : 1;
+          const lx = N >= 30 ? 7759 * (N / 20) : 7759;
+          const ly = N >= 30 ? 5043 * (N / 20) : 5043;
+          scene.items.push({ t: "text", x: lx + 24 * bf, y: ly - 203 * bf, s: drain === "right" ? "\u843D\u3057\u53E3:\u53F3" : "\u843D\u3057\u53E3:\u5DE6", h: 60 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        }
+        if (drain === "right" || drain === "left") {
+          const px0 = planX0, px1 = planX0 + lay.rail;
+          const py = LAYOUT.plan.y0;
+          const sf2 = N / 20;
+          const T2 = (x, y, str) => scene.items.push({ t: "text", x, y, s: str, h: 52, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          for (const [ex, dir] of [[px0, -1], [px1, 1]]) {
+            const bx = dir < 0 ? ex - 498 : ex + 324;
+            T2(bx, py + 456, "\u7A74\u585E\u304E");
+            T2(dir < 0 ? ex - 531 : ex + 170, py + 391, "\u30BB\u30AD\u6B62\u3081\u52A0\u5DE5");
+            T2(dir < 0 ? ex - 489 : ex + 253, py + 645, "\u5207\u6B20\u52A0\u5DE5");
+          }
+          const dx1 = drain === "right" ? px1 - 652 : px0 + 652 - 520;
+          T2(dx1, py + 215, "\u843D\u3057\u53E3 30\u03C6");
         }
         if (N >= 30) {
           const sf = N / 30;
