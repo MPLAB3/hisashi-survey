@@ -135,7 +135,32 @@
         }
         return { n200, endType, endL, endR };
       }
-      if (typeof module !== "undefined") module.exports = { PITCH, railLength, boltSpans, boltLayout, hisashiLength, panelComposition };
+      function splitLayout(L) {
+        const lay = boltLayout(L);
+        const MAXSEG = 3994;
+        const nSeg = Math.max(1, Math.ceil(lay.rail / MAXSEG));
+        if (nSeg === 1) return { nSeg: 1, joints: [], omit: [], segments: [lay.rail] };
+        const joints = [];
+        for (let i = 1; i < nSeg; i++) {
+          const target = lay.rail * i / nSeg;
+          let best = null, bestd = 1e9;
+          for (const b of lay.bolts) {
+            if (b < PITCH * 2 || b > lay.rail - PITCH * 2) continue;
+            const d = Math.abs(b - target);
+            if (d <= bestd + 1e-3) {
+              bestd = d;
+              best = b;
+            }
+          }
+          joints.push(best);
+        }
+        const omit = joints.map((j) => Math.round((j - PITCH) * 10) / 10);
+        const bounds = [0, ...joints, lay.rail];
+        const segments = [];
+        for (let i = 0; i < bounds.length - 1; i++) segments.push(Math.round((bounds[i + 1] - bounds[i]) * 10) / 10);
+        return { nSeg, joints, omit, segments };
+      }
+      if (typeof module !== "undefined") module.exports = { PITCH, railLength, boltSpans, boltLayout, hisashiLength, panelComposition, splitLayout };
     }
   });
 
@@ -693,6 +718,13 @@
     }
   });
 
+  // stamps/joint_front.json
+  var require_joint_front = __commonJS({
+    "stamps/joint_front.json"(exports, module) {
+      module.exports = { primitives: [{ t: "line", x1: 0.02, y1: -29.79, x2: 2.08, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: 21.96, x2: -12.47, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.08, y1: -29.79, x2: -9.08, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 3.03, y1: 32.06, x2: -2.97, y2: 32.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 8.03, y1: 32.06, x2: 7.03, y2: 32.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 7.03, y1: 32.06, x2: -6.97, y2: 32.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -6.97, y1: 32.06, x2: -7.97, y2: 32.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -7.97, y1: -39.09, x2: -6.97, y2: -39.09, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.08, y1: -31.29, x2: 9.12, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 9.12, y1: -29.79, x2: 9.12, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.08, y1: -29.79, x2: 9.12, y2: -29.79, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -1.37, y1: -29.79, x2: 0.69, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.03, y1: -39.09, x2: 5.03, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -2.97, y1: -39.09, x2: 3.03, y2: -39.09, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.97, y1: -37.09, x2: -9.97, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -6.97, y1: -39.09, x2: 7.03, y2: -39.09, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.97, y1: 24.26, x2: -9.97, y2: 30.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 3.03, y: 30.06, r: 2, a1: 0, a2: 90, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 7.03, y: 30.06, r: 2, a1: 90, a2: 180, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.03, y1: 30.06, x2: 5.03, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.03, y1: -37.09, x2: 5.03, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: -29.79, x2: -12.47, y2: -27.49, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -2.97, y: 30.06, r: 2, a1: 90, a2: 180, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -6.97, y: 30.06, r: 2, a1: 0, a2: 90, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -7.97, y: 30.06, r: 2, a1: 90, a2: 180, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -3.97, y1: -40.04, x2: -3.98, y2: 21.96, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 4.02, y1: 21.96, x2: 4.03, y2: -40.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -4.98, y1: 21.96, x2: -4.97, y2: -39.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.02, y1: 21.96, x2: 5.03, y2: -39.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -2.97, y: -37.09, r: 2, a1: 180, a2: 270, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -7.97, y: -37.09, r: 2, a1: 180, a2: 270, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: -6.97, y: -37.09, r: 2, a1: 270, a2: 0, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 7.03, y: -37.09, r: 2, a1: 180, a2: 270, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 3.03, y: -37.09, r: 2, a1: 270, a2: 0, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -9.97, y1: -31.29, x2: 10.03, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 10.03, y1: -37.09, x2: 10.03, y2: -31.29, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 7.03, y1: -39.09, x2: 8.03, y2: -39.09, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: -27.49, x2: 12.53, y2: -27.49, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: -29.79, x2: 12.53, y2: -29.79, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: 21.96, x2: 12.53, y2: 21.96, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -12.47, y1: 24.26, x2: 12.53, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 10.03, y1: 24.26, x2: -9.97, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 4.03, y1: -40.04, x2: -3.97, y2: -40.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.03, y1: -39.04, x2: -4.97, y2: -39.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 12.53, y1: 21.96, x2: 12.53, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 8.03, y: -37.09, r: 2, a1: 270, a2: 0, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 12.53, y1: -29.79, x2: 12.53, y2: -27.49, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "arc", x: 8.03, y: 30.06, r: 2, a1: 0, a2: 90, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 10.03, y1: 24.26, x2: 10.03, y2: 30.06, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -4.97, y1: 30.06, x2: -4.97, y2: 24.26, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -4.97, y1: -39.04, x2: -3.97, y2: -40.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 5.03, y1: -39.04, x2: 4.03, y2: -40.04, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 0.03, y1: -46.11, x2: 0.03, y2: 32.77, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "circle", x: 0.03, y: 0.51, r: 5, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 8.53, y1: 5.42, x2: 0.03, y2: 10.32, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 0.03, y1: -9.31, x2: 8.53, y2: -4.4, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 0.03, y1: 10.32, x2: -8.47, y2: 5.42, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 0.03, y1: 12.01, x2: 0.03, y2: -10.99, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 11.53, y1: 0.51, x2: -11.47, y2: 0.51, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -8.47, y1: 5.42, x2: -8.47, y2: -4.4, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: -8.47, y1: -4.4, x2: 0.03, y2: -9.31, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "line", x1: 8.53, y1: -4.4, x2: 8.53, y2: 5.42, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }, { t: "circle", x: 0.03, y: 0.51, r: 12.5, layer: "\u30DC\u30EB\u30C8\u30FB\u30D3\u30B9" }], source: "w4400\u5B9F\u6E2C \u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u5177 \u4E2D\u5FC3(6407.8,7655.0)\u57FA\u6E96" };
+    }
+  });
+
   // views/front.js
   var require_front = __commonJS({
     "views/front.js"(exports, module) {
@@ -700,6 +732,7 @@
       var { CONV } = require_conventions();
       var { dimH } = require_dims();
       var boltStamp = require_bolt_m10_front();
+      var jointStamp = require_joint_front();
       function placeStamp(scene, stamp, cx, cy) {
         for (const p of stamp.primitives) {
           if (p.t === "line") scene.line(cx + p.x1, cy + p.y1, cx + p.x2, cy + p.y2, p.layer);
@@ -707,7 +740,7 @@
           else if (p.t === "arc") scene.arc(cx + p.x, cy + p.y, p.r, p.a1, p.a2, p.layer);
         }
       }
-      function drawFrontView(scene, x0, y0, lay, L) {
+      function drawFrontView(scene, x0, y0, lay, L, split = null) {
         const railLen = lay.rail;
         const RAIL_H = 72.9;
         const x1 = x0 + railLen;
@@ -734,23 +767,88 @@
           if (d <= pxEnd + 0.01) scene.line(d, pBot, d, pTop, "\u672C\u4F53\u30D1\u30CD\u30EB");
         }
         const boltCy = y0 + 28;
+        const omitSet = new Set(split && split.omit || []);
+        const jointSet = new Set(split && split.joints || []);
         for (const b of lay.bolts) {
+          if (omitSet.has(b)) continue;
           const bx = x0 + b;
           placeStamp(scene, boltStamp, bx, boltCy);
           scene.line(bx, boltCy - 45.1, bx, boltCy + 40.4, "\uFF76\uFF8A\uFF9E\uFF704");
+          if (jointSet.has(b)) {
+            placeStamp(scene, jointStamp, bx, boltCy + 27);
+          }
         }
         const dimY = y0 + RAIL_H + 240.7;
         const g = scene.ps(CONV.DIM_GAP_PRINT);
         const b0 = x0 + lay.bolts[0], bN = x0 + lay.bolts[lay.bolts.length - 1];
         const extY0 = y0 + RAIL_H + 50.2;
-        for (const ex of [x0, b0, bN, x1]) {
-          scene.line(ex, extY0, ex, dimY, "\u5BF8\u6CD5\u7DDA");
+        if (!split || split.nSeg === 1) {
+          for (const ex of [x0, b0, bN, x1]) {
+            scene.line(ex, extY0, ex, dimY, "\u5BF8\u6CD5\u7DDA");
+          }
+          dimH(scene, x0, b0, dimY, CONV.fmt(lay.margin));
+          dimH(scene, b0, bN, dimY, CONV.fmt(lay.mid));
+          dimH(scene, bN, x1, dimY, CONV.fmt(lay.margin));
+          scene.text((b0 + bN) / 2, dimY - scene.ps(4), CONV.fmtPitchNote(CONV.PITCH, lay.n), CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+          scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+        } else {
+          const row2 = dimY + scene.ps(10) / 1.5;
+          const row3 = dimY + 2 * (scene.ps(10) / 1.5);
+          const omitSet2 = new Set(split.omit);
+          const jointSet2 = new Set(split.joints);
+          const groups = [];
+          let runStart = null, prev = null, count = 0;
+          const boltSeq = lay.bolts.filter((b) => !omitSet2.has(b));
+          for (let i = 0; i < boltSeq.length; i++) {
+            const b = boltSeq[i];
+            if (runStart === null) {
+              runStart = b;
+              prev = b;
+              count = 0;
+              continue;
+            }
+            const gap = Math.round((b - prev) * 10) / 10;
+            if (gap > 199.7 + 0.5) {
+              groups.push([runStart, prev, count]);
+              runStart = b;
+              count = 0;
+            } else {
+              count += Math.round(gap / 199.7);
+            }
+            prev = b;
+          }
+          if (runStart !== null) groups.push([runStart, prev, count]);
+          dimH(scene, x0, x0 + boltSeq[0], dimY, CONV.fmt(lay.margin));
+          dimH(scene, x0 + boltSeq[boltSeq.length - 1], x1, dimY, CONV.fmt(lay.margin));
+          for (let gi = 0; gi < groups.length; gi++) {
+            const [gs, ge, gc] = groups[gi];
+            if (gc > 0) {
+              dimH(scene, x0 + gs, x0 + ge, dimY, CONV.fmt(Math.round((ge - gs) * 10) / 10));
+              scene.text(x0 + (gs + ge) / 2, dimY - scene.ps(4), `\uFF08\uFF20199.7\uFF58${gc}\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+            }
+            if (gi < groups.length - 1) {
+              const nx = groups[gi + 1][0];
+              dimH(scene, x0 + ge, x0 + nx, dimY, CONV.fmt(Math.round((nx - ge) * 10) / 10));
+            }
+          }
+          for (const ex of [x0, x1, ...groups.flatMap((g2) => [x0 + g2[0], x0 + g2[1]])]) {
+            scene.line(ex, extY0, ex, dimY, "\u5BF8\u6CD5\u7DDA");
+          }
+          const bounds = [0, ...split.joints, lay.rail];
+          for (let i = 0; i < bounds.length - 1; i++) {
+            const sx0 = x0 + bounds[i], sx1 = x0 + bounds[i + 1];
+            scene.line(sx0, dimY, sx0, row2, "\u5BF8\u6CD5\u7DDA");
+            scene.line(sx1, dimY, sx1, row2, "\u5BF8\u6CD5\u7DDA");
+            dimH(scene, sx0, sx1, row2, CONV.fmt(split.segments[i]));
+          }
+          scene.line(x0, row2, x0, row3, "\u5BF8\u6CD5\u7DDA");
+          scene.line(x1, row2, x1, row3, "\u5BF8\u6CD5\u7DDA");
+          dimH(scene, x0, x1, row3, CONV.fmt(lay.rail));
+          for (const j of split.joints) {
+            scene.line(x0 + j, extY0, x0 + j, row3, "\u5BF8\u6CD5\u7DDA");
+          }
+          scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         }
-        dimH(scene, x0, b0, dimY, CONV.fmt(lay.margin));
-        dimH(scene, b0, bN, dimY, CONV.fmt(lay.mid));
-        dimH(scene, bN, x1, dimY, CONV.fmt(lay.margin));
-        scene.text((b0 + bN) / 2, dimY - scene.ps(4), CONV.fmtPitchNote(CONV.PITCH, lay.n), CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5");
-        scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         const cxm = x0 + railLen / 2;
         scene.line(cxm, y0 - 334.6, cxm, y0 + RAIL_H + 32.9, "\uFF76\uFF8A\uFF9E\uFF704");
         return { dimY, cx: cxm };
@@ -779,7 +877,8 @@
           else scene.line(baseX - p.x1, baseY + p.y1, baseX - p.x2, baseY + p.y2, p.layer);
         }
       }
-      function drawPlanView(scene, x0, y0, lay, L, D, comp) {
+      function drawPlanView(scene, x0, y0, lay, L, D, comp, nscale = 20, split = null) {
+        const NA = nscale === 30 ? { capLineBot: 5734.4, centerBot: 5789.4, centerTop: 6863.7 } : { capLineBot: 3674.4, centerBot: 3633.3, centerTop: 4426.7 };
         const x1 = x0 + lay.rail;
         const yWall = y0 + D;
         const stripH = 22;
@@ -808,7 +907,8 @@
           num++;
         }
         const hTop = yWall + 72;
-        for (let hx = x0 - 400; hx < x1 + 260; hx += 21) {
+        const hsp = 21 * (nscale / 20);
+        for (let hx = x0 - 400; hx < x1 + 260; hx += hsp) {
           scene.line(hx, yWall, hx + 72, hTop, "\u30CF\u30C3\u30C1");
         }
         const dimY = y0 - 111.2;
@@ -825,11 +925,11 @@
         const hl = Math.round((lay.rail + 10) * 10) / 10;
         const hlDimY = capDimY + scene.ps(7);
         scene.line(x0 + 9, hlDimY, x1 - 9, hlDimY, "\u5BF8\u6CD5\u7DDA");
-        scene.line(x0 - 5, 3674.4, x0 - 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
-        scene.line(x1 + 5, 3674.4, x1 + 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x0 - 5, NA.capLineBot, x0 - 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x1 + 5, NA.capLineBot, x1 + 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
         scene.text((x0 + x1) / 2, capDimY + scene.ps(7.5), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
         const pcx = (x0 + x1) / 2;
-        scene.items.push({ t: "line", x1: pcx, y1: 3633.3, x2: pcx, y2: 4426.7, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+        scene.items.push({ t: "line", x1: pcx, y1: NA.centerBot, x2: pcx, y2: NA.centerTop, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
         dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
         const noteY = y0 - scene.ps(7.8);
         scene.text((x0 + x1) / 2, noteY, `\u540A\u5143\u30AB\u30D0\u30FC\uFF0C\u5148\u7AEF\u6750\u3000\uFF2C\uFF1A${CONV.fmt(lay.rail)}`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
@@ -837,6 +937,20 @@
         scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1, y0 + stripH / 2, "\u5F15\u51FA\u7DDA");
         scene.text(x1 + scene.ps(6.3), y0 + D / 2 + scene.ps(4), "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         scene.text(x1 + scene.ps(6.3), y0 + D / 2 - scene.ps(0.1), "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+        if (split && split.nSeg > 1) {
+          const spanY = y0 - 308.3;
+          const totY = y0 - 530.3;
+          const bounds = [0, ...split.joints, lay.rail];
+          for (let i = 0; i < bounds.length - 1; i++) {
+            const sx0 = x0 + bounds[i], sx1 = x0 + bounds[i + 1];
+            scene.line(sx0, y0, sx0, spanY, "\u5BF8\u6CD5\u7DDA");
+            scene.line(sx1, y0, sx1, spanY, "\u5BF8\u6CD5\u7DDA");
+            dimH(scene, sx0, sx1, spanY, CONV.fmt(split.segments[i]));
+          }
+          scene.line(x0, spanY, x0, totY, "\u5BF8\u6CD5\u7DDA");
+          scene.line(x1, spanY, x1, totY, "\u5BF8\u6CD5\u7DDA");
+          dimH(scene, x0, x1, totY, CONV.fmt(lay.rail));
+        }
         return {};
       }
       if (typeof module !== "undefined") module.exports = { drawPlanView };
@@ -848,34 +962,57 @@
     "views/annotations.js"(exports, module) {
       "use strict";
       var { CONV } = require_conventions();
-      function drawAnnotations(scene, x0, x1, frontY0, planY0) {
+      function drawAnnotations(scene, x0, x1, frontY0, planY0, nscale = 20) {
         const cx = (x0 + x1) / 2;
         const T = "\u6587\u5B57";
-        const rx = x0 - 1669.7;
-        scene.text(611 + rx, 4874.6, "\u540A\u5143\u6B63\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        scene.text(463 + rx, 4750, "\uFF08\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1\u56F3\uFF09", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        scene.text(624.4 + rx, 4653.3, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        for (const [bx0, bx1, label] of [[1263, 1605, "\u5916\u89B3 \u5DE6"], [4021, 4364, "\u5916\u89B3 \u53F3"]]) {
-          const w = bx1 - bx0, h = 120, bx = bx0 + rx, by = 4645.7;
-          scene.rect(bx, by, w, h, T);
-          scene.rect(bx + 10, by + 10, w - 20, h - 20, T);
-          scene.text(bx + w / 2, by + h / 2 - 15, label, CONV.TEXT_H_PRINT, "MC", T);
+        if (nscale === 20) {
+          const rx = x0 - 1669.7;
+          scene.text(611 + rx, 4874.6, "\u540A\u5143\u6B63\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+          scene.text(463 + rx, 4750, "\uFF08\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1\u56F3\uFF09", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+          scene.text(624.4 + rx, 4653.3, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+          for (const [bx0, bx1, label] of [[1263, 1605, "\u5916\u89B3 \u5DE6"], [4021, 4364, "\u5916\u89B3 \u53F3"]]) {
+            const w = bx1 - bx0, h = 120, bx = bx0 + rx, by = 4645.7;
+            scene.rect(bx, by, w, h, T);
+            scene.rect(bx + 10, by + 10, w - 20, h - 20, T);
+            scene.text(bx + w / 2, by + h / 2 - 15, label, CONV.TEXT_H_PRINT, "MC", T);
+          }
+          scene.circle(cx, 4491.1, 64.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.text(cx - 33, 4475.2, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          scene.text(cx - 14, 4448.1, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+          scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+        } else {
+          scene.circle(cx, 6960, 97, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.text(cx - 49, 6937, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          scene.text(cx - 21, 6896, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
         }
-        scene.circle(cx, 4491.1, 64.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
-        scene.text(cx - 33, 4475.2, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
-        scene.text(cx - 14, 4448.1, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
-        scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
-        scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
         const P = 199.7;
         const railHalf = (x1 - x0) / 2;
         let k = 3;
         while (k > 1 && k * P > railHalf - P) k--;
-        for (const fx of [cx - k * P, cx + k * P]) {
-          const top = 3274.6, bot = 3197.6, hw = 64.5, stem = 23.3, stemTop = 3380.1;
-          scene.line(fx - hw, top, fx, bot, T);
-          scene.line(fx, bot, fx + hw, top, T);
-          scene.line(fx - stem, top, fx - stem, stemTop, T);
-          scene.line(fx + stem, top, fx + stem, stemTop, T);
+        if (nscale === 20) {
+          const dY = planY0 - 2933.3;
+          for (const fx of [cx - k * P, cx + k * P]) {
+            const top = 3274.6 + dY, bot = 3197.6 + dY, hw = 64.5, stem = 23.3, stemTop = 3380.1 + dY;
+            scene.line(fx - hw, top, fx, bot, T);
+            scene.line(fx, bot, fx + hw, top, T);
+            scene.line(fx - stem, top, fx - stem, stemTop, T);
+            scene.line(fx + stem, top, fx + stem, stemTop, T);
+          }
+        } else {
+          const k30 = 10;
+          const relY = planY0;
+          for (const fx of [cx - k30 * P, cx + k30 * P]) {
+            const bot = relY + 438.8, top = relY + 494.9, stemTop = relY + 612;
+            const hw = 94, stem = 34;
+            scene.line(fx - hw, top, fx, bot, T);
+            scene.line(fx, bot, fx + hw, top, T);
+            scene.line(fx - stem, top, fx - stem, stemTop, T);
+            scene.line(fx + stem, top, fx + stem, stemTop, T);
+            scene.line(fx - hw - 30, top, fx - hw + 30, top, T);
+            scene.line(fx + hw - 30, top, fx + hw + 30, top, T);
+            scene.line(fx - 34, stemTop, fx + 34, stemTop, T);
+          }
         }
       }
       if (typeof module !== "undefined") module.exports = { drawAnnotations };
@@ -895,7 +1032,7 @@
       }
       var { Scene } = require_scene();
       var { CONV } = require_conventions();
-      var { boltLayout, hisashiLength, panelComposition } = require_rules();
+      var { boltLayout, hisashiLength, panelComposition, splitLayout } = require_rules();
       var { drawFrontView } = require_front();
       var { drawPlanView } = require_plan();
       var { drawAnnotations } = require_annotations();
@@ -949,52 +1086,72 @@
         if (meta.sheetNo !== void 0) F(7776, 181, 46, meta.sheetNo);
         F(5839, 248, 60, meta.product || "\uFF21\uFF24\uFF12\uFF33");
       }
-      var LAYOUT = {
-        N: 20,
-        front: { x0: 1669.7, y0: 4890 },
-        // レール左端・下端
-        plan: { x0: 1669.7, y0: 2933.3 },
-        // 平面図左下(先端側)
-        section: { ox: 6050, oy: 1300 }
-        // 断面クラスタ原点
+      var LAYOUTS = {
+        20: {
+          N: 20,
+          sheet: "static_sheet.json",
+          front: { x0: 1669.7, y0: 4890 },
+          // レール左端・下端
+          plan: { x0: 1669.7, y0: 2933.3 },
+          // 平面図左下(先端側)
+          section: { ox: 6050, oy: 1300 },
+          // 断面クラスタ原点
+          sectionParametric: true
+        },
+        30: {
+          N: 30,
+          sheet: "static_sheet_n30.json",
+          front: { x0: 3174.9, y0: 7413 },
+          plan: { x0: 3174.9, y0: 5060.3 },
+          section: null,
+          sectionParametric: false
+          // v1: 断面は静的シートに含む(D=1000のみ正確)
+        }
       };
+      function selectLayout(L) {
+        return L <= 3700 ? LAYOUTS[20] : LAYOUTS[30];
+      }
       function compose2({ L, D, tip, meta = {} }) {
+        const LAYOUT = selectLayout(L);
         const N = LAYOUT.N;
         const scene = new Scene(N);
         const lay = boltLayout(L);
         const comp = panelComposition(L);
-        placeStatic(scene, loadJson(fs ? path.join(TPL, "static_sheet.json") : "static_sheet.json"));
-        drawFrontView(scene, LAYOUT.front.x0, LAYOUT.front.y0, lay, L);
-        drawPlanView(scene, LAYOUT.plan.x0, LAYOUT.plan.y0, lay, L, D, comp);
-        const sec = loadStamp("section_cluster.json");
-        placeStampAbs(scene, sec, LAYOUT.section.ox, LAYOUT.section.oy);
-        const slopeLen = 2 * 700 * Math.cos(2 * Math.PI / 180);
-        const s2 = 2 * Math.PI / 180;
-        for (const [lx, ly] of [[933.23, 211.86], [938.12, 71.95]]) {
-          const ax = LAYOUT.section.ox + lx, ay = LAYOUT.section.oy + ly;
-          const exx = ax - slopeLen, eyy = ay - Math.tan(s2) * slopeLen;
-          scene.line(ax, ay, exx, eyy, "\u672C\u4F53\u30D1\u30CD\u30EB");
-          scene.line(ax + 0.3, ay - 8, exx + 0.3, eyy - 8, "\u672C\u4F53\u30D1\u30CD\u30EB", 6);
+        placeStatic(scene, loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet));
+        const split = splitLayout(L);
+        drawFrontView(scene, LAYOUT.front.x0, LAYOUT.front.y0, lay, L, split);
+        drawPlanView(scene, LAYOUT.plan.x0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
+        if (LAYOUT.sectionParametric) {
+          const sec = loadStamp("section_cluster.json");
+          placeStampAbs(scene, sec, LAYOUT.section.ox, LAYOUT.section.oy);
+          const slopeLen = 2 * 700 * Math.cos(2 * Math.PI / 180);
+          const s2 = 2 * Math.PI / 180;
+          for (const [lx, ly] of [[933.23, 211.86], [938.12, 71.95]]) {
+            const ax = LAYOUT.section.ox + lx, ay = LAYOUT.section.oy + ly;
+            const exx = ax - slopeLen, eyy = ay - Math.tan(s2) * slopeLen;
+            scene.line(ax, ay, exx, eyy, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            scene.line(ax + 0.3, ay - 8, exx + 0.3, eyy - 8, "\u672C\u4F53\u30D1\u30CD\u30EB", 6);
+          }
+          const shift = 2 * (D - 700);
+          const secFixed = loadStamp("section_fixed.json");
+          const secTip = loadStamp("section_tip.json");
+          placeStampAbs(scene, secFixed, 0, 0);
+          placeStampAbs(scene, secTip, shift, 0);
+          const SLOPES = [
+            [[5779.7, 3179.2], [7153.3, 3227.2]],
+            [[5777.2, 3249.2], [7150.9, 3297.2]],
+            [[5777.4, 3245.2], [7151, 3293.2]],
+            [[5779.6, 3183.2], [7153.2, 3231.2]]
+          ];
+          for (const [[wx, wy], [tx, ty]] of SLOPES) {
+            scene.line(wx, wy, tx + shift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          }
+          scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+          scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
+          scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         }
-        const shift = 2 * (D - 700);
-        const secFixed = loadStamp("section_fixed.json");
-        const secTip = loadStamp("section_tip.json");
-        placeStampAbs(scene, secFixed, 0, 0);
-        placeStampAbs(scene, secTip, shift, 0);
-        const SLOPES = [
-          [[5779.7, 3179.2], [7153.3, 3227.2]],
-          [[5777.2, 3249.2], [7150.9, 3297.2]],
-          [[5777.4, 3245.2], [7151, 3293.2]],
-          [[5779.6, 3183.2], [7153.2, 3231.2]]
-        ];
-        for (const [[wx, wy], [tx, ty]] of SLOPES) {
-          scene.line(wx, wy, tx + shift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
-        }
-        scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
-        scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
-        scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
-        drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0);
-        placeTitleFields(scene, meta);
+        drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
+        if (N === 20) placeTitleFields(scene, meta);
         return { scene, lay, comp };
       }
       if (typeof module !== "undefined") module.exports = { compose: compose2 };
