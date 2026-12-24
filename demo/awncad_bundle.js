@@ -794,15 +794,17 @@
         const omitSet = new Set(split && split.omit || []);
         const jointSet = new Set(split && split.joints || []);
         for (const b of lay.bolts) {
-          if (omitSet.has(b)) continue;
           const bx = x0 + b;
+          scene.line(bx - 5.8, boltCy, bx + 5.8, boltCy, "DEFPOINTS");
+          scene.line(bx, boltCy - 5.8, bx, boltCy + 5.8, "DEFPOINTS");
+          if (omitSet.has(b)) continue;
           placeStamp(scene, boltStamp, bx, boltCy);
           scene.line(bx, boltCy - 45.1, bx, boltCy + 40.4, "\uFF76\uFF8A\uFF9E\uFF704");
           if (jointSet.has(b)) {
             placeStamp(scene, jointStamp, bx, boltCy + 27);
           }
         }
-        if (nscale === 30) {
+        if (nscale >= 30) {
           for (const [cx0, cx1] of [[x0, x0 + 49.9], [x1 - 49.9, x1]]) {
             scene.line(cx0, y0 + 45.4, cx1, y0 + 45.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
             scene.line(cx1, y0 + 45.4, cx1, y0 + 10.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
@@ -1228,6 +1230,11 @@
         const lay = boltLayout(L);
         const comp = panelComposition(L);
         placeStatic(scene, loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet));
+        const FW = 420 * N, FH = 297 * N;
+        scene.line(0, 0, FW, 0, "DEFPOINTS");
+        scene.line(FW, 0, FW, FH, "DEFPOINTS");
+        scene.line(FW, FH, 0, FH, "DEFPOINTS");
+        scene.line(0, FH, 0, 0, "DEFPOINTS");
         const split = splitLayout(L);
         const cx0 = Math.round((INNER_HALF_CENTER * N - lay.rail / 2) * 10) / 10;
         const frontX0 = N >= 30 ? cx0 : LAYOUT.front.x0;
