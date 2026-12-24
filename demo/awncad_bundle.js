@@ -918,22 +918,39 @@
           scene.line(hx, yWall, hx + 72, hTop, "\u30CF\u30C3\u30C1");
         }
         const dimY = y0 - 111.2;
-        const capDimY = y0 + D + 188.8;
+        const capOff = nscale === 30 ? 296.7 : 188.8;
+        const hlGap = nscale === 30 ? 233 : 140;
+        const capDimY = y0 + D + capOff;
         const cap = 5;
-        dimH(scene, x0, x0 + cap, capDimY, "5");
-        dimH(scene, x0 + cap, x1 - cap, capDimY, CONV.fmt(lay.rail));
-        dimH(scene, x1 - cap, x1, capDimY, "5");
-        for (const ex of [x0, x0 + cap, x1 - cap, x1]) {
-          scene.line(ex, yWall + scene.ps(0.5), ex, capDimY, "\u5BF8\u6CD5\u7DDA");
+        if (split && split.joints.length > 0) {
+          const pts = [x0, ...split.joints.map((j) => x0 + j), x1];
+          for (let i = 0; i < pts.length - 1; i++) {
+            const segLen = Math.round((pts[i + 1] - pts[i]) * 10) / 10;
+            dimH(scene, pts[i], pts[i + 1], capDimY, CONV.fmt(segLen));
+          }
+          const exts = [x0, x1, ...split.joints.map((j) => x0 + j)];
+          for (const ex of exts) {
+            scene.line(ex, yWall + scene.ps(0.5), ex, capDimY, "\u5BF8\u6CD5\u7DDA");
+          }
+          scene.text(x0 + 34.4, capDimY + scene.ps(0.8), "5\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 - scene.ps(20), capDimY + scene.ps(0.8), "5\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+        } else {
+          dimH(scene, x0, x0 + cap, capDimY, "5");
+          dimH(scene, x0 + cap, x1 - cap, capDimY, CONV.fmt(lay.rail));
+          dimH(scene, x1 - cap, x1, capDimY, "5");
+          for (const ex of [x0, x0 + cap, x1 - cap, x1]) {
+            scene.line(ex, yWall + scene.ps(0.5), ex, capDimY, "\u5BF8\u6CD5\u7DDA");
+          }
+          scene.text(x0 + 34.4, capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 - scene.ps(20), capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         }
-        scene.text(x0 + 34.4, capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
-        scene.text(x1 - scene.ps(20), capDimY + scene.ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         const hl = Math.round((lay.rail + 10) * 10) / 10;
-        const hlDimY = capDimY + scene.ps(7);
-        scene.line(x0 + 9, hlDimY, x1 - 9, hlDimY, "\u5BF8\u6CD5\u7DDA");
+        const hlDimY = capDimY + hlGap;
+        const hlInset = nscale === 30 ? 16 : 9;
+        scene.line(x0 + hlInset, hlDimY, x1 - hlInset, hlDimY, "\u5BF8\u6CD5\u7DDA");
         scene.line(x0 - 5, NA.capLineBot, x0 - 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
         scene.line(x1 + 5, NA.capLineBot, x1 + 5, hlDimY, "\u5BF8\u6CD5\u7DDA");
-        scene.text((x0 + x1) / 2, capDimY + scene.ps(7.5), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+        scene.text((x0 + x1) / 2, hlDimY + scene.ps(0.8), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
         const pcx = (x0 + x1) / 2;
         scene.items.push({ t: "line", x1: pcx, y1: NA.centerBot, x2: pcx, y2: NA.centerTop, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
         dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
@@ -1168,6 +1185,16 @@
           scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
           scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
           scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+        }
+        const Lfmt = "L=" + L.toLocaleString("en-US").replace(/,/g, ",");
+        if (N === 30) {
+          scene.items.push({ t: "text", x: 50, y: 9172, s: "D" + D, h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 4027, y: 9172, s: Lfmt, h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 9117, y: 9172, s: { S: "\uFF33", N: "\uFF2E", G: "\uFF27", T: "\uFF34" }[tip] || "\uFF33", h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 11319, y: 9012, s: "-", h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 11558, y: 7599, s: Lfmt, h: 90, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        } else {
+          scene.items.push({ t: "text", x: 7759, y: 5043, s: Lfmt, h: 60, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         if (N === 30) {
           const K = 3;
