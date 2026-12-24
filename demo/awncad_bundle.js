@@ -1163,14 +1163,8 @@
         if (LAYOUT.sectionParametric) {
           const sec = loadStamp("section_cluster.json");
           placeStampAbs(scene, sec, LAYOUT.section.ox, LAYOUT.section.oy);
-          const slopeLen = 2 * 700 * Math.cos(2 * Math.PI / 180);
-          const s2 = 2 * Math.PI / 180;
-          for (const [lx, ly] of [[933.23, 211.86], [938.12, 71.95]]) {
-            const ax = LAYOUT.section.ox + lx, ay = LAYOUT.section.oy + ly;
-            const exx = ax - slopeLen, eyy = ay - Math.tan(s2) * slopeLen;
-            scene.line(ax, ay, exx, eyy, "\u672C\u4F53\u30D1\u30CD\u30EB");
-            scene.line(ax + 0.3, ay - 8, exx + 0.3, eyy - 8, "\u672C\u4F53\u30D1\u30CD\u30EB", 6);
-          }
+          scene.line(6987.8, 1379.9, 6015.3, 1346, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.line(6988.1, 1371.9, 6011.6, 1337.8, "\u672C\u4F53\u30D1\u30CD\u30EB");
           const shift = 2 * (D - 700);
           const secFixed = loadStamp("section_fixed.json");
           const secTip = loadStamp("section_tip.json");
