@@ -216,7 +216,7 @@
           }
         }
         scene.line(x1 + g, y, x2 - g, y, layer);
-        scene.text((x1 + x2) / 2, y + toff, label, th, "MC", layer);
+        scene.text((x1 + x2) / 2 + (opts.textShift || 0), y + toff, label, th, "MC", layer);
       }
       function dimV(scene, y1, y2, x, label, opts = {}) {
         const g = scene.ps(CONV.DIM_GAP_PRINT);
@@ -229,7 +229,7 @@
           }
         }
         scene.line(x, y1 + g, x, y2 - g, layer);
-        scene.text(x - toff, (y1 + y2) / 2, label, th, "MC", layer, 90);
+        if (label) scene.text(x - toff, (y1 + y2) / 2, label, th, "MC", layer, 90);
       }
       if (typeof module !== "undefined") module.exports = { dimH, dimV };
     }
@@ -836,7 +836,7 @@
           dimH(scene, b0, bN, dimY, CONV.fmt(lay.mid));
           dimH(scene, bN, x1, dimY, CONV.fmt(lay.margin));
           scene.text((b0 + bN) / 2, dimY - scene.ps(4), CONV.fmtPitchNote(CONV.PITCH, lay.n), CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
-          scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          if (nscale < 30) scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
           const totY = dimY + 150;
           scene.line(x0, extY0, x0, totY, "\u5BF8\u6CD5\u7DDA");
           scene.line(x1, extY0, x1, totY, "\u5BF8\u6CD5\u7DDA");
@@ -880,8 +880,9 @@
               const nx = groups[gi + 1][0];
               const gapLen = nx - ge;
               if (Math.abs(gapLen - 399.4) < 1) {
-                dimH(scene, x0 + ge, x0 + ge + 199.7, dimY, "199.7");
-                dimH(scene, x0 + ge + 199.7, x0 + nx, dimY, "199.7");
+                const shift = Math.max(0, (12 * scene.N - 199.7) / 2);
+                dimH(scene, x0 + ge, x0 + ge + 199.7, dimY, "199.7", { textShift: -shift });
+                dimH(scene, x0 + ge + 199.7, x0 + nx, dimY, "199.7", { textShift: shift });
               } else {
                 dimH(scene, x0 + ge, x0 + nx, dimY, CONV.fmt(Math.round(gapLen * 10) / 10));
               }
@@ -903,7 +904,7 @@
           for (const j of split.joints) {
             scene.line(x0 + j, extY0, x0 + j, row3, "\u5BF8\u6CD5\u7DDA");
           }
-          scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          if (nscale < 30) scene.text(x0 - scene.ps(30), dimY + scene.ps(2.4), "\u30DC\u30EB\u30C8\u30D4\u30C3\u30C1", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
         }
         const cxm = x0 + railLen / 2;
         scene.line(cxm, y0 - 334.6, cxm, y0 + RAIL_H + 32.9, "\uFF76\uFF8A\uFF9E\uFF704");
@@ -1001,11 +1002,30 @@
           }
         }
         const numY = y0 + 89.4;
-        let num = 1;
-        for (let i = divs.length - 3; i >= 1; i--) {
-          const cx = (divs[i] + divs[i + 1]) / 2;
-          scene.text(cx, numY, String(num), 2.1, "MC", "\u6587\u5B57");
-          num++;
+        const pw = 199.7 / nscale;
+        const positions = [];
+        {
+          let num = 1;
+          for (let i = divs.length - 3; i >= 1; i--) {
+            positions.push({ num: num++, cx: (divs[i] + divs[i + 1]) / 2 });
+          }
+        }
+        const total = positions.length;
+        const smallY = numY + scene.ps(5);
+        for (const p of positions) {
+          if (pw >= 6) {
+            scene.text(p.cx, numY, String(p.num), 2.1, "MC", "\u6587\u5B57");
+          } else if (pw >= 3) {
+            if (p.num % 5 === 0 || p.num === 1 || p.num === total) {
+              scene.text(p.cx, numY, String(p.num), 2.1, "MC", "\u6587\u5B57");
+            } else {
+              scene.text(p.cx, smallY, String(p.num), 1.2, "MC", "\u6587\u5B57");
+            }
+          } else {
+            if (p.num % 10 === 0 || p.num === 1 || p.num === total) {
+              scene.text(p.cx, numY, String(p.num), 2.1, "MC", "\u6587\u5B57");
+            }
+          }
         }
         const hTop = yWall + 72;
         const hsp = 21 * (nscale / 20);
@@ -1048,7 +1068,7 @@
         scene.text((x0 + x1) / 2, hlDimY + scene.ps(0.8), `\u5E87\uFF2C\uFF1A${CONV.fmt(hl)}\uFF08\u7AEF\u90E8\u30D5\u30BF\u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
         const pcx = (x0 + x1) / 2;
         scene.items.push({ t: "line", x1: pcx, y1: NA.centerBot, x2: pcx, y2: NA.centerTop, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
-        dimV(scene, y0, yWall, x0 - scene.ps(9), `\u301CD:${D.toLocaleString()}`, { hPrint: CONV.TEXT_H_PRINT });
+        dimV(scene, y0, yWall, x0 - scene.ps(9), null, { hPrint: CONV.TEXT_H_PRINT });
         const noteY = y0 - scene.ps(7.8);
         const isSplit = split && split.joints.length > 0;
         if (!isSplit) {
@@ -1302,7 +1322,21 @@
         const scene = new Scene(N);
         const lay = boltLayout(L);
         const comp = panelComposition(L);
-        placeStatic(scene, loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet));
+        {
+          let staticItems = loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet);
+          if (tip === "G") {
+            const DROP = /* @__PURE__ */ new Set(["\u65AD\u9762\u56F3", "S=1:10", "2.0\xB0\u4EE5\u4E0A", "\u540A\u5143\u4E0B\u7AEF"]);
+            const W = 420 * N;
+            staticItems = staticItems.filter((it) => {
+              if (it.t !== "text") return true;
+              const s = String(it.s || "").trim();
+              if (DROP.has(s)) return false;
+              if ((s === "\uFF2D\uFF11\uFF10" || s === "\uFF08\u30AA\u30D7\u30B7\u30E7\u30F3\uFF09") && it.x / W > 0.3 && it.x / W < 0.6) return false;
+              return true;
+            });
+          }
+          placeStatic(scene, staticItems);
+        }
         const FW = 420 * N, FH = 297 * N;
         scene.line(0, 0, FW, 0, "DEFPOINTS");
         scene.line(FW, 0, FW, FH, "DEFPOINTS");
@@ -1496,7 +1530,7 @@
                   if (!best || it.x > best) best = it.x;
                 }
               }
-              glyphX = best != null ? best : explX - 220 * s20;
+              glyphX = explX - 2.72 * lh;
               const jpY = anchorY - rowH;
               const bh = 182 * s20;
               const bx = glyphX - 49.4 * s20, by = jpY - 35.7 * s20;
