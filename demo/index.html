@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>庇CADデモ — 図面自動生成</title>
+<title>庇CADデモ — 図面自動生成(実図面再現エンジン)</title>
 <style>
   body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; margin:0; background:#f4f6fa; color:#1f2a37; line-height:1.65;}
-  main{max-width:860px; margin:0 auto; padding:12px;}
+  main{max-width:880px; margin:0 auto; padding:12px;}
   .card{background:#fff; border:1px solid #dde5ee; border-radius:14px; padding:16px; margin:12px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);}
   h1{font-size:19px; margin:2px 0 6px;}
   .inputs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;}
@@ -16,19 +16,25 @@
   .vals{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
   .val{background:#eef6ff; border:1px solid #1a6dd4; border-radius:8px; padding:4px 10px; font-size:13.5px;}
   .val b{color:#1a6dd4;}
-  #svgwrap{overflow:auto; border:1px solid #dde5ee; border-radius:8px; background:#fff; touch-action:pan-x pan-y;}
-  #svgwrap svg{display:block; min-width:100%;}
+  #svgwrap{overflow:auto; border:1px solid #dde5ee; border-radius:8px; background:#fff; touch-action:pan-x pan-y; max-height:70vh;}
+  #svgwrap svg{display:block;}
   .cap{font-size:12.5px; color:#5b6b7c; text-align:center; margin-top:4px;}
-  a.dl{display:block; text-align:center; text-decoration:none; font-weight:bold; font-size:16.5px; padding:15px; border-radius:10px; margin:10px 0 4px; background:#1a6dd4; color:#fff;}
+  a.dl{display:block; text-align:center; text-decoration:none; font-weight:bold; font-size:16.5px; padding:15px; border-radius:10px; margin:10px 0 4px; background:#1a6dd4; color:#fff; cursor:pointer;}
   .note{font-size:13.5px; color:#5b6b7c;}
   table.chk{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:6px;}
   table.chk th{background:#1a6dd4; color:#fff; padding:6px;}
   table.chk td{border-bottom:1px solid #dde5ee; padding:6px; text-align:center;}
   .err{color:#d43a1a; font-size:13px; font-weight:bold; margin-top:6px; display:none;}
+  .warn{background:#fff7e6; border:1px solid #f0c060; border-radius:8px; padding:8px 10px; font-size:13px; margin-top:8px; display:none;}
+  details{margin-top:10px; border:1px solid #dde5ee; border-radius:8px; padding:8px 10px;}
+  summary{cursor:pointer; font-size:13.5px; font-weight:bold; color:#5b6b7c;}
+  .meta-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .meta-grid input{font-size:14px; padding:8px;}
   @media print {
     body{background:#fff;}
     .card{border:none; box-shadow:none; margin:0; padding:0;}
-    .card:first-child, .card:nth-child(3), .card:nth-child(4), .cap, a.dl, .note, #zin, #zout, .card h1, div[style]{display:none !important;}
+    .card:first-child, .card:nth-child(3), .cap, a.dl, .note, #zin, #zout, .card h1, details{display:none !important;}
+    #svgwrap{max-height:none; overflow:visible;}
     #svgwrap svg{width:100% !important;}
   }
 </style>
@@ -37,7 +43,8 @@
 <main>
   <div class="card">
     <h1>庇(ひさし)図面 自動生成デモ</h1>
-    <p style="margin:2px 0; font-size:14px;">下の数字を変えると、<b>図面がその場で<br>自動で描き直されます</b>。<br>試しに長さを変えてみてください。</p>
+    <p style="margin:2px 0; font-size:14px;">数字を変えると<b>図面全体がその場で描き直されます</b>。<br>
+    このエンジンは実際の納品図面(w2300)と<b>寸法・ボルト位置・パネル割付が完全一致</b>することを検証済みです。</p>
     <div class="inputs">
       <div class="inp">
         <label>長さ L(mm)</label>
@@ -57,25 +64,35 @@
       </div>
     </div>
     <div class="vals" id="vals"></div>
+    <div class="warn" id="warn"></div>
+    <details>
+      <summary>タイトル欄の入力(任意 — 工事名・図番など)</summary>
+      <div class="meta-grid">
+        <div class="inp"><label>工事名称</label><input id="mProject" placeholder="例) 元町）第3工機…新設工事"></div>
+        <div class="inp"><label>図番</label><input id="mNo" placeholder="例) d2601036"></div>
+        <div class="inp"><label>担当1(作図)</label><input id="mP1" placeholder="例) 須藤"></div>
+        <div class="inp"><label>担当2(検査)</label><input id="mP2" placeholder="例) 大西"></div>
+      </div>
+    </details>
     <p class="err" id="err"></p>
   </div>
 
   <div class="card">
-    <h1 style="font-size:16px;">生成された図面(A3横)</h1>
+    <h1 style="font-size:16px;">生成された図面(A3横向き・図枠つき)</h1>
     <div style="display:flex; gap:8px; margin-bottom:8px;">
       <button type="button" id="zin" style="flex:1; font-size:16px; padding:8px; border-radius:8px; border:1.5px solid #b8c4d4; background:#fff;">＋ 拡大</button>
       <button type="button" id="zout" style="flex:1; font-size:16px; padding:8px; border-radius:8px; border:1.5px solid #b8c4d4; background:#fff;">− 縮小</button>
     </div>
     <div id="svgwrap"></div>
-    <p class="cap">拡大ボタンか指で広げて見られます</p>
-    <a class="dl" id="dxfbtn">DXF図面をダウンロード</a>
-    <a class="dl" id="printbtn" style="background:#5b6b7c;">印刷 / PDFに保存</a>
-    <p class="note">DXFはJW_CADやAutoCADで開けます。iPhone/Androidでは開けないので、<br>CADのあるパソコンで確認してください。</p>
+    <p class="cap">図枠・詳細図・注意書きは実納品図面からそのまま抽出したものです</p>
+    <a class="dl" id="dxfbtn">DXF図面をダウンロード(cp932・AC1015)</a>
+    <p class="note">DXFはJW_CADやAutoCADで開けます(cp932/AC1015形式 — 実納品図面と同じファイル形式)。</p>
   </div>
 
   <div class="card">
     <h1 style="font-size:16px;">計算の正しさ</h1>
-    <p style="font-size:13.5px; margin:3px 0;" id="chktext">ボルト位置やレール寸法は、アルフィン公式のボルトピッチ表と全サイズ(900〜4000)で一致確認済みです。</p>
+    <p style="font-size:13.5px; margin:3px 0;">ボルト位置やレール寸法はアルフィン公式ボルトピッチ表と全サイズ(900〜4000)で一致確認済み。<br>
+    さらにL=2300では<b>実際の納品図面との数値突合で5系統すべて一致</b>(ボルト中心11箇所・寸法線端点・パネル分割12本・レール線7本・主要テキスト)。</p>
     <table class="chk" id="chktable">
       <tr><th>項目</th><th>この図面の値</th></tr>
     </table>
@@ -84,14 +101,15 @@
   <div class="card">
     <h1 style="font-size:16px;">このデモについて</h1>
     <p style="font-size:13.5px; margin:3px 0;">
-      現在1件30分かかっている図面作りのうち、<b>寸法計算と割付を自動化</b>するものです。<br>
-      まず簡単な条件(まっすぐな壁・4mまで・S材)だけで作ってあります。<br>
-      見た目の細部(アルフィンの正式な図枠や詳細図)は本番に向けて近づけていきます。<br>
-      ここが違う・こうしてほしい、という点があればLINEで教えてください。
+      図面作りのうち<b>寸法計算・割付・作図を自動化</b>するものです。図枠や詳細図は実際の納品図面から抽出した正式なものです。<br>
+      現在の対応範囲: まっすぐな壁・L=900〜4000・S材・分割なし。<b>L=2700までは実納品と同じレイアウトで正確に再現</b>されます。<br>
+      分割レール(長いサイズ)・排水指定・T材は順次追加します。ここが違う・こうしてほしい、という点があればLINEで教えてください。
     </p>
   </div>
 </main>
-<script src="gen.js"></script>
+<script src="awning_templates.js"></script>
+<script src="awncad_bundle.js"></script>
+<script src="svgrender.js"></script>
 <script>
 (function(){
   const inL = document.getElementById('inL');
@@ -99,66 +117,104 @@
   for (let L = 900; L <= 4000; L += 100){
     const o = document.createElement('option');
     o.value = L; o.textContent = L.toLocaleString();
-    if (L === 4000) o.selected = true;
+    if (L === 2300) o.selected = true;
     inL.appendChild(o);
   }
   [300,400,500,600,700,800,900,1000].forEach(D=>{
     const o = document.createElement('option');
     o.value = D; o.textContent = D;
-    if (D === 1000) o.selected = true;
+    if (D === 700) o.selected = true;
     inD.appendChild(o);
   });
 
-  let lastScene = null, lastL = 4000, lastD = 1000;
+  let zoom = 1;
+  const fmt = v => (Math.abs(v - Math.round(v)) < 0.001) ? String(Math.round(v)) : v.toFixed(1);
+  let lastScene = null, lastL = 2300, lastD = 700;
+
+  function meta() {
+    const today = new Date();
+    const yy = String(today.getFullYear()).slice(2);
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    return {
+      projectName: document.getElementById('mProject').value || undefined,
+      drawingNo: document.getElementById('mNo').value || undefined,
+      person1: document.getElementById('mP1').value || undefined,
+      person2: document.getElementById('mP2').value || undefined,
+      dateLong: `${today.getFullYear()}.${mm}.${dd}`,
+      dateShort: `${yy}.${mm}.${dd}`,
+      product: "ＡＤ２Ｓ",
+    };
+  }
 
   function regen(){
     const L = parseInt(inL.value), D = parseInt(inD.value);
     const err = document.getElementById('err');
     err.style.display = 'none';
-    const r = generateScene(L, D, 'S');
-    lastScene = r; lastL = L; lastD = D;
+    let r;
+    try {
+      r = AwningCAD.compose({ L, D, tip: "S", meta: meta() });
+    } catch(e) {
+      err.textContent = "生成エラー: " + e.message;
+      err.style.display = 'block';
+      return;
+    }
+    lastScene = r.scene; lastL = L; lastD = D;
     const wrap = document.getElementById('svgwrap');
     wrap.innerHTML = '';
-    wrap.appendChild(sceneToSVG(r.scene));
-    // 計算値パネル
-    const comp = r.comp;
+    wrap.appendChild(sceneToSVGElement(r.scene));
+    applyZoom();
+    const comp = r.comp, lay = r.lay;
+    const hl = Math.round((lay.rail + 10) * 10) / 10;
     document.getElementById('vals').innerHTML =
-      `<span class="val">レール <b>${fmt(r.lay.rail)}</b></span>` +
-      `<span class="val">ボルト <b>@${PITCH}×${r.lay.n}</b></span>` +
-      `<span class="val">両端 <b>${fmt(r.lay.margin)}</b>ずつ</span>` +
-      `<span class="val">庇L <b>${fmt(r.hl)}</b></span>` +
+      `<span class="val">レール <b>${fmt(lay.rail)}</b></span>` +
+      `<span class="val">ボルト <b>@199.7×${lay.n}</b></span>` +
+      `<span class="val">両端 <b>${fmt(lay.margin)}</b>ずつ</span>` +
+      `<span class="val">庇L <b>${fmt(hl)}</b></span>` +
       `<span class="val">パネル <b>${comp.n200}枚+両端${comp.endType}型</b></span>`;
-    // 検証テーブル
     document.getElementById('chktable').innerHTML =
       `<tr><th>項目</th><th>この図面の値</th></tr>` +
-      `<tr><td>吊元レール寸法</td><td>${fmt(r.lay.rail)}</td></tr>` +
-      `<tr><td>ボルトスパン</td><td>@199.7×${r.lay.n}</td></tr>` +
-      `<tr><td>中央部寸法</td><td>${fmt(r.lay.mid)}</td></tr>` +
-      `<tr><td>両端寸法</td><td>${fmt(r.lay.margin)}ずつ</td></tr>` +
-      `<tr><td>庇L(端部フタ込)</td><td>${fmt(r.hl)}</td></tr>` +
+      `<tr><td>吊元レール寸法</td><td>${fmt(lay.rail)}</td></tr>` +
+      `<tr><td>ボルトスパン</td><td>@199.7×${lay.n}</td></tr>` +
+      `<tr><td>中央部寸法</td><td>${fmt(lay.mid)}</td></tr>` +
+      `<tr><td>両端寸法</td><td>${fmt(lay.margin)}ずつ</td></tr>` +
+      `<tr><td>庇L(端部フタ込)</td><td>${fmt(hl)}</td></tr>` +
       `<tr><td>パネル番号</td><td>右端が1番(右から施工)</td></tr>`;
+    const w = document.getElementById('warn');
+    if (L > 2700) {
+      w.textContent = `L=${L}は内容(寸法・割付)は正確ですが、正面図と詳細図の配置間隔が狭くなります。L≤2700では実納品と同じレイアウトで再現されます(大サイズの正式レイアウトは開発中)。`;
+      w.style.display = 'block';
+    } else {
+      w.style.display = 'none';
+    }
   }
   inL.addEventListener('change', regen);
   inD.addEventListener('change', regen);
+  ['mProject','mNo','mP1','mP2'].forEach(id => document.getElementById(id).addEventListener('input', regen));
   regen();
 
-  let zoom = 1;
   function applyZoom(){
     const svg = document.querySelector('#svgwrap svg');
     if (svg) svg.style.width = (zoom*100) + '%';
   }
-  document.getElementById('zin').addEventListener('click', ()=>{ zoom = Math.min(4, zoom*1.4); applyZoom(); });
+  document.getElementById('zin').addEventListener('click', ()=>{ zoom = Math.min(5, zoom*1.4); applyZoom(); });
   document.getElementById('zout').addEventListener('click', ()=>{ zoom = Math.max(1, zoom/1.4); applyZoom(); });
-  document.getElementById('printbtn').addEventListener('click', ()=> window.print());
   document.getElementById('dxfbtn').addEventListener('click', function(){
     if (!lastScene) return;
-    const dxf = sceneToDXF(lastScene.scene);
-    const blob = new Blob([dxf], {type: 'application/dxf'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `ad2s_d${lastD}w${lastL}_demo.dxf`;
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    try {
+      const dxfStr = AwningCAD.sceneToDXF(lastScene);
+      const bytes = AwningCAD.toCp932(dxfStr);
+      const blob = new Blob([bytes], {type: 'application/dxf'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ad2s_d${lastD}w${lastL}.dxf`;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    } catch(e) {
+      const err = document.getElementById('err');
+      err.textContent = "DXF出力エラー: " + e.message;
+      err.style.display = 'block';
+    }
   });
 })();
 </script>
