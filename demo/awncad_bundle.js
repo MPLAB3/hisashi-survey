@@ -1350,8 +1350,9 @@
           const sf = N / 30;
           const K = 3;
           const tshift = -K * (D - 1e3);
-          const secF = loadStamp("section30_fixed.json");
-          const secT = loadStamp(tip === "G" ? "section30_tip_g.json" : tip === "N" ? "section30_tipfit_n.json" : "section30_tip.json");
+          const isG30 = tip === "G";
+          const secF = loadStamp(isG30 ? "section30_g_wallzone.json" : "section30_fixed.json");
+          const secT = loadStamp(isG30 ? "section30_g_tipzone.json" : tip === "N" ? "section30_tipfit_n.json" : "section30_tip.json");
           if (sf === 1) {
             placeStampAbs(scene, secF, 0, 0);
             placeStampAbs(scene, secT, tshift, 0);
@@ -1367,16 +1368,24 @@
               scene.items.push(q);
             }
           }
-          const S30 = [
-            [[5240.5, 2898.7], [2280, 2795.4]],
-            [[5236.8, 3003.7], [2276.4, 2900.3]],
-            [[5237, 2997.7], [2276.4, 2894.3]],
-            [[5240.3, 2904.7], [2279.8, 2801.4]]
-          ];
-          for (const [[wx, wy], [tx, ty]] of S30) {
-            scene.line(wx * sf, wy * sf, (tx + tshift) * sf, ty * sf, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          if (isG30) {
+            for (const p2 of loadStamp("section30_g_span.json")) {
+              if (p2.t !== "line") continue;
+              const tipIs1 = p2.x1 < p2.x2;
+              scene.line((p2.x1 + (tipIs1 ? tshift : 0)) * sf, p2.y1 * sf, (p2.x2 + (tipIs1 ? 0 : tshift)) * sf, p2.y2 * sf, p2.layer);
+            }
+          } else {
+            const S30 = [
+              [[5240.5, 2898.7], [2280, 2795.4]],
+              [[5236.8, 3003.7], [2276.4, 2900.3]],
+              [[5237, 2997.7], [2276.4, 2894.3]],
+              [[5240.3, 2904.7], [2279.8, 2801.4]]
+            ];
+            for (const [[wx, wy], [tx, ty]] of S30) {
+              scene.line(wx * sf, wy * sf, (tx + tshift) * sf, ty * sf, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            }
+            scene.items.push({ t: "line", x1: (1859.2 + tshift) * sf, y1: 2814.1 * sf, x2: 5056.9 * sf, y2: 2814.1 * sf, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
           }
-          scene.items.push({ t: "line", x1: (1859.2 + tshift) * sf, y1: 2814.1 * sf, x2: 5056.9 * sf, y2: 2814.1 * sf, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
           scene.line((2286.7 + tshift) * sf, 3577.5 * sf, 5244.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
           scene.line((2265.7 + tshift) * sf, 3244.5 * sf, (2265.7 + tshift) * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
           scene.line(5265.7 * sf, 3391.6 * sf, 5265.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
