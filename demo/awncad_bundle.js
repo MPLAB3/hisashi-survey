@@ -775,7 +775,132 @@
           else if (p.t === "arc") scene.arc(cx + p.x, cy + p.y, p.r, p.a1, p.a2, p.layer);
         }
       }
+      function drawFrontViewLarge(scene, x0, y0, lay, L, split, nscale) {
+        const railLen = lay.rail;
+        const x1 = x0 + railLen;
+        const ps = (mm) => scene.ps(mm);
+        const T = "\u6587\u5B57";
+        const BAND_H = 73;
+        const COVER_H = 71;
+        const ZONE_H = { 50: 706, 60: 826, 80: 607 }[nscale] || 706;
+        const zBot = y0 + BAND_H;
+        const zTop = zBot + ZONE_H;
+        const cTop = zTop + COVER_H;
+        scene.line(x0, y0, x1, y0, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        scene.line(x0, y0 + 4, x1, y0 + 4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        scene.line(x0, y0 + 55, x1, y0 + 55, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        scene.line(x0, zBot, x1, zBot, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        scene.line(x0, zTop, x1, zTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x0, y0, x0, zTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x1, y0, x1, zTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x0, zTop, x1, zTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x0 - ps(12), cTop, x1 + ps(5.5), cTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        const omitSet = new Set(split && split.omit || []);
+        const jointSet = new Set(split && split.joints || []);
+        for (const b of lay.bolts) {
+          if (omitSet.has(b)) continue;
+          scene.line(x0 + b, zBot, x0 + b, zTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        }
+        for (const j of split ? split.joints : []) {
+          scene.line(x0 + j - ps(0.3), zBot, x0 + j - ps(0.3), zTop, "\u6587\u5B57");
+          scene.line(x0 + j + ps(0.3), zBot, x0 + j + ps(0.3), zTop, "\u6587\u5B57");
+        }
+        for (const j of split ? split.joints : []) {
+          const jx = x0 + j;
+          const cy = cTop + ps(3.7);
+          scene.circle(jx + ps(1.2), cy, ps(1.3), "\u6587\u5B57");
+          scene.text(jx + ps(1.2), cy - ps(0.85), "\uFF2A", CONV.TEXT_H_PRINT, "MC", T);
+          scene.line(jx, cTop, jx + ps(1.2), cy - ps(1.3), "\u5BF8\u6CD5\u7DDA");
+        }
+        if (L >= 15e3 && split && split.joints.length > 0) {
+          const jpCount = Math.max(1, Math.ceil(L / 15e3));
+          const bw = ps(8), bh = ps(4.55);
+          for (let c = 0; c < jpCount; c++) {
+            const cStart = railLen / jpCount * c;
+            const cEnd = railLen / jpCount * (c + 1);
+            const j = split.joints.find((jj) => jj >= cStart && jj < cEnd);
+            if (j === void 0) continue;
+            const boxPos = Math.max(400, Math.min(j + 1888, railLen - 400));
+            const targetPos = Math.max(400, Math.min(j + 2981, railLen - 400));
+            const bcx = x0 + boxPos;
+            const bl = bcx - bw / 2, br = bcx + bw / 2;
+            const boxBot = cTop + ps(5.6), boxTop = boxBot + bh;
+            scene.line(bl, boxBot, br, boxBot, "\u6587\u5B57");
+            scene.line(bl, boxTop, br, boxTop, "\u6587\u5B57");
+            scene.line(bl, boxBot, bl, boxTop, "\u6587\u5B57");
+            scene.line(br, boxBot, br, boxTop, "\u6587\u5B57");
+            scene.text(bl + ps(1.24), boxBot + ps(0.89), "\uFF2A\uFF30", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+            const tickEnd = br + ps(2.5);
+            const boxMid = (boxBot + boxTop) / 2;
+            scene.line(br, boxMid, tickEnd, boxMid, "\u5BF8\u6CD5\u7DDA");
+            scene.line(tickEnd, boxMid, x0 + targetPos, zTop, "\u5BF8\u6CD5\u7DDA");
+          }
+        }
+        const coverY = cTop + ps(11);
+        const margY = cTop + ps(19);
+        if (split && split.joints.length > 0) {
+          const bounds = [0, ...split.joints, railLen];
+          for (let i = 0; i < bounds.length - 1; i++) {
+            const sx0 = x0 + bounds[i], sx1 = x0 + bounds[i + 1];
+            scene.line(sx0, cTop, sx0, coverY, "\u5BF8\u6CD5\u7DDA");
+            scene.line(sx1, cTop, sx1, coverY, "\u5BF8\u6CD5\u7DDA");
+            dimH(scene, sx0, sx1, coverY, CONV.fmt(split.segments[i]));
+          }
+        }
+        scene.line(x0, cTop, x0, margY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x1, cTop, x1, margY, "\u5BF8\u6CD5\u7DDA");
+        dimH(scene, x0, x0 + 5, margY, "");
+        dimH(scene, x1 - 5, x1, margY, "");
+        dimH(scene, x0 + 5, x1 - 5, margY, CONV.fmt(railLen - 10));
+        scene.text(x0 + ps(1), margY + ps(0.8), "5\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF09", CONV.TEXT_H_PRINT, "ML", T);
+        scene.text(x1 - ps(21), margY + ps(0.8), "\uFF08\u7AEF\u90E8\u30D5\u30BF\uFF095", CONV.TEXT_H_PRINT, "ML", T);
+        scene.text((x0 + x1) / 2, margY + ps(7.6), `\u5E87\uFF2C\uFF1A${CONV.fmt(L - 2 * 17.15 + 10)}\uFF08\u7AEF\u90E8\u30D5\u30BF \u542B\u3080\uFF09`, CONV.TEXT_H_PRINT, "MC", T);
+        const numY = y0 - ps(2);
+        const pw = 199.7 / nscale;
+        const inner = lay.bolts.map((b) => Math.round((x0 + b - 199.7 / 2) * 10) / 10);
+        inner.push(Math.round((x0 + lay.bolts[lay.bolts.length - 1] + 199.7 / 2) * 10) / 10);
+        const divs = [x0, ...inner.filter((d) => d > x0 + 0.01 && d < x1 - 0.01), x1];
+        const positions = [];
+        {
+          let num = 1;
+          for (let i = divs.length - 3; i >= 1; i--) {
+            positions.push({ num: num++, cx: (divs[i] + divs[i + 1]) / 2 });
+          }
+        }
+        const total = positions.length;
+        const smallY = numY + ps(5);
+        for (const p of positions) {
+          if (pw >= 6) {
+            scene.text(p.cx, numY, String(p.num), 2.1, "MC", T);
+          } else if (pw >= 3) {
+            if (p.num % 5 === 0 || p.num === 1 || p.num === total) scene.text(p.cx, numY, String(p.num), 2.1, "MC", T);
+            else scene.text(p.cx, smallY, String(p.num), 1.2, "MC", T);
+          } else {
+            if (p.num % 10 === 0 || p.num === 1 || p.num === total) scene.text(p.cx, numY, String(p.num), 2.1, "MC", T);
+          }
+        }
+        const tipY = y0 - ps(10.8);
+        const totY = y0 - ps(18.2);
+        if (split && split.joints.length > 0) {
+          const bounds = [0, ...split.joints, railLen];
+          for (let i = 0; i < bounds.length - 1; i++) {
+            const sx0 = x0 + bounds[i], sx1 = x0 + bounds[i + 1];
+            scene.line(sx0, y0, sx0, tipY, "\u5BF8\u6CD5\u7DDA");
+            scene.line(sx1, y0, sx1, tipY, "\u5BF8\u6CD5\u7DDA");
+            dimH(scene, sx0, sx1, tipY, CONV.fmt(split.segments[i]));
+          }
+        }
+        scene.line(x0, y0, x0, totY, "\u5BF8\u6CD5\u7DDA");
+        scene.line(x1, y0, x1, totY, "\u5BF8\u6CD5\u7DDA");
+        dimH(scene, x0, x1, totY, CONV.fmt(railLen));
+        const cxm = x0 + railLen / 2;
+        scene.line(cxm, totY - ps(2), cxm, margY + ps(6), "\uFF76\uFF8A\uFF9E\uFF704");
+        return { dimY: margY, cx: cxm };
+      }
       function drawFrontView(scene, x0, y0, lay, L, split = null, nscale = 20) {
+        if (nscale >= 50 && split && split.joints.length > 0) {
+          return drawFrontViewLarge(scene, x0, y0, lay, L, split, nscale);
+        }
         const railLen = lay.rail;
         const RAIL_H = 72.9;
         const x1 = x0 + railLen;
@@ -1102,6 +1227,102 @@
     }
   });
 
+  // views/raildim.js
+  var require_raildim = __commonJS({
+    "views/raildim.js"(exports, module) {
+      "use strict";
+      var { CONV } = require_conventions();
+      var { dimH } = require_dims();
+      var STRIP_BOTTOM_Y = { 50: 11373, 60: 14603, 80: 14678 };
+      var ROW = { stripTop: 1.5, pitchNote: 6.2, pitchChain: 10.9, segLen: 17.1, lLabel: 21.1, total: 25.2 };
+      function drawRailDim(scene, x0, lay, split, nscale) {
+        const yStrip = STRIP_BOTTOM_Y[nscale];
+        if (!yStrip) return;
+        const x1 = x0 + lay.rail;
+        const ps = (mm) => scene.ps(mm);
+        const T = "\u5BF8\u6CD5\u7DDA";
+        const totY = yStrip + ps(ROW.total);
+        scene.line(x0, yStrip + ps(ROW.stripTop), x0, totY, T);
+        scene.line(x1, yStrip + ps(ROW.stripTop), x1, totY, T);
+        dimH(scene, x0, x1, totY, CONV.fmt(lay.rail));
+        const bounds = [0, ...split.joints, lay.rail];
+        const segY = yStrip + ps(ROW.segLen);
+        const lblY = yStrip + ps(ROW.lLabel);
+        for (let i = 0; i < bounds.length - 1; i++) {
+          const sx0 = x0 + bounds[i], sx1 = x0 + bounds[i + 1];
+          scene.line(sx0, yStrip + ps(ROW.stripTop), sx0, segY, T);
+          scene.line(sx1, yStrip + ps(ROW.stripTop), sx1, segY, T);
+          dimH(scene, sx0, sx1, segY, CONV.fmt(split.segments[i]));
+          const ln = bounds.length - 1 - i;
+          scene.text((sx0 + sx1) / 2, lblY, `\uFF1C\uFF2C${ln}\uFF1E`, CONV.TEXT_H_PRINT, "MC", "\u6587\u5B57");
+        }
+        const dimY = yStrip + ps(ROW.pitchChain);
+        const noteY = yStrip + ps(ROW.pitchNote);
+        const omitSet = new Set(split.omit || []);
+        const boltSeq = lay.bolts.filter((b) => !omitSet.has(b));
+        const groups = [];
+        let runStart = null, prev = null, count = 0;
+        for (const b of boltSeq) {
+          if (runStart === null) {
+            runStart = b;
+            prev = b;
+            count = 0;
+            continue;
+          }
+          const gap = Math.round((b - prev) * 10) / 10;
+          if (gap > 199.7 + 0.5) {
+            groups.push([runStart, prev, count]);
+            runStart = b;
+            count = 0;
+          } else {
+            count += Math.round(gap / 199.7);
+          }
+          prev = b;
+        }
+        if (runStart !== null) groups.push([runStart, prev, count]);
+        dimH(scene, x0, x0 + boltSeq[0], dimY, CONV.fmt(lay.margin));
+        dimH(scene, x0 + boltSeq[boltSeq.length - 1], x1, dimY, CONV.fmt(lay.margin));
+        for (let gi = 0; gi < groups.length; gi++) {
+          const [gs, ge, gc] = groups[gi];
+          if (gc > 0) {
+            dimH(scene, x0 + gs, x0 + ge, dimY, CONV.fmt(Math.round((ge - gs) * 10) / 10));
+            scene.text(x0 + (gs + ge) / 2, noteY, CONV.fmtPitchNote(CONV.PITCH, gc), CONV.TEXT_H_PRINT, "MC", "\u5BF8\u6CD5\u7DDA");
+          }
+          if (gi < groups.length - 1) {
+            const nx = groups[gi + 1][0];
+            const gapLen = nx - ge;
+            if (Math.abs(gapLen - 399.4) < 1) {
+              const shift = Math.max(0, (12 * scene.N - 199.7) / 2);
+              dimH(scene, x0 + ge, x0 + ge + 199.7, dimY, "199.7", { textShift: -shift });
+              dimH(scene, x0 + ge + 199.7, x0 + nx, dimY, "199.7", { textShift: shift });
+            } else {
+              dimH(scene, x0 + ge, x0 + nx, dimY, CONV.fmt(Math.round(gapLen * 10) / 10));
+            }
+          }
+        }
+        for (const ex of [...groups.flatMap((g2) => [x0 + g2[0], x0 + g2[1]])]) {
+          scene.line(ex, yStrip + ps(ROW.stripTop), ex, dimY, T);
+        }
+        const sTop = yStrip + ps(ROW.stripTop);
+        scene.line(x0, yStrip, x1, yStrip, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x0, sTop, x1, sTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x0, yStrip, x0, sTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        scene.line(x1, yStrip, x1, sTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        const tickH = ps(1);
+        const tickY = yStrip + (sTop - yStrip - tickH) / 2;
+        for (const b of lay.bolts) {
+          if (omitSet.has(b)) continue;
+          scene.line(x0 + b, tickY, x0 + b, tickY + tickH, "\u540A\u5143\u30EC\u30FC\u30EB");
+        }
+        for (const j of split.joints) {
+          scene.line(x0 + j - ps(0.15), yStrip, x0 + j - ps(0.15), sTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+          scene.line(x0 + j + ps(0.15), yStrip, x0 + j + ps(0.15), sTop, "\u540A\u5143\u30EC\u30FC\u30EB");
+        }
+      }
+      if (typeof module !== "undefined") module.exports = { drawRailDim, STRIP_BOTTOM_Y };
+    }
+  });
+
   // views/annotations.js
   var require_annotations = __commonJS({
     "views/annotations.js"(exports, module) {
@@ -1126,6 +1347,29 @@
           scene.text(cx - 14, 4448.1, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
           scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
           scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
+        } else if (nscale >= 50) {
+          const { STRIP_BOTTOM_Y } = require_raildim();
+          const ZONE_H = { 50: 706, 60: 826, 80: 607 }[nscale] || 706;
+          const stripTop = frontY0 + 144 + ZONE_H;
+          const raildimBot = STRIP_BOTTOM_Y[nscale] || stripTop + scene.ps(30);
+          const gapMid = stripTop + (raildimBot - stripTop) * 0.75;
+          const ps = (mm) => scene.ps(mm);
+          scene.circle(cx, gapMid, ps(1.9), "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.text(cx, gapMid - ps(0.9), "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          scene.text(cx, gapMid - ps(2.6), "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          const bw = ps(10.3), bh = ps(3.6), inset = ps(0.3);
+          const boxY = gapMid - bh / 2;
+          for (const [bx0, label] of [[x0 - ps(4) - bw, "\u5916\u89B3 \u5DE6"], [x1 + ps(4), "\u5916\u89B3 \u53F3"]]) {
+            scene.rect(bx0, boxY, bw, bh, T);
+            scene.rect(bx0 + inset, boxY + inset, bw - 2 * inset, bh - 2 * inset, T);
+            scene.text(bx0 + ps(1.8), boxY + ps(1), label, CONV.TEXT_H_PRINT, "ML", T);
+          }
+          const capX = x1 + ps(4.6);
+          const stripBot = frontY0;
+          for (const ly of [stripTop - ps(2), stripBot + ps(2)]) {
+            scene.text(capX, ly, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_SMALL_PRINT, "ML", T);
+            scene.text(capX - ps(1), ly - ps(2.7), "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_SMALL_PRINT, "ML", T);
+          }
         } else {
           const sf = nscale / 30;
           const cmY = frontY0 - 453;
@@ -1157,6 +1401,7 @@
             scene.line(fx - stem, top, fx - stem, stemTop, T);
             scene.line(fx + stem, top, fx + stem, stemTop, T);
           }
+        } else if (nscale >= 50) {
         } else {
           const relY = planY0;
           for (const fx of [cx - 10.5 * P, cx + 9.5 * P]) {
@@ -1192,6 +1437,7 @@
       var { boltLayout, hisashiLength, panelComposition, splitLayout } = require_rules();
       var { drawFrontView } = require_front();
       var { drawPlanView } = require_plan();
+      var { drawRailDim } = require_raildim();
       var { drawAnnotations } = require_annotations();
       var TPL = path ? path.join(__dirname, "../templates/ad2") : "";
       function loadJson(p) {
@@ -1248,6 +1494,27 @@
       function placeTitleFields(scene, meta, nscale = 20) {
         const F = (x, y, h, s) => scene.items.push({ t: "text", x, y, s, h, align: "ML", layer: "\u67A0", rot: 0 });
         if (nscale >= 30) {
+          const TB = {
+            30: null,
+            // N30は従来のスケール座標(tf=1で下と等価)
+            50: { project: [16349, 816, 150], project2: null, no: [16251, 400, 115], date: [18902, 1111, 100], p1: [17392, 395, 125], p2: [18326, 395, 125], sheet: [19402, 407, 115], product: [14110, 619, 150] },
+            60: { project: [19521, 1051, 180], project2: [20195, 781, 180], no: [19322, 480, 138], date: [22636, 1333, 120], p1: [20870, 474, 150], p2: [21991, 474, 150], sheet: [23327, 481, 138], product: [16769, 729, 180] },
+            80: { project: [26102, 1267, 240], project2: null, no: [26002, 640, 184], date: [30205, 1778, 160], p1: [27827, 633, 200], p2: [29322, 633, 200], sheet: [31043, 652, 184], product: [23405, 983, 220] }
+          };
+          const tb = TB[nscale];
+          if (tb) {
+            if (meta.projectName) {
+              F(tb.project[0], tb.project[1], tb.project[2], meta.projectName);
+              if (meta.projectName2 && tb.project2) F(tb.project2[0], tb.project2[1], tb.project2[2], meta.projectName2);
+            }
+            if (meta.drawingNo) F(tb.no[0], tb.no[1], tb.no[2], meta.drawingNo);
+            if (meta.dateLong) F(tb.date[0], tb.date[1], tb.date[2], meta.dateLong);
+            if (meta.person1) F(tb.p1[0], tb.p1[1], tb.p1[2], meta.person1);
+            if (meta.person2) F(tb.p2[0], tb.p2[1], tb.p2[2], meta.person2);
+            if (meta.sheetNo !== void 0) F(tb.sheet[0], tb.sheet[1], tb.sheet[2], meta.sheetNo);
+            F(tb.product[0], tb.product[1], tb.product[2], meta.product || PRODUCT_BY_TIP[meta.tip] || "\uFF21\uFF24\uFF12\uFF33");
+            return;
+          }
           const tf = nscale / 30;
           if (meta.projectName) {
             F(9780 * tf, 531 * tf, 90 * tf, meta.projectName);
@@ -1293,26 +1560,32 @@
         }
       };
       var INNER_HALF_CENTER = 214;
-      function sheetNforRail(rail) {
-        for (const n of [30, 50, 60, 80]) {
-          if (rail + 2e3 <= 398 * n) return n;
-        }
+      function sheetNforL(L) {
+        if (L <= 9e3) return 30;
+        if (L <= 15e3) return 50;
+        if (L <= 2e4) return 60;
         return 80;
       }
+      var BIG_ANCHORS = {
+        50: { front: 7767.1, plan: 5060.3, tipLabel: [3162, 7295, 130] },
+        60: { front: 9497.2, plan: 9497.2, tipLabel: [2067, 8551, 156] },
+        80: { front: 9874.1, plan: 9874.1, tipLabel: [1404, 9042, 208] }
+      };
       function selectLayout(L, rail) {
         if (L <= 3700) return LAYOUTS[20];
-        const n = sheetNforRail(rail);
+        const n = sheetNforL(L);
         if (n === 30) return LAYOUTS[30];
-        const f = n / 30;
+        const a = BIG_ANCHORS[n];
         return {
           N: n,
           sheet: "static_sheet_n" + n + ".json",
-          front: { x0: null, y0: 7413 * f },
+          front: { x0: null, y0: a.front },
           // x0は後でセンタリング
-          plan: { x0: null, y0: 5060.3 * f },
+          plan: { x0: null, y0: a.plan },
+          tipLabel: a.tipLabel,
           section: null,
           sectionParametric: false,
-          bigScale: f
+          bigScale: n / 30
         };
       }
       function compose2({ L, D, tip, meta = {}, drain = "both", wallType = "standard", splitSpec = null }) {
@@ -1368,7 +1641,12 @@
         const frontX0 = N >= 30 ? cx0 : LAYOUT.front.x0;
         drawFrontView(scene, frontX0, LAYOUT.front.y0, lay, L, split, N);
         const planX0 = N >= 30 ? cx0 : LAYOUT.plan.x0;
-        drawPlanView(scene, planX0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
+        if (N < 50) {
+          drawPlanView(scene, planX0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
+        }
+        if (N >= 50 && split && split.joints.length > 0) {
+          drawRailDim(scene, frontX0, lay, split, N);
+        }
         if (LAYOUT.sectionParametric) {
           const sec = loadStamp("section_cluster.json");
           placeStampAbs(scene, sec, LAYOUT.section.ox, LAYOUT.section.oy);
@@ -1445,7 +1723,7 @@
           const dx1 = drain === "right" ? px1 - 652 : px0 + 652 - 520;
           T2(dx1, py + 215, "\u843D\u3057\u53E3 30\u03C6");
         }
-        if (N >= 30) {
+        if (N >= 30 && N < 50) {
           const sf = N / 30;
           const K = 3;
           const tshift = -K * (D - 1e3);
@@ -1493,13 +1771,18 @@
         }
         const TIPLABEL = { S: "\uFF33\u6750\uFF08\u5148\u7AEF\u5316\u7CA7\u6750\uFF09", T: "\uFF34\u6750\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "G\u6750\uFF08\u6A0B\u4ED8\uFF09", N: "\uFF2E\u6750\uFF08\u5316\u7CA7\u6A0B\u7121\uFF09" };
         const tipLabel = TIPLABEL[tip] || TIPLABEL.S;
-        if (N >= 30) {
+        if (N >= 50) {
+        } else if (N >= 30) {
           const sf = N / 30;
           scene.items.push({ t: "text", x: 7089 * sf, y: 3346 * sf, s: tipLabel, h: 75 * sf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         } else {
           scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
+        if (LAYOUT.tipLabel) {
+          const [tx, ty, th] = LAYOUT.tipLabel;
+          scene.items.push({ t: "text", x: tx, y: ty, s: "\u5148\u7AEF" + { S: "\uFF33", N: "\uFF2E", G: "\uFF27", T: "\uFF34" }[tip] + "\u6750\u5BF8\u6CD5", h: th, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        }
         if (split && split.joints && split.joints.length > 0) {
           const s20 = N / 20;
           const baked = { 30: [2216, 4425], 50: [3694, 7375], 60: [4433, 8850], 80: [5910, 11801] };
@@ -1514,7 +1797,7 @@
             scene.items.push({ t: "text", x: lgX, y: lgY, s: "\uFF2A", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
             scene.items.push({ t: "text", x: lgX + 130 * s20, y: lgY, s: "\uFF1A\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u5177", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
           }
-          if (L >= 15e3) {
+          if (L >= 15e3 && N < 60) {
             const rowH = 279.5 * s20;
             let glyphX = null, explX = null, anchorY = null;
             for (const it of scene.items) {
@@ -1552,7 +1835,7 @@
           if (emitSheet2) {
             const variant = isSplit ? tip === "G" ? "g_sheet2_split.json" : "s_sheet2_split.json" : "g_sheet2.json";
             const S2X = isSplit ? 0 : 21;
-            const S2Y = N >= 30 ? 297 * N + 2e3 : 8094;
+            const S2Y = N >= 30 ? 297 * N + ({ 30: 2e3, 50: 2e3, 60: 6e3, 80: 4e3 }[N] || 2e3) : 8094;
             const sh2 = loadStamp(variant);
             placeStampAbs(scene, sh2, S2X, S2Y);
             const G = (x, y, h, str) => scene.items.push({ t: "text", x: S2X + x, y: S2Y + y, s: str, h, align: "ML", layer: "\u67A0", rot: 0 });
@@ -1589,7 +1872,7 @@
           const hasSheet2 = tip === "G" || isSplit && L >= 15e3;
           if (hasSheet2) {
             const S2X = isSplit ? 0 : 21;
-            const S2Y = N >= 30 ? 297 * N + 2e3 : 8094;
+            const S2Y = N >= 30 ? 297 * N + ({ 30: 2e3, 50: 2e3, 60: 6e3, 80: 4e3 }[N] || 2e3) : 8094;
             placeStampAbs(scene, reinf, S2X + 4300, S2Y + 3630);
           } else {
             const sf = N / 20;
