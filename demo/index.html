@@ -75,6 +75,13 @@
           <option value="left">左排水</option>
         </select>
       </div>
+      <div class="inp">
+        <label>壁種類</label>
+        <select id="inWall">
+          <option value="standard">標準(新築・下地不要)</option>
+          <option value="atozuke">木造後付け(下地補強あり)</option>
+        </select>
+      </div>
     </div>
     <div class="vals" id="vals"></div>
     <div class="warn" id="warn"></div>
@@ -166,7 +173,7 @@
     err.style.display = 'none';
     let r;
     try {
-      r = AwningCAD.compose({ L, D, tip: document.getElementById("inTip").value, meta: meta(), drain: document.getElementById("inDrain").value });
+      r = AwningCAD.compose({ L, D, tip: document.getElementById("inTip").value, meta: meta(), drain: document.getElementById("inDrain").value, wallType: document.getElementById("inWall").value });
     } catch(e) {
       err.textContent = "生成エラー: " + e.message;
       err.style.display = 'block';

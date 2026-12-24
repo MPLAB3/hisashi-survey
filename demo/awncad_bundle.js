@@ -1212,6 +1212,18 @@
           }
         }
       }
+      function placeStampScaled(scene, stamp, ox, oy, sf) {
+        const prims = Array.isArray(stamp) ? stamp : stamp.primitives;
+        for (const p of prims) {
+          const col = p.color !== void 0 && p.color !== 256 ? p.color : void 0;
+          if (p.t === "line") scene.line(ox + p.x1 * sf, oy + p.y1 * sf, ox + p.x2 * sf, oy + p.y2 * sf, p.layer, col);
+          else if (p.t === "circle") scene.circle(ox + p.x * sf, oy + p.y * sf, p.r * sf, p.layer);
+          else if (p.t === "arc") scene.arc(ox + p.x * sf, oy + p.y * sf, p.r * sf, p.a1, p.a2, p.layer);
+          else if (p.t === "text") {
+            scene.items.push({ t: "text", x: ox + p.x * sf, y: oy + p.y * sf, s: p.s, h: p.h * sf, align: "ML", layer: p.layer, rot: p.rot || 0 });
+          }
+        }
+      }
       var PRODUCT_BY_TIP = { S: "\uFF21\uFF24\uFF12\uFF33", T: "\uFF21\uFF24\uFF12\uFF34\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "\uFF21\uFF24\uFF12\uFF27\uFF08\u4E09\u65B9\u6A0B\uFF09", N: "\u25CF\uFF21\uFF24\uFF12\uFF2E\uFF08\u30AA\u30D7\u30B7\u30E7\u30F3\uFF09" };
       function placeTitleFields(scene, meta, nscale = 20) {
         const F = (x, y, h, s) => scene.items.push({ t: "text", x, y, s, h, align: "ML", layer: "\u67A0", rot: 0 });
@@ -1283,7 +1295,7 @@
           bigScale: f
         };
       }
-      function compose2({ L, D, tip, meta = {}, drain = "both" }) {
+      function compose2({ L, D, tip, meta = {}, drain = "both", wallType = "standard" }) {
         const layPre = boltLayout(L);
         const LAYOUT = selectLayout(L, layPre.rail);
         const N = LAYOUT.N;
@@ -1464,6 +1476,21 @@
               if (meta.person1) G(6957, 158, 50, meta.person1);
               if (meta.person2) G(7330, 158, 50, meta.person2);
             }
+          }
+        }
+        if (wallType === "atozuke") {
+          const reinf = loadStamp("reinforcement_detail.json");
+          const isSplit = split && split.joints && split.joints.length > 0;
+          const hasSheet2 = tip === "G" || isSplit && L >= 15e3;
+          if (hasSheet2) {
+            const S2X = isSplit ? 0 : 21;
+            const S2Y = N >= 30 ? 297 * N + 2e3 : 8094;
+            placeStampAbs(scene, reinf, S2X + 4300, S2Y + 3630);
+          } else {
+            const sf = N / 20;
+            const ox = 420 * N - 2600 * sf - 150;
+            const oy = 297 * N - 1500 * sf - 700;
+            placeStampScaled(scene, reinf, ox, oy, sf);
           }
         }
         return { scene, lay, comp };
