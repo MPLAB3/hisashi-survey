@@ -914,11 +914,13 @@
         }
       }
       function placeStampAbs(scene, stamp, ox, oy) {
-        for (const p of stamp.primitives) {
+        const prims = Array.isArray(stamp) ? stamp : stamp.primitives;
+        for (const p of prims) {
           const col = p.color !== void 0 && p.color !== 256 ? p.color : void 0;
           if (p.t === "line") scene.line(ox + p.x1, oy + p.y1, ox + p.x2, oy + p.y2, p.layer, col);
           else if (p.t === "circle") scene.circle(ox + p.x, oy + p.y, p.r, p.layer);
           else if (p.t === "arc") scene.arc(ox + p.x, oy + p.y, p.r, p.a1, p.a2, p.layer);
+          else if (p.t === "ellipse") scene.items.push({ t: "ellipse", x: ox + p.x, y: oy + p.y, mx: p.mx, my: p.my, ratio: p.ratio, layer: p.layer });
           else if (p.t === "text") {
             scene.items.push({ t: "text", x: ox + p.x, y: oy + p.y, s: p.s, h: p.h, align: "ML", layer: p.layer, rot: p.rot || 0 });
           }
@@ -962,6 +964,23 @@
           scene.line(ax, ay, exx, eyy, "\u672C\u4F53\u30D1\u30CD\u30EB");
           scene.line(ax + 0.3, ay - 8, exx + 0.3, eyy - 8, "\u672C\u4F53\u30D1\u30CD\u30EB", 6);
         }
+        const shift = 2 * (D - 700);
+        const secFixed = loadStamp("section_fixed.json");
+        const secTip = loadStamp("section_tip.json");
+        placeStampAbs(scene, secFixed, 0, 0);
+        placeStampAbs(scene, secTip, shift, 0);
+        const SLOPES = [
+          [[5779.7, 3179.2], [7153.3, 3227.2]],
+          [[5777.2, 3249.2], [7150.9, 3297.2]],
+          [[5777.4, 3245.2], [7151, 3293.2]],
+          [[5779.6, 3183.2], [7153.2, 3231.2]]
+        ];
+        for (const [[wx, wy], [tx, ty]] of SLOPES) {
+          scene.line(wx, wy, tx + shift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        }
+        scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+        scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
+        scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0);
         placeTitleFields(scene, meta);
         return { scene, lay, comp };
