@@ -977,6 +977,9 @@
       function r4(v) {
         return Math.round(v * 1e4) / 1e4;
       }
+      function dxfEscape(str) {
+        return String(str).replace(/[\uFF61-\uFF9F]/g, (ch) => "\\U+" + ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, "0"));
+      }
       var LAYER_COLORS = {
         "\u5BF8\u6CD5": 8,
         "\u5BF8\u6CD5\u7DDA": 8,
@@ -998,7 +1001,7 @@
         for (const it of scene.items) {
           if (it.t === "line") {
             const col = it.color !== void 0 ? "62\n" + it.color + "\n" : "";
-            ents += "0\nLINE\n100\nAcDbEntity\n8\n" + it.layer + "\n" + col + "100\nAcDbLine\n10\n" + r4(it.x1) + "\n20\n" + r4(it.y1) + "\n30\n0\n11\n" + r4(it.x2) + "\n21\n" + r4(it.y2) + "\n31\n0\n";
+            ents += "0\nLINE\n100\nAcDbEntity\n8\n" + dxfEscape(it.layer) + "\n" + col + "100\nAcDbLine\n10\n" + r4(it.x1) + "\n20\n" + r4(it.y1) + "\n30\n0\n11\n" + r4(it.x2) + "\n21\n" + r4(it.y2) + "\n31\n0\n";
           } else if (it.t === "arc") {
             ents += "0\nARC\n100\nAcDbEntity\n8\n" + it.layer + "\n100\nAcDbCircle\n10\n" + r4(it.x) + "\n20\n" + r4(it.y) + "\n30\n0\n40\n" + r4(it.r) + "\n100\nAcDbArc\n50\n" + r4(it.a1) + "\n51\n" + r4(it.a2) + "\n";
           } else if (it.t === "ellipse") {
@@ -1012,13 +1015,13 @@
               let hcode = 0;
               if (it.align === "MC") hcode = 1;
               if (it.align === "MR") hcode = 2;
-              ents += "0\nTEXT\n100\nAcDbEntity\n8\n" + it.layer + "\n100\nAcDbText\n10\n" + r4(it.x) + "\n20\n" + r4(yy) + "\n30\n0\n40\n" + r4(it.h) + "\n1\n" + ln + "\n7\nGOTHIC\n50\n" + (it.rot || 0) + "\n100\nAcDbText\n72\n" + hcode + "\n73\n2\n11\n" + r4(it.x) + "\n21\n" + r4(yy) + "\n31\n0\n";
+              ents += "0\nTEXT\n100\nAcDbEntity\n8\n" + it.layer + "\n100\nAcDbText\n10\n" + r4(it.x) + "\n20\n" + r4(yy) + "\n30\n0\n40\n" + r4(it.h) + "\n1\n" + dxfEscape(ln) + "\n7\nGOTHIC\n50\n" + (it.rot || 0) + "\n100\nAcDbText\n72\n" + hcode + "\n73\n2\n11\n" + r4(it.x) + "\n21\n" + r4(yy) + "\n31\n0\n";
             });
           }
         }
         const used = [];
         for (const it of scene.items) if (!used.includes(it.layer)) used.push(it.layer);
-        const tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n1\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0\n0\nENDTAB\n0\nTABLE\n2\nLAYER\n70\n" + used.length + "\n" + used.map((l) => "0\nLAYER\n2\n" + l + "\n70\n0\n62\n" + (LAYER_COLORS[l] || 7) + "\n6\nCONTINUOUS\n").join("") + "0\nENDTAB\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nGOTHIC\n70\n0\n40\n0\n41\n1\n50\n0\n71\n0\n42\n2.5\n3\nmsgothic.ttc\n4\n\n0\nENDTAB\n0\nENDSEC\n";
+        const tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n1\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0\n0\nENDTAB\n0\nTABLE\n2\nLAYER\n70\n" + used.length + "\n" + used.map((l) => "0\nLAYER\n2\n" + dxfEscape(l) + "\n70\n0\n62\n" + (LAYER_COLORS[l] || 7) + "\n6\nCONTINUOUS\n").join("") + "0\nENDTAB\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nGOTHIC\n70\n0\n40\n0\n41\n1\n50\n0\n71\n0\n42\n2.5\n3\nmsgothic.ttc\n4\n\n0\nENDTAB\n0\nENDSEC\n";
         const header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$DWGCODEPAGE\n3\nANSI_932\n0\nENDSEC\n";
         return header + tables + "0\nSECTION\n2\nENTITIES\n" + ents + "0\nENDSEC\n0\nEOF\n";
       }
