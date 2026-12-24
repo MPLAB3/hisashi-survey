@@ -1601,6 +1601,12 @@
           let staticItems = loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet);
           if (tip === "G") {
             const DROP = /* @__PURE__ */ new Set(["\u65AD\u9762\u56F3", "S=1:10", "2.0\xB0\u4EE5\u4E0A", "\u540A\u5143\u4E0B\u7AEF"]);
+            const dropSCluster = (it) => {
+              if (N !== 20) return false;
+              const x = it.x !== void 0 ? it.x : (it.x1 + it.x2) / 2;
+              const y = it.y !== void 0 ? it.y : (it.y1 + it.y2) / 2;
+              return x > 4400 && x < 5700 && y > 700 && y < 2450;
+            };
             const W = 420 * N;
             staticItems = staticItems.filter((it) => {
               if (it.t !== "text") return true;
@@ -1609,6 +1615,24 @@
               if ((s === "\uFF2D\uFF11\uFF10" || s === "\uFF08\u30AA\u30D7\u30B7\u30E7\u30F3\uFF09") && it.x / W > 0.3 && it.x / W < 0.6) return false;
               return true;
             });
+            staticItems = staticItems.filter((it) => !dropSCluster(it));
+            if (N === 20) {
+              for (const it of staticItems) {
+                const x = it.x !== void 0 ? it.x : (it.x1 + it.x2) / 2;
+                const y = it.y !== void 0 ? it.y : (it.y1 + it.y2) / 2;
+                if (x > 5500 && x < 6420 && y > 2050 && y < 2450) {
+                  const dx = 670, dy = -240;
+                  if (it.x !== void 0) it.x += dx;
+                  if (it.y !== void 0) it.y += dy;
+                  if (it.x1 !== void 0) {
+                    it.x1 += dx;
+                    it.x2 += dx;
+                    it.y1 += dy;
+                    it.y2 += dy;
+                  }
+                }
+              }
+            }
           }
           if (N >= 50) {
             const SECBOX = {
@@ -1626,6 +1650,9 @@
             }
           }
           placeStatic(scene, staticItems);
+          if (tip === "G" && N === 20) {
+            placeStampAbs(scene, loadStamp("g_endcap_sheet1.json"), 0, 0);
+          }
         }
         const FW = 420 * N, FH = 297 * N;
         scene.line(0, 0, FW, 0, "DEFPOINTS");
@@ -1811,7 +1838,7 @@
         } else if (N >= 30) {
           const sf = N / 30;
           scene.items.push({ t: "text", x: 7089 * sf, y: 3346 * sf, s: tipLabel, h: 75 * sf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-        } else {
+        } else if (!(tip === "G" && N === 20)) {
           scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
