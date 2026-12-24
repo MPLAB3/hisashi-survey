@@ -1175,6 +1175,7 @@
           }
         }
       }
+      var PRODUCT_BY_TIP = { S: "\uFF21\uFF24\uFF12\uFF33", T: "\uFF21\uFF24\uFF12\uFF34\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "\uFF21\uFF24\uFF12\uFF27\uFF08\u4E09\u65B9\u6A0B\uFF09", N: "\u25CF\uFF21\uFF24\uFF12\uFF2E\uFF08\u30AA\u30D7\u30B7\u30E7\u30F3\uFF09" };
       function placeTitleFields(scene, meta, nscale = 20) {
         const F = (x, y, h, s) => scene.items.push({ t: "text", x, y, s, h, align: "ML", layer: "\u67A0", rot: 0 });
         if (nscale === 30) {
@@ -1187,7 +1188,7 @@
           if (meta.person1) F(10435, 237, 75, meta.person1);
           if (meta.person2) F(10996, 237, 75, meta.person2);
           if (meta.sheetNo !== void 0) F(11663, 272, 69, meta.sheetNo);
-          F(8758, 372, 90, meta.product || "\uFF21\uFF24\uFF12\uFF33");
+          F(8758, 372, 90, meta.product || PRODUCT_BY_TIP[meta.tip] || "\uFF21\uFF24\uFF12\uFF33");
           return;
         }
         if (meta.projectName) F(6480, 320, 60, meta.projectName);
@@ -1197,7 +1198,7 @@
         if (meta.person1) F(6957, 158, 50, meta.person1);
         if (meta.person2) F(7330, 158, 50, meta.person2);
         if (meta.sheetNo !== void 0) F(7776, 181, 46, meta.sheetNo);
-        F(5839, 248, 60, meta.product || "\uFF21\uFF24\uFF12\uFF33");
+        F(5839, 248, 60, meta.product || PRODUCT_BY_TIP[meta.tip] || "\uFF21\uFF24\uFF12\uFF33");
       }
       var LAYOUTS = {
         20: {
@@ -1344,7 +1345,7 @@
           scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
-        placeTitleFields(scene, meta, N);
+        placeTitleFields(scene, Object.assign({ tip }, meta), N);
         return { scene, lay, comp };
       }
       if (typeof module !== "undefined") module.exports = { compose: compose2 };
