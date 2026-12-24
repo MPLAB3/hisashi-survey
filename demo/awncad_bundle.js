@@ -138,26 +138,50 @@
       function splitLayout(L) {
         const lay = boltLayout(L);
         const MAXSEG = 3994;
-        const nSeg = Math.max(1, Math.ceil(lay.rail / MAXSEG));
+        if (lay.rail <= MAXSEG) return { nSeg: 1, joints: [], omit: [], segments: [lay.rail] };
+        const U = lay.rail / PITCH;
+        const mF = lay.bolts[0] / PITCH;
+        const nSeg = Math.ceil(U / 20);
         if (nSeg === 1) return { nSeg: 1, joints: [], omit: [], segments: [lay.rail] };
-        const joints = [];
-        for (let i = 1; i < nSeg; i++) {
-          const target = lay.rail * i / nSeg;
-          let best = null, bestd = 1e9;
-          for (const b of lay.bolts) {
-            if (b < PITCH * 2 || b > lay.rail - PITCH * 2) continue;
-            const d = Math.abs(b - target);
-            if (d <= bestd + 1e-3) {
-              bestd = d;
-              best = b;
-            }
+        const innerCount = nSeg - 2;
+        const E = 2 * Math.round(U / nSeg / 2);
+        const floorG = (v) => mF + Math.floor(v - mF + 1e-9);
+        const ceilG = (v) => mF + Math.ceil(v - mF - 1e-9);
+        let inners = new Array(Math.max(0, innerCount)).fill(E);
+        const endSum = U - innerCount * E;
+        let endL = ceilG(endSum / 2);
+        let endR = endSum - endL;
+        endR = floorG(endR + 1e-9) === endR || true ? endR : endR;
+        if (innerCount > 0) {
+          const maxEnd = mF + Math.floor(E + 1e-9);
+          let excess = 0;
+          if (endL > maxEnd + 1e-9) {
+            excess += endL - maxEnd;
+            endL = maxEnd;
           }
-          joints.push(best);
+          if (endR > maxEnd + 1e-9) {
+            excess += endR - maxEnd;
+            endR = maxEnd;
+          }
+          let idx = inners.length - 1;
+          let guard = 0;
+          while (excess > 0.5 && guard++ < 100) {
+            if (inners[idx] + 2 <= 20) {
+              inners[idx] += 2;
+              excess -= 2;
+            }
+            idx = (idx - 1 + inners.length) % inners.length;
+          }
+        }
+        const units = [endL, ...inners, endR];
+        const segments = units.map((u) => Math.round(u * PITCH * 10) / 10);
+        const joints = [];
+        let acc = 0;
+        for (let i = 0; i < units.length - 1; i++) {
+          acc += units[i];
+          joints.push(Math.round(acc * PITCH * 10) / 10);
         }
         const omit = joints.map((j) => Math.round((j - PITCH) * 10) / 10);
-        const bounds = [0, ...joints, lay.rail];
-        const segments = [];
-        for (let i = 0; i < bounds.length - 1; i++) segments.push(Math.round((bounds[i + 1] - bounds[i]) * 10) / 10);
         return { nSeg, joints, omit, segments };
       }
       if (typeof module !== "undefined") module.exports = { PITCH, railLength, boltSpans, boltLayout, hisashiLength, panelComposition, splitLayout };
@@ -901,7 +925,7 @@
         scene.line(x1, y0, x1, yWall, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x0, y0, x1, y0, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x0, yWall, x1, yWall, "\u672C\u4F53\u30D1\u30CD\u30EB");
-        scene.line(x0, y0 + stripH, x1, y0 + stripH, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        scene.line(x0, y0 + stripH, x1 - 15.5, y0 + stripH, "\u672C\u4F53\u30D1\u30CD\u30EB");
         placeCap(scene, capStamp, x0, y0 - 2.5, false);
         placeCap(scene, capStamp, x1, y0 - 2.5, true);
         scene.line(x0, y0 + D - 18, x1, y0 + D - 18, "\u540A\u5143\u30EC\u30FC\u30EB");
@@ -1173,19 +1197,43 @@
           // v1: 断面は静的シートに含む(D=1000のみ正確)
         }
       };
-      function selectLayout(L) {
-        return L <= 3700 ? LAYOUTS[20] : LAYOUTS[30];
+      var INNER_HALF_CENTER = 214;
+      function sheetNforRail(rail) {
+        for (const n of [30, 50, 60, 80]) {
+          if (rail + 2e3 <= 398 * n) return n;
+        }
+        return 80;
+      }
+      function selectLayout(L, rail) {
+        if (L <= 3700) return LAYOUTS[20];
+        const n = sheetNforRail(rail);
+        if (n === 30) return LAYOUTS[30];
+        const f = n / 30;
+        return {
+          N: n,
+          sheet: "static_sheet_n" + n + ".json",
+          front: { x0: null, y0: 7413 * f },
+          // x0は後でセンタリング
+          plan: { x0: null, y0: 5060.3 * f },
+          section: null,
+          sectionParametric: false,
+          bigScale: f
+        };
       }
       function compose2({ L, D, tip, meta = {} }) {
-        const LAYOUT = selectLayout(L);
+        const layPre = boltLayout(L);
+        const LAYOUT = selectLayout(L, layPre.rail);
         const N = LAYOUT.N;
         const scene = new Scene(N);
         const lay = boltLayout(L);
         const comp = panelComposition(L);
         placeStatic(scene, loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet));
         const split = splitLayout(L);
-        drawFrontView(scene, LAYOUT.front.x0, LAYOUT.front.y0, lay, L, split, N);
-        drawPlanView(scene, LAYOUT.plan.x0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
+        const cx0 = Math.round((INNER_HALF_CENTER * N - lay.rail / 2) * 10) / 10;
+        const frontX0 = N >= 30 ? cx0 : LAYOUT.front.x0;
+        drawFrontView(scene, frontX0, LAYOUT.front.y0, lay, L, split, N);
+        const planX0 = N >= 30 ? cx0 : LAYOUT.plan.x0;
+        drawPlanView(scene, planX0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
         if (LAYOUT.sectionParametric) {
           const sec = loadStamp("section_cluster.json");
           placeStampAbs(scene, sec, LAYOUT.section.ox, LAYOUT.section.oy);
@@ -1210,22 +1258,37 @@
           scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         }
         const Lfmt = "L=" + L.toLocaleString("en-US").replace(/,/g, ",");
-        if (N === 30) {
-          scene.items.push({ t: "text", x: 50, y: 9172, s: "D" + D, h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-          scene.items.push({ t: "text", x: 4027, y: 9172, s: Lfmt, h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-          scene.items.push({ t: "text", x: 9117, y: 9172, s: { S: "\uFF33", N: "\uFF2E", G: "\uFF27", T: "\uFF34" }[tip] || "\uFF33", h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-          scene.items.push({ t: "text", x: 11319, y: 9012, s: "-", h: 675, align: "ML", layer: "\u6587\u5B57", rot: 0 });
-          scene.items.push({ t: "text", x: 11558, y: 7599, s: Lfmt, h: 90, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        if (N >= 30) {
+          const bf = N / 30;
+          scene.items.push({ t: "text", x: 50 * bf, y: 9172 * bf, s: "D" + D, h: 675 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 4027 * bf, y: 9172 * bf, s: Lfmt, h: 675 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 9117 * bf, y: 9172 * bf, s: { S: "\uFF33", N: "\uFF2E", G: "\uFF27", T: "\uFF34" }[tip] || "\uFF33", h: 675 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 11319 * bf, y: 9012 * bf, s: "-", h: 675 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          scene.items.push({ t: "text", x: 11558 * bf, y: 7599 * bf, s: Lfmt, h: 90 * bf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         } else {
           scene.items.push({ t: "text", x: 7759, y: 5043, s: Lfmt, h: 60, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
-        if (N === 30) {
+        if (N >= 30) {
+          const sf = N / 30;
           const K = 3;
           const tshift = -K * (D - 1e3);
           const secF = loadStamp("section30_fixed.json");
           const secT = loadStamp("section30_tip.json");
-          placeStampAbs(scene, secF, 0, 0);
-          placeStampAbs(scene, secT, tshift, 0);
+          if (sf === 1) {
+            placeStampAbs(scene, secF, 0, 0);
+            placeStampAbs(scene, secT, tshift, 0);
+          } else {
+            for (const it of secF) {
+              const q = Object.assign({}, it);
+              for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) if (typeof q[k] === "number") q[k] = q[k] * sf;
+              scene.items.push(q);
+            }
+            for (const it of secT) {
+              const q = Object.assign({}, it);
+              for (const k of ["x", "y", "x1", "y1", "x2", "y2", "h", "r", "cx", "cy"]) if (typeof q[k] === "number") q[k] = q[k] * sf + (k.startsWith("x") || k === "cx" ? tshift : 0);
+              scene.items.push(q);
+            }
+          }
           const S30 = [
             [[5240.5, 2898.7], [2280, 2795.4]],
             [[5236.8, 3003.7], [2276.4, 2900.3]],
@@ -1233,13 +1296,13 @@
             [[5240.3, 2904.7], [2279.8, 2801.4]]
           ];
           for (const [[wx, wy], [tx, ty]] of S30) {
-            scene.line(wx, wy, tx + tshift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            scene.line(wx * sf, wy * sf, (tx + tshift) * sf, ty * sf, "\u672C\u4F53\u30D1\u30CD\u30EB");
           }
-          scene.items.push({ t: "line", x1: 1859.2 + tshift, y1: 2814.1, x2: 5056.9, y2: 2814.1, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
-          scene.line(2286.7 + tshift, 3577.5, 5244.7, 3577.5, "\u5BF8\u6CD5\u7DDA");
-          scene.line(2265.7 + tshift, 3244.5, 2265.7 + tshift, 3577.5, "\u5BF8\u6CD5\u7DDA");
-          scene.line(5265.7, 3391.6, 5265.7, 3577.5, "\u5BF8\u6CD5\u7DDA");
-          scene.items.push({ t: "text", x: 3636 + tshift / 2, y: 3593, s: String(D), h: 78, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+          scene.items.push({ t: "line", x1: (1859.2 + tshift) * sf, y1: 2814.1 * sf, x2: 5056.9 * sf, y2: 2814.1 * sf, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+          scene.line((2286.7 + tshift) * sf, 3577.5 * sf, 5244.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
+          scene.line((2265.7 + tshift) * sf, 3244.5 * sf, (2265.7 + tshift) * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
+          scene.line(5265.7 * sf, 3391.6 * sf, 5265.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
+          scene.items.push({ t: "text", x: (3636 + tshift / 2) * sf, y: 3593 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         }
         drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
         placeTitleFields(scene, meta, N);
