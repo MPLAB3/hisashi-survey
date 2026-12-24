@@ -1402,6 +1402,21 @@
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
         placeTitleFields(scene, Object.assign({ tip }, meta), N);
+        if (tip === "G") {
+          const isSplit = split && split.joints && split.joints.length > 0;
+          const S2X = isSplit ? 0 : 21;
+          const S2Y = N >= 30 ? 297 * N + 2e3 : 8094;
+          const sh2 = loadStamp(isSplit ? "g_sheet2_split.json" : "g_sheet2.json");
+          placeStampAbs(scene, sh2, S2X, S2Y);
+          const G = (x, y, h, str) => scene.items.push({ t: "text", x: S2X + x, y: S2Y + y, s: str, h, align: "ML", layer: "\u67A0", rot: 0 });
+          if (meta.projectName) G(isSplit ? 6540 : 6483, isSplit ? 326 : 357, 60, meta.projectName);
+          if (meta.projectName2) G(isSplit ? 6540 : 6483, isSplit ? 295 : 267, 60, meta.projectName2);
+          if (meta.drawingNo) G(isSplit ? 6501 : 6485, 161, 46, meta.drawingNo);
+          if (meta.dateLong) G(isSplit ? 7561 : 7560, isSplit ? 444 : 445, 40, meta.dateLong);
+          if (meta.dateShort) G(isSplit ? 2193 : 2192, 453, 40, meta.dateShort);
+          if (meta.person1) G(isSplit ? 6957 : 6956, isSplit ? 158 : 159, 50, meta.person1);
+          if (meta.person2) G(isSplit ? 7331 : 7330, isSplit ? 158 : 159, 50, meta.person2);
+        }
         return { scene, lay, comp };
       }
       if (typeof module !== "undefined") module.exports = { compose: compose2 };
