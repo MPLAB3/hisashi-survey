@@ -740,7 +740,7 @@
           else if (p.t === "arc") scene.arc(cx + p.x, cy + p.y, p.r, p.a1, p.a2, p.layer);
         }
       }
-      function drawFrontView(scene, x0, y0, lay, L, split = null) {
+      function drawFrontView(scene, x0, y0, lay, L, split = null, nscale = 20) {
         const railLen = lay.rail;
         const RAIL_H = 72.9;
         const x1 = x0 + railLen;
@@ -778,7 +778,8 @@
             placeStamp(scene, jointStamp, bx, boltCy + 27);
           }
         }
-        const dimY = y0 + RAIL_H + 240.7;
+        const dimYoff = nscale === 30 ? 250 : 240.7;
+        const dimY = y0 + RAIL_H + dimYoff;
         const g = scene.ps(CONV.DIM_GAP_PRINT);
         const b0 = x0 + lay.bolts[0], bN = x0 + lay.bolts[lay.bolts.length - 1];
         const extY0 = y0 + RAIL_H + 50.2;
@@ -1158,7 +1159,7 @@
         const comp = panelComposition(L);
         placeStatic(scene, loadJson(fs ? path.join(TPL, LAYOUT.sheet) : LAYOUT.sheet));
         const split = splitLayout(L);
-        drawFrontView(scene, LAYOUT.front.x0, LAYOUT.front.y0, lay, L, split);
+        drawFrontView(scene, LAYOUT.front.x0, LAYOUT.front.y0, lay, L, split, N);
         drawPlanView(scene, LAYOUT.plan.x0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
         if (LAYOUT.sectionParametric) {
           const sec = loadStamp("section_cluster.json");
