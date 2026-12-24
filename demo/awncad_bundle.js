@@ -1014,8 +1014,12 @@
           scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1 + scene.ps(12.5), noteY + scene.ps(2.6), "\u5F15\u51FA\u7DDA");
           scene.line(x1 + scene.ps(4), noteY + scene.ps(2.6), x1, y0 + stripH / 2, "\u5F15\u51FA\u7DDA");
         }
-        scene.text(x1 + scene.ps(6.3), y0 + D / 2 + scene.ps(4), "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
-        scene.text(x1 + scene.ps(6.3), y0 + D / 2 - scene.ps(0.1), "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+        if (nscale === 20) {
+          scene.text(x1 + 125.7, y0 + 550.7, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 + 62.7, y0 + 467.7, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 + 125.7, y0 - 93.3, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+          scene.text(x1 + 62.7, y0 - 175.3, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+        }
         if (split && split.nSeg > 1) {
           const spanY = y0 - 308.3;
           const totY = y0 - 530.3;
@@ -1061,9 +1065,22 @@
           scene.text(684.8 + rx, 2821.1, "\u5E73\u9762\u56F3", CONV.TEXT_H_LABEL_PRINT, "ML", T);
           scene.text(624.3 + rx, 2664.4, "S=1:20", CONV.TEXT_H_LABEL_PRINT, "ML", T);
         } else {
-          scene.circle(cx, 6960, 97, "\u672C\u4F53\u30D1\u30CD\u30EB");
-          scene.text(cx - 49, 6937, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
-          scene.text(cx - 21, 6896, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          const sf = nscale / 30;
+          const cmY = frontY0 - 453;
+          scene.circle(cx, cmY, 97 * sf, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.text(cx - 49 * sf, cmY - 23 * sf, "\uFF23", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          scene.text(cx - 21 * sf, cmY - 64 * sf, "\uFF2C", CONV.TEXT_H_LABEL_PRINT, "MC", T);
+          const bw = 513.8 * sf, bh = 180 * sf, inset = 15 * sf, by = frontY0 - 425.8 * sf;
+          for (const [leftEdge, label] of [[x0 - 199.4 - bw, "\u5916\u89B3 \u5DE6"], [x1 + 199.4, "\u5916\u89B3 \u53F3"]]) {
+            scene.rect(leftEdge, by, bw, bh, T);
+            scene.rect(leftEdge + inset, by + inset, bw - 2 * inset, bh - 2 * inset, T);
+            scene.text(leftEdge + 91.3 * sf, by + 50.8 * sf, label, CONV.TEXT_H_PRINT, "ML", T);
+          }
+          const P1Y = planY0 + 737.7 * sf, P2Y = planY0 - 204.3 * sf;
+          for (const [ly, ly2] of [[P1Y, P1Y - 136 * sf], [P2Y, P2Y - 136 * sf]]) {
+            scene.text(x1 + 228.9 * sf, ly, "\u7AEF\u90E8\u30D5\u30BF", CONV.TEXT_H_SMALL_PRINT, "ML", T);
+            scene.text(x1 + 176.9 * sf, ly2, "\uFF08\u5DE6\u53F3\u5171\uFF09", CONV.TEXT_H_SMALL_PRINT, "ML", T);
+          }
         }
         const P = 199.7;
         const railHalf = (x1 - x0) / 2;
@@ -1263,6 +1280,7 @@
           scene.items.push({ t: "line", x1: 5446.4, y1: 3170.8, x2: 7030.9 + shift, y2: 3170.8, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
           scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
           scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+          scene.items.push({ t: "text", x: 1488, y: 3216, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 90 });
         }
         const Lfmt = "L=" + L.toLocaleString("en-US").replace(/,/g, ",");
         if (N >= 30) {
@@ -1310,8 +1328,17 @@
           scene.line((2265.7 + tshift) * sf, 3244.5 * sf, (2265.7 + tshift) * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
           scene.line(5265.7 * sf, 3391.6 * sf, 5265.7 * sf, 3577.5 * sf, "\u5BF8\u6CD5\u7DDA");
           scene.items.push({ t: "text", x: (3636 + tshift / 2) * sf, y: 3593 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+          scene.items.push({ t: "text", x: 2831.09 * sf, y: 5430.29 * sf, s: String(D), h: 78 * sf, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 90 });
         }
-        drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
+        const TIPLABEL = { S: "\uFF33\u6750\uFF08\u5148\u7AEF\u5316\u7CA7\u6750\uFF09", T: "\uFF34\u6750\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "G\u6750\uFF08\u6A0B\u4ED8\uFF09", N: "\uFF2E\u6750\uFF08\u5316\u7CA7\u6A0B\u7121\uFF09" };
+        const tipLabel = TIPLABEL[tip] || TIPLABEL.S;
+        if (N >= 30) {
+          const sf = N / 30;
+          scene.items.push({ t: "text", x: 7089 * sf, y: 3346 * sf, s: tipLabel, h: 75 * sf, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        } else {
+          scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+        }
+        drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
         placeTitleFields(scene, meta, N);
         return { scene, lay, comp };
       }
