@@ -1189,17 +1189,18 @@
       var PRODUCT_BY_TIP = { S: "\uFF21\uFF24\uFF12\uFF33", T: "\uFF21\uFF24\uFF12\uFF34\uFF08\u5316\u7CA7\u6A0B\u4ED8\uFF09", G: "\uFF21\uFF24\uFF12\uFF27\uFF08\u4E09\u65B9\u6A0B\uFF09", N: "\u25CF\uFF21\uFF24\uFF12\uFF2E\uFF08\u30AA\u30D7\u30B7\u30E7\u30F3\uFF09" };
       function placeTitleFields(scene, meta, nscale = 20) {
         const F = (x, y, h, s) => scene.items.push({ t: "text", x, y, s, h, align: "ML", layer: "\u67A0", rot: 0 });
-        if (nscale === 30) {
+        if (nscale >= 30) {
+          const tf = nscale / 30;
           if (meta.projectName) {
-            F(9780, 531, 90, meta.projectName);
-            if (meta.projectName2) F(9780, 403, 90, meta.projectName2);
+            F(9780 * tf, 531 * tf, 90 * tf, meta.projectName);
+            if (meta.projectName2) F(9780 * tf, 403 * tf, 90 * tf, meta.projectName2);
           }
-          if (meta.drawingNo) F(9751, 240, 69, meta.drawingNo);
-          if (meta.dateLong) F(11327, 667, 60, meta.dateLong);
-          if (meta.person1) F(10435, 237, 75, meta.person1);
-          if (meta.person2) F(10996, 237, 75, meta.person2);
-          if (meta.sheetNo !== void 0) F(11663, 272, 69, meta.sheetNo);
-          F(8758, 372, 90, meta.product || PRODUCT_BY_TIP[meta.tip] || "\uFF21\uFF24\uFF12\uFF33");
+          if (meta.drawingNo) F(9751 * tf, 240 * tf, 69 * tf, meta.drawingNo);
+          if (meta.dateLong) F(11327 * tf, 667 * tf, 60 * tf, meta.dateLong);
+          if (meta.person1) F(10435 * tf, 237 * tf, 75 * tf, meta.person1);
+          if (meta.person2) F(10996 * tf, 237 * tf, 75 * tf, meta.person2);
+          if (meta.sheetNo !== void 0) F(11663 * tf, 272 * tf, 69 * tf, meta.sheetNo);
+          F(8758 * tf, 372 * tf, 90 * tf, meta.product || PRODUCT_BY_TIP[meta.tip] || "\uFF21\uFF24\uFF12\uFF33");
           return;
         }
         if (meta.projectName) F(6480, 320, 60, meta.projectName);
