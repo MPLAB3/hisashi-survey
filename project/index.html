@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD2自動作図システム — 開発ダッシュボード</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#1a2332; --sub:#5b6b7f;
+    --done:#2e9e5b; --doing:#2f7fd6; --todo:#9aa7b5; --blocked:#e05252; --waiting:#e8a13c;
+    --line:#dde4eb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.6; padding:12px}
+  .wrap{max-width:960px; margin:0 auto}
+  header{padding:14px 4px 10px}
+  h1{font-size:20px; line-height:1.4}
+  h1 small{display:block; font-size:12px; color:var(--sub); font-weight:normal; margin-top:4px}
+  .updated{font-size:11px; color:var(--sub); text-align:right}
+  h2{font-size:15px; margin:22px 0 8px; padding-left:8px; border-left:4px solid var(--doing)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px}
+  /* summary cards */
+  .sumgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  @media(min-width:700px){ .sumgrid{grid-template-columns:repeat(4,1fr)} }
+  .sum{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+  .sum .num{font-size:24px; font-weight:700; line-height:1.2}
+  .sum .lbl{font-size:11px; color:var(--sub)}
+  /* phase roadmap */
+  .phases{display:flex; flex-direction:column; gap:6px}
+  .phase{display:flex; align-items:center; gap:8px; font-size:13px}
+  .phase .dot{width:14px; height:14px; border-radius:50%; flex:none; border:2px solid var(--todo)}
+  .phase.active .dot{border-color:var(--doing); background:var(--doing)}
+  .phase.done .dot{border-color:var(--done); background:var(--done)}
+  .phase .pname{font-weight:700; white-space:nowrap}
+  .phase .pdesc{color:var(--sub); font-size:12px}
+  .phase .bar{flex:1; height:8px; background:#edf1f5; border-radius:4px; overflow:hidden; min-width:60px}
+  .phase .bar i{display:block; height:100%; background:var(--doing)}
+  .phase.done .bar i{background:var(--done)}
+  .phase .pct{font-size:11px; color:var(--sub); width:34px; text-align:right}
+  /* badges */
+  .st{display:inline-block; font-size:10px; font-weight:700; padding:1px 7px; border-radius:8px; color:#fff; white-space:nowrap}
+  .st.done{background:var(--done)} .st.doing{background:var(--doing)}
+  .st.todo{background:var(--todo)} .st.blocked{background:var(--blocked)} .st.waiting{background:var(--waiting)}
+  /* tasks table */
+  .filterbar{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+  .filterbar button{font-size:12px; padding:4px 10px; border-radius:14px; border:1px solid var(--line); background:#fff; cursor:pointer}
+  .filterbar button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+  table{width:100%; border-collapse:collapse; font-size:12px; background:#fff}
+  th,td{padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  th{font-size:11px; color:var(--sub); white-space:nowrap}
+  td.cat{white-space:nowrap; font-weight:700; font-size:11px}
+  .tnote{color:var(--sub); font-size:11px}
+  /* chart */
+  .chartbox{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; overflow-x:auto}
+  svg text{font-family:inherit}
+  .legend{display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--sub); margin-top:6px}
+  .legend span{display:inline-flex; align-items:center; gap:4px}
+  .legend i{width:10px; height:10px; border-radius:2px; display:inline-block}
+  /* questions */
+  .q{border-left:4px solid var(--waiting); padding:8px 10px; background:#fff; border-radius:0 8px 8px 0; margin-bottom:6px; font-size:13px}
+  .q.answered{border-left-color:var(--done)}
+  .q .qid{font-weight:700; margin-right:6px}
+  .q .qmeta{font-size:11px; color:var(--sub)}
+  /* timeline */
+  .tl{position:relative; padding-left:18px}
+  .tl:before{content:""; position:absolute; left:5px; top:4px; bottom:4px; width:2px; background:var(--line)}
+  .ev{position:relative; margin-bottom:10px; font-size:12px}
+  .ev:before{content:""; position:absolute; left:-16px; top:5px; width:8px; height:8px; border-radius:50%; background:var(--doing)}
+  .ev .d{font-weight:700; font-size:11px; color:var(--sub)}
+  /* links */
+  .links a{display:block; padding:10px 12px; background:#fff; border:1px solid var(--line); border-radius:8px;
+           margin-bottom:6px; text-decoration:none; color:var(--doing); font-size:13px}
+  .links a small{display:block; color:var(--sub); font-size:11px}
+  .note{font-size:11px; color:var(--sub); margin-top:6px}
+  details{margin-top:4px}
+  summary{font-size:12px; color:var(--doing); cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AD2自動作図システム 開発ダッシュボード
+    <small>アルフィン庇(AD2)図面の自動生成 — 進捗・課題・未解決事項の管理</small>
+  </h1>
+  <div class="updated" id="upd"></div>
+</header>
+
+<h2>サマリー</h2>
+<div class="sumgrid" id="summary"></div>
+
+<h2>フェーズ進捗</h2>
+<div class="card"><div class="phases" id="phases"></div>
+<div class="note">開発プラン詳細: docs/dev_plan.md(20視点レビュー済み)。Phase E(第2〜4段階)は契約合意後に本格化。</div></div>
+
+<h2>バーンダウン(タスク残数の推移)</h2>
+<div class="chartbox" id="burndown"></div>
+<div class="legend">
+  <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
+  <span><i style="background:#e05252"></i>総タスク数(スコープ)</span>
+</div>
+<div class="note">タスクの追加(スコープ増)も線に反映。実納品図面の受領で正確なスコープが見えたため12/21に総数が増えている=悪いことではなく「見通しが正確になった」意味。</div>
+
+<h2>カテゴリ別内訳(ブレイクダウン)</h2>
+<div class="chartbox" id="breakdown"></div>
+<div class="legend">
+  <span><i style="background:#2e9e5b"></i>完了</span>
+  <span><i style="background:#2f7fd6"></i>進行中</span>
+  <span><i style="background:#9aa7b5"></i>未着手</span>
+  <span><i style="background:#e8a13c"></i>回答待ち</span>
+  <span><i style="background:#e05252"></i>ブロック</span>
+</div>
+
+<h2>タスク一覧</h2>
+<div class="card">
+  <div class="filterbar" id="filters"></div>
+  <div style="overflow-x:auto"><table id="tasks">
+    <thead><tr><th>状態</th><th>カテゴリ</th><th>タスク</th><th>フェーズ</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</div>
+
+<h2>未解決の確認事項(父親/アルフィン待ち)</h2>
+<div id="questions"></div>
+
+<h2>確定済み仕様(抜粋)</h2>
+<div class="card" id="specs" style="font-size:12px"></div>
+
+<h2>活動ログ</h2>
+<div class="card"><div class="tl" id="timeline"></div></div>
+
+<h2>リンク</h2>
+<div class="links">
+  <a href="../demo/">対話式デモ — 長さ・出幅を変えると図面が自動生成される<small>https://mplab3.github.io/hisashi-survey/demo/</small></a>
+  <a href="../">父親向け質問サイト(第1弾:回答済みプリフィル/第2弾:T1-T7)<small>https://mplab3.github.io/hisashi-survey/</small></a>
+</div>
+<div class="note" style="margin:16px 0 30px">このページは data セクションを編集して再デプロイすれば更新される。機密の図面データ自体はここには置かない。</div>
+</div>
+
+<script>
+/* ============ DATA(ここを編集して更新) ============ */
+const DATA = {
+  updated: "2026-12-24",
+  startDate: "2026-12-17",
+
+  phases: [
+    {key:"A", name:"Phase A: 第1段階コア縦スライス", desc:"図枠抽出+DXF作曲+突合検証(S材分割なし)", active:true},
+    {key:"B", name:"Phase B: 入力・UI層", desc:"CLI→排水/タイトル入力→WPF Windowsアプリ"},
+    {key:"C", name:"Phase C: バリエーション拡張", desc:"N/T/G材・排水バリエーション(T1-T7回答で確定)"},
+    {key:"D", name:"Phase D: 長尺分割", desc:"分割エンジン+JP挿入(データ逆算は先行可)"},
+    {key:"E", name:"Phase E: 第2〜4段階", desc:"壁種類5種→サポートポール→LED(契約後)"},
+    {key:"F", name:"ビジネストラック", desc:"アルフィン回答→デモ提示→契約交渉"}
+  ],
+
+  // status: done / doing / todo / waiting(回答待ち) / blocked
+  // created/done: YYYY-MM-DD
+  tasks: [
+    // --- 完了 ---
+    {cat:"要件", title:"技術スパイク(ACadSharp読込/書込の実証)", status:"done", phase:"A", created:"2026-12-17", done:"2026-12-18"},
+    {cat:"要件", title:"ルールエンジン初版(32サイズ・ゴールデンマスター一致)", status:"done", phase:"A", created:"2026-12-17", done:"2026-12-18"},
+    {cat:"要件", title:"父親への質問票作成(R1-R12)", status:"done", phase:"F", created:"2026-12-17", done:"2026-12-18"},
+    {cat:"要件", title:"質問サイト公開(スマホ対応・自動送信)", status:"done", phase:"F", created:"2026-12-19", done:"2026-12-20"},
+    {cat:"要件", title:"第1弾回答受領・分析(12問全部+補足)", status:"done", phase:"F", created:"2026-12-20", done:"2026-12-21"},
+    {cat:"要件", title:"確定仕様書の集約(ad2_confirmed_spec.md)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"要件", title:"実納品図面13案件の受領・棚卸し", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"検証", title:"13図面の20×20システムレビュー(T材不等ピッチ等を発見)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"DXF", title:"対話式デモ公開(ブラウザで入力→生成→DXF DL)", status:"done", phase:"F", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"要件", title:"第2弾質問T1-T7の公開(図解付き)", status:"done", phase:"F", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"DXF", title:"テンプレート抽出の概念実証(層分離で枠が残ることを確認)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"検証", title:"公式ボルトピッチ表との数値一致確認(W4000)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    {cat:"検証", title:"パネル番号方向の実測検証(右端=1・全サイズ)", status:"done", phase:"A", created:"2026-12-21", done:"2026-12-21"},
+    // --- 進行中 ---
+    {cat:"要件", title:"開発プラン策定+管理ダッシュボード構築", status:"doing", phase:"A", created:"2026-12-24"},
+    {cat:"DXF", title:"A1 テンプレート抽出ツール(C#): 図枠/詳細部品のライブラリ化", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"DXF", title:"A2 シーンモデル設計(寸法→描画エンティティの中間表現)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"DXF", title:"A3 DXF作曲エンジン(テンプレート配置+パラメトリック描画)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"検証", title:"A4 セマンティック検証器(生成物と実納品の数値突合)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"検証", title:"A5 単体案件の突合検証(d700w2300等・分割なし)", status:"todo", phase:"A", created:"2026-12-24"},
+    {cat:"UI", title:"B1 CLI版ジェネレータ(バッチ生成・検証用)", status:"todo", phase:"B", created:"2026-12-24"},
+    {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"todo", phase:"B", created:"2026-12-24"},
+    {cat:"UI", title:"B3 タイトル欄入力(工事名/物件名/図番)", status:"todo", phase:"B", created:"2026-12-24"},
+    {cat:"UI", title:"B4 WPF Windowsアプリ(要Windows実機)", status:"blocked", phase:"B", created:"2026-12-24",
+      note:"macOSではWPFをビルド/実行できない。Windows実機の確保が前提"},
+    {cat:"長尺", title:"D1 分割エンジンの仮説実装(×14/×11/×14構造は解読済み)", status:"todo", phase:"D", created:"2026-12-24"},
+    {cat:"長尺", title:"D2 長尺実図面5件との突合でセグメント長ルールを逆算", status:"todo", phase:"D", created:"2026-12-24",
+      note:"T5回答前でもデータから発見できる可能性が高い"},
+    {cat:"長尺", title:"D3 JP挿入ロジック(15mごと/中央左/−10〜+8mm)", status:"todo", phase:"D", created:"2026-12-24"},
+    {cat:"DXF", title:"C1 N材対応(先端部品の抽出と配置)", status:"todo", phase:"C", created:"2026-12-24"},
+    // --- 回答待ち ---
+    {cat:"DXF", title:"C3 T材対応(ボルト不等ピッチのルール)", status:"waiting", phase:"C", created:"2026-12-24", note:"T1回答待ち"},
+    {cat:"DXF", title:"C4 端部パネル型ルールの確定", status:"waiting", phase:"C", created:"2026-12-24", note:"T2回答待ち(仮説実装は可能)"},
+    {cat:"DXF", title:"C5 片側排水のフタ閉じ側ルール", status:"waiting", phase:"C", created:"2026-12-24", note:"T4回答待ち"},
+    {cat:"DXF", title:"C6 吊元カバー(上)(下)寸法ルール", status:"waiting", phase:"C", created:"2026-12-24", note:"T7回答待ち"},
+    {cat:"長尺", title:"D4 指定割付の入力機構", status:"waiting", phase:"D", created:"2026-12-24", note:"T3回答参考。設計は着手可"},
+    // --- 第2段階以降 ---
+    {cat:"第2+", title:"C2 G材+タテ樋図面", status:"todo", phase:"C", created:"2026-12-24"},
+    {cat:"第2+", title:"E1 壁種類5種(木造/鉄骨/RC/ALC/ECP)", status:"todo", phase:"E", created:"2026-12-24"},
+    {cat:"第2+", title:"E2 サポートポール(第3段階)", status:"todo", phase:"E", created:"2026-12-24"},
+    {cat:"第2+", title:"E3 LED照明(第4段階)", status:"todo", phase:"E", created:"2026-12-24"},
+    {cat:"検証", title:"AutoCAD実機での最終検証(Windows)", status:"blocked", phase:"A", created:"2026-12-24",
+      note:"生成DXFが実際のCADで正しく開けるか。Windows環境が必要"},
+    // --- ビジネス ---
+    {cat:"Biz", title:"アルフィンへの実現可否回答(ドラフト作成済み)", status:"waiting", phase:"F", created:"2026-12-21",
+      note:"Gmail下書きあり。ユーザのレビュー・送信承認待ち"},
+    {cat:"Biz", title:"第1段階試作のデモ提示→契約・価格交渉", status:"todo", phase:"F", created:"2026-12-24"},
+    {cat:"Biz", title:"図面データ利用許諾の確認(参考資料の使用範囲)", status:"todo", phase:"F", created:"2026-12-24"}
+  ],
+
+  questions: [
+    {id:"T1", title:"T材でボルト間隔が199.7以外(149.7/249.7)になる理由は?", impact:"T材の図面が作れない(C3)", status:"waiting", asked:"2026-12-21"},
+    {id:"T2", title:"端部パネル50型/100型の決まり(偶数/奇数仮説)は正しいか?", impact:"端部納まりの寸法(C4)", status:"waiting", asked:"2026-12-21"},
+    {id:"T3", title:"指定割付はどう指定されてくるか(図面/寸法リスト)?", impact:"指定割付入力の設計(D4)", status:"waiting", asked:"2026-12-21"},
+    {id:"T4", title:"片側排水でフタを閉じるのは排水と反対側か?", impact:"排水図面の注記(C5)", status:"waiting", asked:"2026-12-21"},
+    {id:"T5", title:"分割レールの長さはどう決めるか?", impact:"分割エンジンの確定(D1)。ただし実データ逆算を並行実施", status:"waiting", asked:"2026-12-21"},
+    {id:"T6", title:"タイトル欄(工事名等)は誰がどう入れるか?", impact:"入力UIの設計(B3)", status:"waiting", asked:"2026-12-21"},
+    {id:"T7", title:"吊元カバー(上)(下)の寸法の決まりは?", impact:"製作図要素(C6)", status:"waiting", asked:"2026-12-21"},
+    {id:"B1", title:"アルフィンへの実現可否回答(ドラフト済み・送信承認)", impact:"契約の起点。送らないと話が進まない", status:"waiting", asked:"2026-12-21", who:"ユーザ"}
+  ],
+
+  specs: [
+    ["ボルト位置","レール基準で固定(パネル実寸に連動しない)"],
+    ["ボルトピッチ","199.7mm(形材寸法+隙間の勘案値)"],
+    ["パネル番号","右端を1として左へ2,3,…(施工も右から)"],
+    ["レール長","round1(L×0.9985)、庇L=レール+10"],
+    ["出入隅","AD2は禁止(製品仕様)"],
+    ["納品形式","DXF・独立A3図面"],
+    ["第1段階","壁種類指定なし・まっすぐ・L=900-4000・D=300-1000"],
+    ["JP","四角囲み「JP」表記・15mごと1ヶ所・中央/中央左・調整−10〜+8mm"],
+    ["分割","4001-8000は2分割・8001-12000は3分割・レールとカバーで分割位置をずらす"],
+    ["入力","出幅・長さ・先端部材形状・吊元躯体構造(+排水仕様が必要)"],
+    ["現行作業","1件30分・ボトルネックは寸法計算"]
+  ],
+
+  events: [
+    {d:"2026-12-17", t:"プロジェクト開始。技術スパイク・ルールエンジン着手"},
+    {d:"2026-12-18", t:"ルールエンジン32サイズ一致。父親への質問票作成"},
+    {d:"2026-12-20", t:"質問サイトを公開(スマホ対応・ワンタップ送信)"},
+    {d:"2026-12-21", t:"第1弾回答受領。実納品図面13案件を受領(アルフィン正式依頼と判明)"},
+    {d:"2026-12-21", t:"13図面の精査レビュー。T材不等ピッチ等の重大発見"},
+    {d:"2026-12-21", t:"対話式デモ公開。公式ピッチ表と数値一致を確認"},
+    {d:"2026-12-21", t:"第2弾質問T1-T7公開。アルフィン回答ドラフト作成"},
+    {d:"2026-12-24", t:"開発プラン策定(20視点レビュー)。このダッシュボードを構築"}
+  ]
+};
+/* ============ /DATA ============ */
+
+const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回答待ち", blocked:"ブロック"};
+const $ = s => document.querySelector(s);
+
+document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
+
+/* summary */
+(function(){
+  const t = DATA.tasks;
+  const done = t.filter(x=>x.status==="done").length;
+  const total = t.length;
+  const wait = t.filter(x=>x.status==="waiting").length;
+  const blk = t.filter(x=>x.status==="blocked").length;
+  const pct = Math.round(done/total*100);
+  $("#summary").innerHTML = [
+    [done+"/"+total, "完了タスク("+pct+"%)"],
+    [t.filter(x=>x.status==="doing").length, "進行中"],
+    [wait, "回答待ち(父親/ユーザ)"],
+    [blk, "ブロック(環境依存)"]
+  ].map(([n,l])=>`<div class="sum"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join("");
+})();
+
+/* phases: progress = done/(total) of tasks in that phase */
+(function(){
+  $("#phases").innerHTML = DATA.phases.map(p=>{
+    const ts = DATA.tasks.filter(t=>t.phase===p.key);
+    const done = ts.filter(t=>t.status==="done").length;
+    const pct = ts.length? Math.round(done/ts.length*100) : 0;
+    const cls = pct===100? "done" : (p.active? "active":"");
+    return `<div class="phase ${cls}">
+      <div class="dot"></div>
+      <div style="flex:1;min-width:0">
+        <span class="pname">${p.name}</span> <span class="pdesc">${p.desc}</span>
+        <div class="bar" style="margin-top:4px"><i style="width:${pct}%"></i></div>
+      </div>
+      <div class="pct">${pct}%</div>
+    </div>`;
+  }).join("");
+})();
+
+/* burndown: daily series from startDate..today.
+   remaining(d) = tasks created<=d minus tasks done<=d ; total(d) = created<=d */
+(function(){
+  const parse = s => new Date(s+"T00:00:00");
+  const start = parse(DATA.startDate);
+  const end = parse(DATA.updated);
+  const days = [];
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) days.push(new Date(d));
+  const series = days.map(d=>{
+    const ds = d.toISOString().slice(0,10);
+    let total=0, done=0;
+    for(const t of DATA.tasks){
+      if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
+    }
+    return {d:ds, total, rem:total-done};
+  });
+  const W=Math.max(680, days.length*46), H=240, PL=34, PB=30, PT=14, PR=10;
+  const maxV = Math.max(...series.map(s=>s.total), 5);
+  const x = i => PL + (W-PL-PR) * (days.length===1?0:i/(days.length-1));
+  const y = v => PT + (H-PT-PB) * (1 - v/maxV);
+  let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:${W}px">`;
+  for(let v=0; v<=maxV; v+=Math.ceil(maxV/5)){
+    g += `<line x1="${PL}" y1="${y(v)}" x2="${W-PR}" y2="${y(v)}" stroke="#eef2f6"/>`;
+    g += `<text x="${PL-5}" y="${y(v)+4}" font-size="10" fill="#8a97a5" text-anchor="end">${v}</text>`;
+  }
+  series.forEach((s,i)=>{
+    if(i%Math.ceil(days.length/7)===0 || i===series.length-1)
+      g += `<text x="${x(i)}" y="${H-8}" font-size="9" fill="#8a97a5" text-anchor="middle">${s.d.slice(5)}</text>`;
+  });
+  const line = (key,color) => {
+    const pts = series.map((s,i)=>`${x(i)},${y(s[key])}`).join(" ");
+    return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      series.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s[key])}" r="2.5" fill="${color}"><title>${s.d}: ${s[key]}</title></circle>`).join("");
+  };
+  g += line("total","#e05252") + line("rem","#2f7fd6");
+  g += "</svg>";
+  $("#burndown").innerHTML = g;
+})();
+
+/* breakdown: stacked horizontal bars per category */
+(function(){
+  const cats = [...new Set(DATA.tasks.map(t=>t.cat))];
+  const order = ["done","doing","todo","waiting","blocked"];
+  const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252"};
+  const rows = cats.map(c=>{
+    const ts = DATA.tasks.filter(t=>t.cat===c);
+    const cnt = {}; order.forEach(o=>cnt[o]=ts.filter(t=>t.status===o).length);
+    return {c, cnt, total: ts.length};
+  });
+  const maxT = Math.max(...rows.map(r=>r.total));
+  const LW=52, BW=560, RH=26, GAP=10;
+  const H = rows.length*(RH+GAP)+8;
+  const W = LW+BW+40;
+  let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:${W}px">`;
+  rows.forEach((r,ri)=>{
+    const y0 = ri*(RH+GAP)+4;
+    g += `<text x="${LW-6}" y="${y0+RH/2+4}" font-size="11" text-anchor="end" fill="#1a2332">${r.c}</text>`;
+    let xoff = 0;
+    order.forEach(o=>{
+      const w = BW * r.cnt[o]/maxT;
+      if(w>0){
+        g += `<rect x="${LW+xoff}" y="${y0}" width="${w}" height="${RH}" fill="${colors[o]}" rx="${xoff===0?4:0}"><title>${r.c} ${STNAME[o]}: ${r.cnt[o]}</title></rect>`;
+        if(r.cnt[o]>0 && w>20) g += `<text x="${LW+xoff+w/2}" y="${y0+RH/2+4}" font-size="11" fill="#fff" text-anchor="middle">${r.cnt[o]}</text>`;
+        xoff += w;
+      }
+    });
+    g += `<text x="${LW+xoff+6}" y="${y0+RH/2+4}" font-size="11" fill="#5b6b7f">${r.total}</text>`;
+  });
+  g += "</svg>";
+  $("#breakdown").innerHTML = g;
+})();
+
+/* tasks table + filters */
+(function(){
+  const cats = ["すべて", ...new Set(DATA.tasks.map(t=>t.cat))];
+  let cur = "すべて";
+  const render = ()=>{
+    const rows = DATA.tasks.filter(t=>cur==="すべて"||t.cat===cur)
+      .sort((a,b)=>{
+        const o={doing:0,blocked:1,waiting:2,todo:3,done:4};
+        return o[a.status]-o[b.status];
+      });
+    $("#tasks tbody").innerHTML = rows.map(t=>
+      `<tr><td><span class="st ${t.status}">${STNAME[t.status]}</span></td>
+       <td class="cat">${t.cat}</td>
+       <td>${t.title}${t.note?`<div class="tnote">${t.note}</div>`:""}</td>
+       <td>${t.phase}</td></tr>`).join("");
+  };
+  $("#filters").innerHTML = cats.map(c=>{
+    const n = c==="すべて"? DATA.tasks.length : DATA.tasks.filter(t=>t.cat===c).length;
+    return `<button data-c="${c}" class="${c===cur?'on':''}">${c}(${n})</button>`;
+  }).join("");
+  $("#filters").addEventListener("click", e=>{
+    if(e.target.dataset.c){ cur = e.target.dataset.c;
+      document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on", b.dataset.c===cur));
+      render(); }
+  });
+  render();
+})();
+
+/* questions */
+$("#questions").innerHTML = DATA.questions.map(q=>
+  `<div class="q ${q.status==='answered'?'answered':''}">
+    <span class="qid">${q.id}</span>${q.title}
+    <div class="qmeta">影響: ${q.impact} ／ 質問日: ${q.asked} ／ 状態: ${q.status==='waiting'?('未回答'+(q.who?`(${q.who}対応待ち)`:'(父親回答待ち)')):'回答済み'}</div>
+  </div>`).join("");
+
+/* specs */
+$("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
+  `<tr><td style="white-space:nowrap;font-weight:700;width:110px">${k}</td><td>${v}</td></tr>`).join("") + "</table>";
+
+/* timeline */
+$("#timeline").innerHTML = DATA.events.map(e=>
+  `<div class="ev"><div class="d">${e.d}</div>${e.t}</div>`).join("");
+</script>
+</body>
+</html>
