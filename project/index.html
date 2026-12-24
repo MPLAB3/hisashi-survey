@@ -97,7 +97,7 @@
 <div class="card"><div class="phases" id="phases"></div>
 <div class="note">開発プラン詳細: docs/dev_plan.md(20視点レビュー済み)。Phase E(第2〜4段階)は契約合意後に本格化。</div></div>
 
-<h2>バーンダウン(タスク残数の推移)</h2>
+<h2>進捗チャート(完了の積み上げと総スコープ)</h2>
 <div class="chartbox" id="burndown"></div>
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
@@ -134,8 +134,8 @@
 <div class="card"><div class="tl" id="timeline"></div></div>
 
 <h2>参考資料インベントリ(父親解凍の13案件)</h2>
-<p style="font-size:12px;color:#5b6b7f">前田美好氏が解凍・提供した実納品図面13案件。色は先端材の種別(S=青/N=緑/T=橙/G=紫)、帯はレールで分割数を模式化。×数字は用紙倍率A3×N。<b>実図面そのものはアルフィン著作物のため公開せず、全て自前の模式図</b></p>
-<div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px"></div>
+<p style="font-size:12px;color:#5b6b7f">前田美好氏が解凍・提供してくれた実納品図面13案件の一覧。これらが自動生成システムの「正解データ」で、生成した図面がこれらと一致するかで品質を検証する。W=長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。画像クリックで拡大</p>
+<div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
 
 <h2>リンク</h2>
 <div class="links">
@@ -273,19 +273,32 @@ const DATA = {
 
 /* 父親(前田美好)が解凍した参考資料13案件のインベントリ */
 DATA.inventory = [
-  {type:"ad2s", d:700,  w:2300,  num:"d2601036", scale:20, note:"第1段階の突合基準・最短", feat:["分割なし"]},
-  {type:"ad2t", d:500,  w:1200,  num:"f2601084", scale:20, note:"T1で特別オーダと判明・突合から除外", feat:["分割なし","除外"]},
-  {type:"ad2t", d:900,  w:1600,  num:"k2601099", scale:10, note:"右排水・as(後付)。唯一のx10用紙", feat:["分割なし","右排水"]},
-  {type:"ad2n", d:1000, w:1300,  num:"d2601078", scale:20, note:"N材・分割なし", feat:["分割なし"]},
-  {type:"ad2s", d:1000, w:6500,  num:"f2512074", scale:30, note:"2分割の実績参照", feat:["2分割"]},
-  {type:"ad2s", d:700,  w:29500, num:"t2601046", scale:80, note:"最長・as(後付)", feat:["8分割"]},
-  {type:"ad2s", d:1000, w:16200, num:"m2312122", scale:60, note:"指定割付(スコープ外の参照)", feat:["5分割","指定割付"]},
-  {type:"ad2t", d:900,  w:3500,  num:"k2601058", scale:20, note:"DR・食堂入口", feat:["分割なし","DR"]},
-  {type:"ad2n", d:900,  w:4400,  num:"ta2512008", scale:30, note:"N材最長クラス", feat:["2分割"]},
-  {type:"ad2g", d:850,  w:2600,  num:"ta2507112", scale:20, note:"G材・タテ樋図面あり", feat:["分割なし"]},
-  {type:"ad2g", d:850,  w:9000,  num:"f2511102", scale:30, note:"3分割×14/×11/×14構造を解読", feat:["3分割"]},
-  {type:"ad2g", d:850,  w:12500, num:"f2511103", scale:50, note:"4分割", feat:["4分割"]},
-  {type:"ad2g", d:970,  w:18000, num:"ta2605026B-1", scale:60, note:"G材最長", feat:["5分割"]}
+  {type:"ad2s", d:700,  w:2300,  num:"d2601036", scale:20, img:"d2601036.png", seg:"分割なし",
+   expl:"最もシンプルな分割なし案件。第1段階で最初に自動生成との一致を目指す基準図面"},
+  {type:"ad2t", d:500,  w:1200,  num:"f2601084", scale:20, img:"f2601084.png", seg:"分割なし",
+   expl:"T材の参考図面だったが、ボルトピッチが特殊で父親に質問したところ「特別オーダ品」と判明。検証母集団からは除外"},
+  {type:"ad2t", d:900,  w:1600,  num:"k2601099", scale:10, img:"右排水.png", seg:"分割なし",
+   expl:"右排水・後付け(as)の実例。唯一の用紙倍率x10。排水仕様の参照"},
+  {type:"ad2n", d:1000, w:1300,  num:"d2601078", scale:20, img:"d2601078.png", seg:"分割なし",
+   expl:"N材(先端部材の種類)の参考。分割なし"},
+  {type:"ad2s", d:1000, w:6500,  num:"f2512074", scale:30, img:"f2512074.png", seg:"2分割",
+   expl:"2分割の実例。分割レール長のルール逆算の材料"},
+  {type:"ad2s", d:700,  w:29500, num:"t2601046", scale:80, img:"t2601046.png", seg:"8分割",
+   expl:"最長29.5m・8分割の実例。用紙倍率x80。JP(調整プレート)配置の参照"},
+  {type:"ad2s", d:1000, w:16200, num:"m2312122", scale:60, img:"m2312122.png", seg:"5分割",
+   expl:"指定割付の実例。自動作図スコープ外だが構造理解の参照"},
+  {type:"ad2t", d:900,  w:3500,  num:"k2601058", scale:20, img:"k2601058.png", seg:"分割なし",
+   expl:"DR(ドレイン=排水)仕様・食堂入口の実例"},
+  {type:"ad2n", d:900,  w:4400,  num:"ta2512008", scale:30, img:"ta2512008.png", seg:"2分割",
+   expl:"N材で2分割の実例"},
+  {type:"ad2g", d:850,  w:2600,  num:"ta2507112", scale:20, img:"ta2507112.png", seg:"分割なし",
+   expl:"G材(樋付き)の参考。タテ樋図面の構造参照"},
+  {type:"ad2g", d:850,  w:9000,  num:"f2511102", scale:30, img:"f2511102.png", seg:"3分割",
+   expl:"3分割(×14/×11/×14)構造を解読した実例。分割ルール解析の主材料"},
+  {type:"ad2g", d:850,  w:12500, num:"f2511103", scale:50, img:"f2511103.png", seg:"4分割",
+   expl:"4分割の実例"},
+  {type:"ad2g", d:970,  w:18000, num:"ta2605026B-1", scale:60, img:"ta2605026B-1.png", seg:"5分割",
+   expl:"G材最長クラス。5分割"}
 ];
 
 /* ============ /DATA ============ */
@@ -329,8 +342,8 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   }).join("");
 })();
 
-/* burndown: daily series from startDate..today.
-   remaining(d) = tasks created<=d minus tasks done<=d ; total(d) = created<=d */
+/* burndown: 積み上げCFD — 下から完了(緑)/進行中(青)/待ち(橙)/未着手(灰)。
+   上端=総スコープなので、スコープ追加と完了の両方が一目で読める */
 (function(){
   const parse = s => new Date(s+"T00:00:00");
   const start = parse(DATA.startDate);
@@ -338,15 +351,21 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   const days = [];
   for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) days.push(new Date(d));
   const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  // 日毎の状態推定: done<=d ならdone、それ以外でcreated<=dなら現在の未完了ステータス
   const series = days.map(d=>{
     const ds = fmt(d);
-    let total=0, done=0;
+    const c = {done:0, doing:0, waiting:0, todo:0, total:0};
     for(const t of DATA.tasks){
-      if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
+      if(!t.created || t.created>ds) continue;
+      c.total++;
+      if(t.done && t.done<=ds) c.done++;
+      else if(t.status==="doing") c.doing++;
+      else if(t.status==="waiting"||t.status==="blocked") c.waiting++;
+      else c.todo++;
     }
-    return {d:ds, total, rem:total-done};
+    return {d:ds, ...c};
   });
-  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=14, PR=26;
+  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=14, PR=90;
   const maxV = Math.max(...series.map(s=>s.total), 5);
   const x = i => PL + (W-PL-PR) * (days.length===1?0:i/(days.length-1));
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
@@ -359,12 +378,34 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
     if(i%Math.ceil(days.length/7)===0 || i===series.length-1)
       g += `<text x="${x(i)}" y="${H-8}" font-size="9" fill="#8a97a5" text-anchor="middle">${s.d.slice(5)}</text>`;
   });
-  const line = (key,color) => {
-    const pts = series.map((s,i)=>`${x(i)},${y(s[key])}`).join(" ");
-    return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>` +
-      series.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s[key])}" r="2.5" fill="${color}"><title>${s.d}: ${s[key]}</title></circle>`).join("");
-  };
-  g += line("total","#e05252") + line("rem","#2f7fd6");
+  // 積み上げ面: 下から done/doing/waiting/todo
+  const layers = [
+    ["done","#2e9e5b","完了"],
+    ["doing","#2f7fd6","進行中"],
+    ["waiting","#e8a13c","回答待ち/ブロック"],
+    ["todo","#c4ceda","未着手(残り)"]
+  ];
+  const cum = series.map(s=>({done:s.done, doing:s.done+s.doing, waiting:s.done+s.doing+s.waiting, todo:s.total}));
+  // 上から順に面を引く(後から下層を重ねる)
+  const order = ["todo","waiting","doing","done"];
+  const fills = {done:"#2e9e5b",doing:"#2f7fd6",waiting:"#e8a13c",todo:"#c4ceda"};
+  for(const key of order){
+    const pts = series.map((s,i)=>`${x(i)},${y(cum[i][key])}`).join(" ");
+    const base = series.map((s,i)=>`${x(i)},${y(0)}`).reverse().join(" ");
+    g += `<polygon points="${pts} ${base}" fill="${fills[key]}" opacity="${key==='todo'?'0.55':'0.85'}"/>`;
+  }
+  // 完了ラインを強調
+  g += `<polyline points="${series.map((s,i)=>`${x(i)},${y(s.done)}`).join(" ")}" fill="none" stroke="#1d7a3f" stroke-width="2"/>`;
+  // 凡例
+  layers.forEach(([key,color,label],li)=>{
+    g += `<rect x="${W-PR+10}" y="${PT+li*20}" width="10" height="10" fill="${color==='#c4ceda'?'#c4ceda':color}" opacity="${key==='todo'?'0.55':'0.85'}"/>`;
+    g += `<text x="${W-PR+24}" y="${PT+li*20+9}" font-size="10" fill="#1a2332">${label}</text>`;
+  });
+  // 終端の数値ラベル
+  const last = series[series.length-1];
+  const pct = last.total? Math.round(last.done/last.total*100):0;
+  g += `<text x="${W-PR+24}" y="${PT+90}" font-size="11" font-weight="bold" fill="#1d7a3f">完了 ${last.done}件</text>`;
+  g += `<text x="${W-PR+24}" y="${PT+104}" font-size="10" fill="#5b6b7f">全体 ${last.total}件の${pct}%</text>`;
   g += "</svg>";
   $("#burndown").innerHTML = g;
 })();
@@ -443,42 +484,26 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
   `<tr><td style="white-space:nowrap;font-weight:700;width:110px">${k}</td><td>${v}</td></tr>`).join("") + "</table>";
 
 
-/* inventory: 父親解凍の参考資料13案件(模式図付き) */
+/* inventory: 父親解凍の参考資料13案件(実図面画像+説明付き) */
 (function(){
   const tcol = {ad2s:"#2f7fd6", ad2n:"#2e9e5b", ad2t:"#e8a13c", ad2g:"#7c6aa8"};
-  const tname = {ad2s:"S材(標準)", ad2n:"N材", ad2t:"T材", ad2g:"G材"};
+  const tname = {ad2s:"S材(標準タイプ)", ad2n:"N材", ad2t:"T材", ad2g:"G材(樋付き)"};
   $("#inventory").innerHTML = DATA.inventory.map(it=>{
-    const W=150, H=46;
-    const barW = 110;
-    const segm = parseInt((it.feat.find(f=>f.includes("分割"))||"1分割").replace("分割なし","1分割").replace("分割",""))||1;
-    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
-    // セグメント分割されたレールの模式図
-    const sw = barW/segm;
-    for(let i=0;i<segm;i++){
-      svg += `<rect x="${16+i*sw+1.5}" y="14" width="${sw-3}" height="7" rx="1.5" fill="${tcol[it.type]}" opacity="0.85"/>`;
-    }
-    // パネルピッチの目盛り(199.7ピッチのイメージ)
-    const panels = Math.round(it.w/200);
-    for(let i=0;i<=Math.min(panels,40);i++){
-      const px = 16 + barW*i/Math.min(panels,40);
-      svg += `<line x1="${px}" y1="23" x2="${px}" y2="27" stroke="#9aa7b5" stroke-width="0.7"/>`;
-    }
-    svg += `<text x="2" y="20" font-size="7" fill="#5b6b7f">${it.type.replace("ad2","").toUpperCase()}</text>`;
-    svg += `<text x="16" y="36" font-size="7" fill="#5b6b7f">W${it.w.toLocaleString()}</text>`;
-    svg += `<text x="66" y="36" font-size="7" fill="#5b6b7f">D${it.d}</text>`;
-    svg += `<text x="100" y="36" font-size="7" fill="#5b6b7f">×${it.scale}</text>`;
-    svg += `<text x="16" y="44" font-size="6" fill="#9aa7b5">${it.num}</text>`;
-    svg += "</svg>";
-    const feats = it.feat.map(f=>`<span style="font-size:10px;background:#eef2f6;border-radius:3px;padding:0 4px;margin-right:3px">${f}</span>`).join("");
-    return `<div style="border:1px solid #e3e9ef;border-radius:8px;padding:8px;background:#fff">
-      <div style="font-size:12px;font-weight:700">${tname[it.type]||it.type}</div>
-      ${svg}
-      <div style="margin:3px 0">${feats}</div>
-      <div style="font-size:10px;color:#5b6b7f">${it.note}</div>
+    return `<div style="border:1px solid #e3e9ef;border-radius:8px;padding:10px;background:#fff">
+      <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+        <span style="font-size:14px;font-weight:700;color:${tcol[it.type]}">${tname[it.type]}</span>
+        <span style="font-size:13px;font-weight:700">W${it.w.toLocaleString()}×D${it.d}</span>
+      </div>
+      <a href="ref_imgs/${encodeURIComponent(it.img)}" target="_blank" style="display:block;margin:6px 0;border:1px solid #eef2f6;border-radius:4px;overflow:hidden">
+        <img src="ref_imgs/${encodeURIComponent(it.img)}" style="width:100%;height:110px;object-fit:contain;background:#fafbfc;display:block" loading="lazy">
+      </a>
+      <div style="font-size:11px;color:#5b6b7f;margin-bottom:4px">
+        図番 ${it.num} ／ ${it.seg} ／ 用紙A3×${it.scale}
+      </div>
+      <div style="font-size:12px;line-height:1.5">${it.expl}</div>
     </div>`;
   }).join("");
 })();
-
 
 /* timeline */
 $("#timeline").innerHTML = DATA.events.map(e=>
