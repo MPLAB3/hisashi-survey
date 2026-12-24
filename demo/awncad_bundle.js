@@ -1163,6 +1163,28 @@
           scene.line(5784.1, 3511.3, 7156.1 + shift, 3511.3, "\u5BF8\u6CD5\u7DDA");
           scene.items.push({ t: "text", x: 6403.2 + shift / 2, y: 3521.3, s: String(D), h: 52, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
         }
+        if (N === 30) {
+          const K = 3;
+          const tshift = -K * (D - 1e3);
+          const secF = loadStamp("section30_fixed.json");
+          const secT = loadStamp("section30_tip.json");
+          placeStampAbs(scene, secF, 0, 0);
+          placeStampAbs(scene, secT, tshift, 0);
+          const S30 = [
+            [[5240.5, 2898.7], [2280, 2795.4]],
+            [[5236.8, 3003.7], [2276.4, 2900.3]],
+            [[5237, 2997.7], [2276.4, 2894.3]],
+            [[5240.3, 2904.7], [2279.8, 2801.4]]
+          ];
+          for (const [[wx, wy], [tx, ty]] of S30) {
+            scene.line(wx, wy, tx + tshift, ty, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          }
+          scene.items.push({ t: "line", x1: 1859.2 + tshift, y1: 2814.1, x2: 5056.9, y2: 2814.1, layer: "\uFF76\uFF8A\uFF9E\uFF704", color: 6 });
+          scene.line(2286.7 + tshift, 3577.5, 5244.7, 3577.5, "\u5BF8\u6CD5\u7DDA");
+          scene.line(2265.7 + tshift, 3244.5, 2265.7 + tshift, 3577.5, "\u5BF8\u6CD5\u7DDA");
+          scene.line(5265.7, 3391.6, 5265.7, 3577.5, "\u5BF8\u6CD5\u7DDA");
+          scene.items.push({ t: "text", x: 3636 + tshift / 2, y: 3593, s: String(D), h: 78, align: "ML", layer: "\u5BF8\u6CD5\u7DDA", rot: 0 });
+        }
         drawAnnotations(scene, LAYOUT.front.x0, LAYOUT.front.x0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
         placeTitleFields(scene, meta, N);
         return { scene, lay, comp };
