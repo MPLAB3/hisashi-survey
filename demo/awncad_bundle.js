@@ -778,6 +778,14 @@
             placeStamp(scene, jointStamp, bx, boltCy + 27);
           }
         }
+        if (nscale === 30) {
+          for (const [cx0, cx1] of [[x0, x0 + 49.9], [x1 - 49.9, x1]]) {
+            scene.line(cx0, y0 + 45.4, cx1, y0 + 45.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            scene.line(cx1, y0 + 45.4, cx1, y0 + 10.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            scene.line(cx1, y0 + 10.4, cx0, y0 + 10.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            scene.line(cx0, y0 + 10.4, cx0, y0 + 45.4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          }
+        }
         const dimYoff = nscale === 30 ? 250 : 240.7;
         const dimY = y0 + RAIL_H + dimYoff;
         const g = scene.ps(CONV.DIM_GAP_PRINT);
@@ -905,6 +913,24 @@
         const pTop = y0 + D - 71, pBot = y0 + stripH;
         for (const d of divs) {
           if (d > x0 + 0.01 && d < x1 - 0.01) scene.line(d, pBot, d, pTop, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        }
+        if (split && split.joints.length > 0) {
+          for (const j of split.joints) {
+            const jx = x0 + j;
+            scene.line(jx, y0, jx, y0 + stripH, "\u672C\u4F53\u30D1\u30CD\u30EB");
+            const gTop = yWall - 18, gBot = yWall - 73.5;
+            scene.line(jx - 15, gBot + 0.1, jx + 15, gBot + 0.1, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx - 15, gTop - 11.4, jx + 15, gTop - 11.4, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx - 15, gTop, jx + 15, gTop, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx - 15, gBot, jx - 15, gTop, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx + 15, gBot, jx + 15, gTop, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx, gBot - 28.6, jx, yWall + 0.1, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            const by = gTop - 20.5;
+            scene.line(jx - 11, by, jx - 5, by, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx + 5, by, jx + 11, by, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx - 8, by + 1.1, jx - 8, by - 1.2, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+            scene.line(jx + 8, by + 1.1, jx + 8, by - 1.2, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
+          }
         }
         const numY = y0 + 89.4;
         let num = 1;
