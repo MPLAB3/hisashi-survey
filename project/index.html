@@ -33,7 +33,7 @@
   .phase.active .dot{border-color:var(--doing); background:var(--doing)}
   .phase.done .dot{border-color:var(--done); background:var(--done)}
   .phase .pname{font-weight:700; white-space:nowrap}
-  .phase .pdesc{color:var(--sub); font-size:12px}
+  .phase .pdesc{color:var(--sub); font-size:12px; display:block}
   .phase .bar{flex:1; height:8px; background:#edf1f5; border-radius:4px; overflow:hidden; min-width:60px}
   .phase .bar i{display:block; height:100%; background:var(--doing)}
   .phase.done .bar i{background:var(--done)}
@@ -145,8 +145,8 @@ const DATA = {
 
   phases: [
     {key:"A", name:"Phase A: 第1段階コア縦スライス", desc:"図枠抽出+DXF作曲+突合検証(S材分割なし)", active:true},
-    {key:"B", name:"Phase B: 入力・UI層", desc:"CLI→排水/タイトル入力→WPF Windowsアプリ"},
-    {key:"C", name:"Phase C: バリエーション拡張", desc:"N/T/G材・排水バリエーション(T1-T7回答で確定)"},
+    {key:"B", name:"Phase B: 入力・UI層", desc:"CLI→入力拡張→WPF Windowsアプリ"},
+    {key:"C", name:"Phase C: バリエーション拡張", desc:"N/T/G材・排水対応(T1-T7で確定)"},
     {key:"D", name:"Phase D: 長尺分割", desc:"分割エンジン+JP挿入(データ逆算は先行可)"},
     {key:"E", name:"Phase E: 第2〜4段階", desc:"壁種類5種→サポートポール→LED(契約後)"},
     {key:"F", name:"ビジネストラック", desc:"アルフィン回答→デモ提示→契約交渉"}
@@ -200,7 +200,7 @@ const DATA = {
     {cat:"検証", title:"AutoCAD実機での最終検証(Windows)", status:"blocked", phase:"A", created:"2026-12-24",
       note:"生成DXFが実際のCADで正しく開けるか。Windows環境が必要"},
     // --- ビジネス ---
-    {cat:"Biz", title:"アルフィンへの実現可否回答(ドラフト作成済み)", status:"waiting", phase:"F", created:"2026-12-21",
+    {cat:"Biz", title:"アルフィンへの実現可否回答<span style=\"white-space:nowrap\">(ドラフト作成済み)</span>", status:"waiting", phase:"F", created:"2026-12-21",
       note:"Gmail下書きあり。ユーザのレビュー・送信承認待ち"},
     {cat:"Biz", title:"第1段階試作のデモ提示→契約・価格交渉", status:"todo", phase:"F", created:"2026-12-24"},
     {cat:"Biz", title:"図面データ利用許諾の確認(参考資料の使用範囲)", status:"todo", phase:"F", created:"2026-12-24"}
@@ -208,7 +208,7 @@ const DATA = {
 
   questions: [
     {id:"T1", title:"T材でボルト間隔が199.7以外(149.7/249.7)になる理由は?", impact:"T材の図面が作れない(C3)", status:"waiting", asked:"2026-12-21"},
-    {id:"T2", title:"端部パネル50型/100型の決まり(偶数/奇数仮説)は正しいか?", impact:"端部納まりの寸法(C4)", status:"waiting", asked:"2026-12-21"},
+    {id:"T2", title:"端部パネル50型/100型の決まり(偶数/奇数仮説)は<span style=\"white-space:nowrap\">正しいか?</span>", impact:"端部納まりの寸法(C4)", status:"waiting", asked:"2026-12-21"},
     {id:"T3", title:"指定割付はどう指定されてくるか(図面/寸法リスト)?", impact:"指定割付入力の設計(D4)", status:"waiting", asked:"2026-12-21"},
     {id:"T4", title:"片側排水でフタを閉じるのは排水と反対側か?", impact:"排水図面の注記(C5)", status:"waiting", asked:"2026-12-21"},
     {id:"T5", title:"分割レールの長さはどう決めるか?", impact:"分割エンジンの確定(D1)。ただし実データ逆算を並行実施", status:"waiting", asked:"2026-12-21"},
@@ -300,11 +300,11 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
     }
     return {d:ds, total, rem:total-done};
   });
-  const W=Math.max(680, days.length*46), H=240, PL=34, PB=30, PT=14, PR=10;
+  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=14, PR=26;
   const maxV = Math.max(...series.map(s=>s.total), 5);
   const x = i => PL + (W-PL-PR) * (days.length===1?0:i/(days.length-1));
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
-  let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:${W}px">`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
   for(let v=0; v<=maxV; v+=Math.ceil(maxV/5)){
     g += `<line x1="${PL}" y1="${y(v)}" x2="${W-PR}" y2="${y(v)}" stroke="#eef2f6"/>`;
     g += `<text x="${PL-5}" y="${y(v)+4}" font-size="10" fill="#8a97a5" text-anchor="end">${v}</text>`;
@@ -337,7 +337,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   const LW=52, BW=560, RH=26, GAP=10;
   const H = rows.length*(RH+GAP)+8;
   const W = LW+BW+40;
-  let g = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="min-width:${W}px">`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
   rows.forEach((r,ri)=>{
     const y0 = ri*(RH+GAP)+4;
     g += `<text x="${LW-6}" y="${y0+RH/2+4}" font-size="11" text-anchor="end" fill="#1a2332">${r.c}</text>`;
