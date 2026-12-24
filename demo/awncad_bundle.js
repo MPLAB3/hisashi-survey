@@ -1027,18 +1027,17 @@
             scene.line(fx + stem, top, fx + stem, stemTop, T);
           }
         } else {
-          const k30 = 10;
           const relY = planY0;
-          for (const fx of [cx - k30 * P, cx + k30 * P]) {
-            const bot = relY + 438.8, top = relY + 494.9, stemTop = relY + 612;
+          for (const fx of [cx - 10.5 * P, cx + 9.5 * P]) {
+            const bot = relY + 382.7, top = relY + 494.9, stemTop = relY + 612;
             const hw = 94, stem = 34;
             scene.line(fx - hw, top, fx, bot, T);
             scene.line(fx, bot, fx + hw, top, T);
             scene.line(fx - stem, top, fx - stem, stemTop, T);
             scene.line(fx + stem, top, fx + stem, stemTop, T);
-            scene.line(fx - hw - 30, top, fx - hw + 30, top, T);
-            scene.line(fx + hw - 30, top, fx + hw + 30, top, T);
-            scene.line(fx - 34, stemTop, fx + 34, stemTop, T);
+            scene.line(fx - stem, stemTop, fx + stem, stemTop, T);
+            scene.line(fx - hw, top, fx - hw + 60, top, T);
+            scene.line(fx + hw - 60, top, fx + hw, top, T);
           }
         }
       }
