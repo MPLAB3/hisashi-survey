@@ -97,7 +97,7 @@
 <div class="card"><div class="phases" id="phases"></div>
 <div class="note">開発プラン詳細: docs/dev_plan.md(20視点レビュー済み)。Phase E(第2〜4段階)は契約合意後に本格化。</div></div>
 
-<h2>進捗チャート(完了の積み上げと総スコープ)</h2>
+<h2>バーンダウン(残タスク数の推移)</h2>
 <div class="chartbox" id="burndown"></div>
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
@@ -342,8 +342,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   }).join("");
 })();
 
-/* burndown: 積み上げCFD — 下から完了(緑)/進行中(青)/待ち(橙)/未着手(灰)。
-   上端=総スコープなので、スコープ追加と完了の両方が一目で読める */
+/* burndown: 残タスク数1本線。スコープ増の日は注記。完了はテキスト表示 */
 (function(){
   const parse = s => new Date(s+"T00:00:00");
   const start = parse(DATA.startDate);
@@ -351,22 +350,16 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   const days = [];
   for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) days.push(new Date(d));
   const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  // 日毎の状態推定: done<=d ならdone、それ以外でcreated<=dなら現在の未完了ステータス
   const series = days.map(d=>{
     const ds = fmt(d);
-    const c = {done:0, doing:0, waiting:0, todo:0, total:0};
+    let total=0, done=0;
     for(const t of DATA.tasks){
-      if(!t.created || t.created>ds) continue;
-      c.total++;
-      if(t.done && t.done<=ds) c.done++;
-      else if(t.status==="doing") c.doing++;
-      else if(t.status==="waiting"||t.status==="blocked") c.waiting++;
-      else c.todo++;
+      if(t.created && t.created<=ds){ total++; if(t.done && t.done<=ds) done++; }
     }
-    return {d:ds, ...c};
+    return {d:ds, total, done, rem:total-done};
   });
-  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=14, PR=90;
-  const maxV = Math.max(...series.map(s=>s.total), 5);
+  const W=Math.max(480, days.length*52), H=240, PL=34, PB=30, PT=16, PR=16;
+  const maxV = Math.max(...series.map(s=>s.rem), 5);
   const x = i => PL + (W-PL-PR) * (days.length===1?0:i/(days.length-1));
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
   let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
@@ -378,34 +371,27 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
     if(i%Math.ceil(days.length/7)===0 || i===series.length-1)
       g += `<text x="${x(i)}" y="${H-8}" font-size="9" fill="#8a97a5" text-anchor="middle">${s.d.slice(5)}</text>`;
   });
-  // 積み上げ面: 下から done/doing/waiting/todo
-  const layers = [
-    ["done","#2e9e5b","完了"],
-    ["doing","#2f7fd6","進行中"],
-    ["waiting","#e8a13c","回答待ち/ブロック"],
-    ["todo","#c4ceda","未着手(残り)"]
-  ];
-  const cum = series.map(s=>({done:s.done, doing:s.done+s.doing, waiting:s.done+s.doing+s.waiting, todo:s.total}));
-  // 上から順に面を引く(後から下層を重ねる)
-  const order = ["todo","waiting","doing","done"];
-  const fills = {done:"#2e9e5b",doing:"#2f7fd6",waiting:"#e8a13c",todo:"#c4ceda"};
-  for(const key of order){
-    const pts = series.map((s,i)=>`${x(i)},${y(cum[i][key])}`).join(" ");
-    const base = series.map((s,i)=>`${x(i)},${y(0)}`).reverse().join(" ");
-    g += `<polygon points="${pts} ${base}" fill="${fills[key]}" opacity="${key==='todo'?'0.55':'0.85'}"/>`;
-  }
-  // 完了ラインを強調
-  g += `<polyline points="${series.map((s,i)=>`${x(i)},${y(s.done)}`).join(" ")}" fill="none" stroke="#1d7a3f" stroke-width="2"/>`;
-  // 凡例
-  layers.forEach(([key,color,label],li)=>{
-    g += `<rect x="${W-PR+10}" y="${PT+li*20}" width="10" height="10" fill="${color==='#c4ceda'?'#c4ceda':color}" opacity="${key==='todo'?'0.55':'0.85'}"/>`;
-    g += `<text x="${W-PR+24}" y="${PT+li*20+9}" font-size="10" fill="#1a2332">${label}</text>`;
+  // 残数エリア+線
+  const pts = series.map((s,i)=>`${x(i)},${y(s.rem)}`).join(" ");
+  const base = `${x(series.length-1)},${y(0)} ${x(0)},${y(0)}`;
+  g += `<polygon points="${pts} ${base}" fill="#2f7fd6" opacity="0.12"/>`;
+  g += `<polyline points="${pts}" fill="none" stroke="#2f7fd6" stroke-width="2.5" stroke-linejoin="round"/>`;
+  series.forEach((s,i)=>{
+    g += `<circle cx="${x(i)}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6"><title>${s.d}: 残${s.rem}件(完了累積${s.done})</title></circle>`;
   });
-  // 終端の数値ラベル
+  // スコープ増加の注記(前日比で総数が増えた日)
+  for(let i=1;i<series.length;i++){
+    const inc = series[i].total - series[i-1].total;
+    if(inc>=3){
+      g += `<line x1="${x(i)}" y1="${y(series[i].rem)}" x2="${x(i)}" y2="${y(maxV)}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
+      g += `<text x="${x(i)}" y="${y(maxV)+12}" font-size="9" fill="#e8a13c" text-anchor="middle">+${inc}件</text>`;
+    }
+  }
+  // 終端ラベル
   const last = series[series.length-1];
   const pct = last.total? Math.round(last.done/last.total*100):0;
-  g += `<text x="${W-PR+24}" y="${PT+90}" font-size="11" font-weight="bold" fill="#1d7a3f">完了 ${last.done}件</text>`;
-  g += `<text x="${W-PR+24}" y="${PT+104}" font-size="10" fill="#5b6b7f">全体 ${last.total}件の${pct}%</text>`;
+  g += `<text x="${x(series.length-1)-6}" y="${y(last.rem)+18}" font-size="12" font-weight="bold" fill="#2f7fd6" text-anchor="end">残り${last.rem}件</text>`;
+  g += `<text x="${PL}" y="${PT-4}" font-size="10" fill="#1d7a3f">完了累積${last.done}件(${pct}%)</text>`;
   g += "</svg>";
   $("#burndown").innerHTML = g;
 })();
