@@ -1466,6 +1466,50 @@
           scene.items.push({ t: "text", x: 4413, y: 2404, s: tipLabel, h: 50, align: "ML", layer: "\u6587\u5B57", rot: 0 });
         }
         drawAnnotations(scene, frontX0, frontX0 + lay.rail, LAYOUT.front.y0, LAYOUT.plan.y0, N);
+        if (split && split.joints && split.joints.length > 0) {
+          const s20 = N / 20;
+          const baked = { 30: [2216, 4425], 50: [3694, 7375], 60: [4433, 8850], 80: [5910, 11801] };
+          let lgX, lgY, lh;
+          if (baked[N]) {
+            [lgX, lgY] = baked[N];
+            lh = 78 * s20;
+          } else {
+            lgX = 2216 * s20;
+            lgY = 4425 * s20;
+            lh = 78 * s20;
+            scene.items.push({ t: "text", x: lgX, y: lgY, s: "\uFF2A", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+            scene.items.push({ t: "text", x: lgX + 130 * s20, y: lgY, s: "\uFF1A\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u5177", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+          }
+          if (L >= 15e3) {
+            const rowH = 279.5 * s20;
+            let glyphX = null, explX = null, anchorY = null;
+            for (const it of scene.items) {
+              if (it.t === "text" && it.s === "\uFF1A\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u5177") {
+                explX = it.x;
+                anchorY = it.y;
+              }
+            }
+            if (explX != null) {
+              let best = null;
+              for (const it of scene.items) {
+                if (it.t === "text" && it.s === "\uFF2A" && Math.abs(it.y - anchorY) < 10 && it.x < explX) {
+                  if (!best || it.x > best) best = it.x;
+                }
+              }
+              glyphX = best != null ? best : explX - 220 * s20;
+              const jpY = anchorY - rowH;
+              const bh = 182 * s20;
+              const bx = glyphX - 49.4 * s20, by = jpY - 35.7 * s20;
+              const bw = Math.max(explX - 12 * s20 - bx, 100 * s20);
+              scene.items.push({ t: "line", x1: bx, y1: by, x2: bx + bw, y2: by, layer: "\u6587\u5B57" });
+              scene.items.push({ t: "line", x1: bx + bw, y1: by, x2: bx + bw, y2: by + bh, layer: "\u6587\u5B57" });
+              scene.items.push({ t: "line", x1: bx + bw, y1: by + bh, x2: bx, y2: by + bh, layer: "\u6587\u5B57" });
+              scene.items.push({ t: "line", x1: bx, y1: by + bh, x2: bx, y2: by, layer: "\u6587\u5B57" });
+              scene.items.push({ t: "text", x: glyphX, y: jpY, s: "\uFF2A\uFF30", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+              scene.items.push({ t: "text", x: explX, y: jpY, s: "\uFF1A\u8ABF\u6574\u30B8\u30E7\u30A4\u30F3\u30C8\u30D1\u30CD\u30EB", h: lh, align: "ML", layer: "\u6587\u5B57", rot: 0 });
+            }
+          }
+        }
         placeTitleFields(scene, Object.assign({ tip }, meta), N);
         {
           const isSplit = split && split.joints && split.joints.length > 0;
