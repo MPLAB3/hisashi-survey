@@ -974,6 +974,32 @@
             scene.line(jx + 8, by + 1.1, jx + 8, by - 1.2, "\u30B8\u30E7\u30A4\u30F3\u30C8\u91D1\u51771");
           }
         }
+        if (L >= 15e3 && split && split.joints.length > 0) {
+          const railLen = x1 - x0;
+          const jpCount = Math.max(1, Math.ceil(L / 15e3));
+          const bw = scene.ps(8), bh = scene.ps(4.55);
+          const bandBot = yWall + scene.ps(5.5), bandTop = yWall + scene.ps(10.1);
+          const bandMid = (bandBot + bandTop) / 2;
+          const tickLen = scene.ps(2.5);
+          for (let c = 0; c < jpCount; c++) {
+            const cStart = railLen / jpCount * c;
+            const cEnd = railLen / jpCount * (c + 1);
+            const j = split.joints.find((jj) => jj >= cStart && jj < cEnd);
+            if (j === void 0) continue;
+            const boxPos = Math.max(400, Math.min(j + 1888, railLen - 400));
+            const targetPos = Math.max(400, Math.min(j + 2981, railLen - 400));
+            const cx = x0 + boxPos;
+            const bl = cx - bw / 2, br = cx + bw / 2;
+            scene.line(bl, bandBot, br, bandBot, "\u6587\u5B57");
+            scene.line(bl, bandTop, br, bandTop, "\u6587\u5B57");
+            scene.line(bl, bandBot, bl, bandTop, "\u6587\u5B57");
+            scene.line(br, bandBot, br, bandTop, "\u6587\u5B57");
+            scene.text(bl + scene.ps(1.24), bandBot + scene.ps(0.89), "\uFF2A\uFF30", CONV.TEXT_H_PRINT, "ML", "\u6587\u5B57");
+            const tickEnd = br + tickLen;
+            scene.line(br, bandMid, tickEnd, bandMid, "\u5BF8\u6CD5\u7DDA");
+            scene.line(tickEnd, bandMid, x0 + targetPos, y0 + D / 2, "\u5BF8\u6CD5\u7DDA");
+          }
+        }
         const numY = y0 + 89.4;
         let num = 1;
         for (let i = divs.length - 3; i >= 1; i--) {
