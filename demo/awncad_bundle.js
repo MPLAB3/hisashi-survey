@@ -2041,9 +2041,16 @@
         }
         const used = [];
         for (const it of scene.items) if (!used.includes(it.layer)) used.push(it.layer);
-        const tables = "0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n1\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0\n0\nENDTAB\n0\nTABLE\n2\nLAYER\n70\n" + used.length + "\n" + used.map((l) => "0\nLAYER\n2\n" + dxfEscape(l) + "\n70\n0\n62\n" + (LAYER_COLORS[l] || 7) + "\n6\nCONTINUOUS\n").join("") + "0\nENDTAB\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nGOTHIC\n70\n0\n40\n0\n41\n1\n50\n0\n71\n0\n42\n2.5\n3\nmsgothic.ttc\n4\n\n0\nENDTAB\n0\nENDSEC\n";
+        const T_VPORT = "0\nTABLE\n2\nVPORT\n100\nAcDbSymbolTable\n70\n1\n0\nVPORT\n100\nAcDbSymbolTableRecord\n100\nAcDbViewportTableRecord\n2\n*Active\n70\n0\n10\n0.0\n20\n0.0\n11\n1.0\n21\n1.0\n12\n0.0\n22\n0.0\n13\n0.0\n23\n0.0\n14\n0.5\n24\n0.5\n15\n0.5\n25\n0.5\n16\n0.0\n26\n0.0\n36\n1.0\n17\n0.0\n27\n0.0\n37\n0.0\n40\n1000.0\n41\n1.34\n42\n50.0\n43\n0.0\n44\n0.0\n50\n0.0\n51\n0.0\n71\n0\n72\n1000\n73\n1\n74\n3\n75\n0\n76\n0\n77\n0\n78\n0\n281\n0\n65\n0\n146\n0.0\n0\nENDTAB\n";
+        const T_LTYPE = "0\nTABLE\n2\nLTYPE\n70\n1\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0\n0\nENDTAB\n";
+        const T_VIEW = "0\nTABLE\n2\nVIEW\n100\nAcDbSymbolTable\n70\n0\n0\nENDTAB\n";
+        const T_UCS = "0\nTABLE\n2\nUCS\n100\nAcDbSymbolTable\n70\n0\n0\nENDTAB\n";
+        const T_APPID = "0\nTABLE\n2\nAPPID\n100\nAcDbSymbolTable\n70\n1\n0\nAPPID\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n2\nACAD\n70\n0\n0\nENDTAB\n";
+        const T_DIMSTYLE = "0\nTABLE\n2\nDIMSTYLE\n100\nAcDbSymbolTable\n70\n1\n100\nAcDbDimStyleTable\n0\nDIMSTYLE\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n2\nStandard\n70\n0\n3\n\n4\n\n40\n1.0\n41\n2.5\n42\n0.625\n43\n3.75\n44\n1.25\n45\n0.0\n46\n0.0\n47\n0.0\n48\n0.0\n140\n2.5\n141\n2.5\n142\n0.0\n143\n0.03937007874\n144\n1.0\n145\n0.0\n146\n1.0\n147\n0.625\n148\n0.0\n71\n0\n72\n0\n73\n0\n74\n0\n75\n0\n76\n0\n77\n1\n78\n8\n79\n3\n170\n0\n171\n3\n172\n1\n173\n0\n174\n0\n175\n0\n176\n0\n177\n0\n178\n0\n179\n2\n271\n2\n272\n2\n273\n2\n274\n3\n275\n0\n276\n0\n277\n2\n278\n44\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n371\n-2\n372\n-2\n0\nENDTAB\n";
+        const tables = "0\nSECTION\n2\nTABLES\n" + T_VPORT + T_LTYPE + "0\nTABLE\n2\nLAYER\n70\n" + used.length + "\n" + used.map((l) => "0\nLAYER\n2\n" + dxfEscape(l) + "\n70\n0\n62\n" + (LAYER_COLORS[l] || 7) + "\n6\nCONTINUOUS\n").join("") + "0\nENDTAB\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nGOTHIC\n70\n0\n40\n0\n41\n1\n50\n0\n71\n0\n42\n2.5\n3\nmsgothic.ttc\n4\n\n0\nENDTAB\n" + T_VIEW + T_UCS + T_APPID + T_DIMSTYLE + "0\nENDSEC\n";
         const header = "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$DWGCODEPAGE\n3\nANSI_932\n0\nENDSEC\n";
-        return header + tables + "0\nSECTION\n2\nENTITIES\n" + ents + "0\nENDSEC\n0\nEOF\n";
+        const lf = header + tables + "0\nSECTION\n2\nENTITIES\n" + ents + "0\nENDSEC\n0\nEOF\n";
+        return lf.replace(/\n/g, "\r\n");
       }
       if (typeof module !== "undefined") module.exports = { sceneToDXF: sceneToDXF2, r4 };
     }
