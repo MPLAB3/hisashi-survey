@@ -55,6 +55,29 @@
   .tnote{color:var(--sub); font-size:11px}
   /* chart */
   .chartbox{background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; overflow-x:auto}
+  /* category breakdown bars */
+  .bd-row{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+  .bd-label{width:52px; flex:none; font-size:11px; font-weight:700; text-align:right}
+  .bd-bar{flex:1; display:flex; height:26px; cursor:default}
+  .bd-seg{display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700;
+          min-width:0; overflow:hidden; white-space:nowrap; cursor:pointer; transition:filter .12s}
+  .bd-seg:first-child{border-radius:6px 0 0 6px}
+  .bd-seg:last-child{border-radius:0 6px 6px 0}
+  .bd-seg:hover{filter:brightness(1.18)}
+  .bd-seg.done{background:#2e9e5b} .bd-seg.doing{background:#2f7fd6} .bd-seg.todo{background:#9aa7b5}
+  .bd-seg.waiting{background:#e8a13c} .bd-seg.blocked{background:#e05252} .bd-seg.out{background:#7c6aa8}
+  .bd-total{width:30px; flex:none; font-size:11px; color:#5b6b7f}
+  .bd-hint{font-size:11px; color:#5b6b7f; margin:2px 0 10px}
+  /* rich tooltip */
+  #bdTip{position:fixed; z-index:99; display:none; max-width:430px; background:#fff; border:1px solid #c9d4e0;
+         border-radius:10px; box-shadow:0 8px 28px rgba(20,40,80,.18); padding:10px 12px; font-size:12px; pointer-events:none}
+  #bdTip .tt-head{font-weight:800; font-size:12.5px; margin-bottom:5px; display:flex; align-items:center; gap:6px}
+  #bdTip .tt-dot{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none}
+  #bdTip .tt-task{margin:5px 0 0; padding-top:5px; border-top:1px solid #eef1f5}
+  #bdTip .tt-task:first-of-type{border-top:none; padding-top:0}
+  #bdTip .tt-title{font-weight:700; line-height:1.45}
+  #bdTip .tt-note{color:#5b6b7f; font-size:11px; margin-top:2px; line-height:1.5}
+  #bdTip .tt-empty{color:#5b6b7f}
   svg text{font-family:inherit}
   .legend{display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--sub); margin-top:6px}
   .legend span{display:inline-flex; align-items:center; gap:4px}
@@ -190,7 +213,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-26 05:30",
+  updated: "2026-12-26 07:51",
   startDate: "2026-12-17",
 
   phases: [
@@ -413,7 +436,7 @@ DATA.inventory = [
 const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回答待ち", blocked:"ブロック", out:"スコープ外"};
 const $ = s => document.querySelector(s);
 
-document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
+document.getElementById("upd").textContent = "最終更新: " + DATA.updated + " JST";
 
 /* summary */
 (function(){
@@ -467,7 +490,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
 
 /* burndown: monday.com式 — 実績線(青) + 理想線(グレー破線・開始時スコープ→目標日に0) */
 (function(){
-  const parse = s => new Date(s+"T00:00:00");
+  const parse = s => new Date(String(s).slice(0,10)+"T00:00:00");
   const start = parse(DATA.startDate);
   const today = parse(DATA.updated);
   const TARGET = "2027-01-31"; // 仮目標: プロトタイプ完成=1月末(期限は未合意のため仮)
@@ -540,37 +563,76 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated;
   $("#burndown").innerHTML = g;
 })();
 
-/* breakdown: stacked horizontal bars per category */
+/* breakdown: stacked horizontal bars per category — hoverで中身のタスク表示・クリックで一覧連動 */
 (function(){
   const cats = [...new Set(DATA.tasks.map(t=>t.cat))];
-  const order = ["done","doing","todo","waiting","blocked","out"];
+  const order = ["doing","blocked","waiting","todo","out","done"];  // バー内の表示順は従来通りdone先頭が自然なので描画時は別順
+  const drawOrder = ["done","doing","todo","waiting","blocked","out"];
   const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252",out:"#7c6aa8"};
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   const rows = cats.map(c=>{
     const ts = DATA.tasks.filter(t=>t.cat===c);
-    const cnt = {}; order.forEach(o=>cnt[o]=ts.filter(t=>t.status===o).length);
-    return {c, cnt, total: ts.length};
+    return {c, ts, total: ts.length};
   });
   const maxT = Math.max(...rows.map(r=>r.total));
-  const LW=52, BW=560, RH=26, GAP=10;
-  const H = rows.length*(RH+GAP)+8;
-  const W = LW+BW+40;
-  let g = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
-  rows.forEach((r,ri)=>{
-    const y0 = ri*(RH+GAP)+4;
-    g += `<text x="${LW-6}" y="${y0+RH/2+4}" font-size="11" text-anchor="end" fill="#1a2332">${r.c}</text>`;
-    let xoff = 0;
-    order.forEach(o=>{
-      const w = BW * r.cnt[o]/maxT;
-      if(w>0){
-        g += `<rect x="${LW+xoff}" y="${y0}" width="${w}" height="${RH}" fill="${colors[o]}" rx="${xoff===0?4:0}"><title>${r.c} ${STNAME[o]}: ${r.cnt[o]}</title></rect>`;
-        if(r.cnt[o]>0 && w>20) g += `<text x="${LW+xoff+w/2}" y="${y0+RH/2+4}" font-size="11" fill="#fff" text-anchor="middle">${r.cnt[o]}</text>`;
-        xoff += w;
-      }
+  const box = $("#breakdown");
+  box.innerHTML = rows.map(r=>{
+    const segs = drawOrder.map(o=>{
+      const list = r.ts.filter(t=>t.status===o);
+      if(!list.length) return "";
+      const w = (list.length/maxT*100);
+      const label = w*5.6 > 20 ? list.length : "";  // 幅が狭ければ件数は省略(ツールチップで見る)
+      return `<div class="bd-seg ${o}" style="width:${w}%" data-cat="${esc(r.c)}" data-st="${o}">${label}</div>`;
+    }).join("");
+    return `<div class="bd-row"><div class="bd-label">${esc(r.c)}</div><div class="bd-bar">${segs}</div><div class="bd-total">${r.total}</div></div>`;
+  }).join("") + `<div class="bd-hint">各色にマウスを乗せるとその中身のタスクと理由が出ます。クリックすると下のタスク一覧をそのカテゴリに絞り込みます</div>`;
+
+  /* リッチツールチップ */
+  const tip = document.createElement("div");
+  tip.id = "bdTip";
+  document.body.appendChild(tip);
+  const STPLAIN = {
+    done:"完了", doing:"進行中 — 今まさに作業しているタスク", todo:"未着手 — これからやるタスク",
+    waiting:"回答待ち — 外部(父親・アルフィン等)からの回答・資料を待っている状態",
+    blocked:"ブロック — 参照図面や環境が無くて進められない状態", out:"スコープ外"
+  };
+  box.querySelectorAll(".bd-seg").forEach(seg=>{
+    const show = ()=>{
+      const cat = seg.dataset.cat, st = seg.dataset.st;
+      const list = DATA.tasks.filter(t=>t.cat===cat && t.status===st);
+      const MAXSHOW = 6;
+      const shown = list.slice(0, MAXSHOW);
+      let items = shown.map(t=>{
+        let note = "";
+        if(t.note && st!=="done") note = `<div class="tt-note">${esc(t.note.length>120 ? t.note.slice(0,120)+"…" : t.note)}</div>`;
+        return `<div class="tt-task"><div class="tt-title">${esc(t.title.replace(/<[^>]+>/g,""))}</div>${note}</div>`;
+      }).join("");
+      if(list.length > MAXSHOW) items += `<div class="tt-empty" style="margin-top:4px">…他${list.length-MAXSHOW}件(クリックで一覧へ)</div>`;
+      tip.innerHTML = `<div class="tt-head"><span class="tt-dot" style="background:${colors[st]}"></span>${esc(cat)} — ${STNAME[st]} (${list.length}件)</div>`
+        + `<div style="color:#5b6b7f;font-size:11px;margin-bottom:2px">${STPLAIN[st]||""}</div>`
+        + (items || `<div class="tt-empty">タスクなし</div>`);
+      const r = seg.getBoundingClientRect();
+      tip.style.display = "block";
+      /* 幅を測ってから位置決め(右端はみ出し防止) */
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let x = Math.min(r.left, window.innerWidth - tw - 12);
+      x = Math.max(8, x);
+      let y = r.bottom + 8;
+      if(y + th > window.innerHeight - 8) y = r.top - th - 8;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    };
+    const hide = ()=>{ tip.style.display = "none"; };
+    seg.addEventListener("mouseenter", show);
+    seg.addEventListener("mouseleave", hide);
+    seg.addEventListener("click", ()=>{
+      hide();
+      /* タスク一覧をカテゴリで絞り込んでスクロール */
+      const btn = document.querySelector(`#filters button[data-c="${seg.dataset.cat}"]`);
+      if(btn) btn.click();
+      document.getElementById("tasks").scrollIntoView({behavior:"smooth", block:"start"});
     });
-    g += `<text x="${LW+xoff+6}" y="${y0+RH/2+4}" font-size="11" fill="#5b6b7f">${r.total}</text>`;
   });
-  g += "</svg>";
-  $("#breakdown").innerHTML = g;
 })();
 
 /* tasks table + filters */
