@@ -1046,6 +1046,13 @@
     }
   });
 
+  // stamps/g_corner_drain.json
+  var require_g_corner_drain = __commonJS({
+    "stamps/g_corner_drain.json"(exports, module) {
+      module.exports = { name: "g_corner_drain", origin: [0, 0], source: "ad2g_d850w2600 sheet1 plan corner \u2014 \u539F\u70B9\u306F\u6392\u6C34\u4E2D\u5FC3", primitives: [{ t: "line", x1: 199.49, y1: -41.98, x2: 274.84, y2: -140.27, layer: "\u5F15\u51FA\u7DDA", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 32, a1: 176.73, a2: 3.27, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 29, a1: 176.39, a2: 3.61, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 24.2, a1: 274.69, a2: 355.31, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 24.2, a1: 184.69, a2: 265.31, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 25, a1: 274.58, a2: 355.42, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "arc", x: -0.01, y: 0.02, r: 25, a1: 184.58, a2: 265.42, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "circle", x: -0.01, y: 0.02, r: 3.25, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "circle", x: -0.01, y: 0.02, r: 1.85, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: 27.19, y1: 2.07, x2: 2.88, y2: 1.52, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: 27.19, y1: -2.03, x2: 2.88, y2: -1.48, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: 27.19, y1: 2.07, x2: 27.19, y2: -2.03, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "line", x1: -27.21, y1: 2.07, x2: -2.89, y2: 1.52, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: -27.21, y1: -2.03, x2: -2.89, y2: -1.48, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: -27.21, y1: 2.07, x2: -27.21, y2: -2.03, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "line", x1: 2.04, y1: -27.18, x2: 1.49, y2: -2.87, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: -2.06, y1: -27.18, x2: -1.51, y2: -2.87, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF702", color: 256 }, { t: "line", x1: 2.04, y1: -27.18, x2: -2.06, y2: -27.18, layer: "\\U+FF9A\\U+FF72\\U+FF94\\U+FF704", color: 256 }, { t: "line", x1: -457.36, y1: -160.7, x2: -96.31, y2: -160.7, layer: "\u5F15\u51FA\u7DDA", color: 256 }, { t: "text", x: -451.56, y: -152.96, s: "\u89D2\u30C9\u30EC\u30F345", h: 52, rot: 0, layer: "\u6587\u5B57", color: 256 }, { t: "line", x1: -96.31, y1: -160.7, x2: -3, y2: 0.92, layer: "\u5F15\u51FA\u7DDA", color: 256 }, { t: "line", x1: 199.99, y1: -77.98, x2: 199.99, y2: -355.97, layer: "\u5BF8\u6CD5\u7DDA", color: 256 }, { t: "line", x1: 199.99, y1: -92.98, x2: 199.99, y2: -222.97, layer: "\u5BF8\u6CD5\u7DDA", color: 256 }, { t: "line", x1: -0.01, y1: -92.98, x2: -0.01, y2: -222.97, layer: "\u5BF8\u6CD5\u7DDA", color: 256 }, { t: "line", x1: 185.99, y1: -222.97, x2: 13.99, y2: -222.97, layer: "\u5BF8\u6CD5\u7DDA", color: 256 }, { t: "line", x1: 192.99, y1: -355.97, x2: 185.99, y2: -355.97, layer: "0", color: 0 }, { t: "line", x1: 192.99, y1: -222.97, x2: 185.99, y2: -222.97, layer: "0", color: 0 }, { t: "line", x1: 6.99, y1: -222.97, x2: 13.99, y2: -222.97, layer: "0", color: 0 }, { t: "text", x: 33.14, y: -212.97, s: "200", h: 52, rot: 0, layer: "\u5BF8\u6CD5\u7DDA", color: 256 }, { t: "arc", x: 199.99, y: -355.97, r: 3.5, a1: 180, a2: 0, layer: "0", color: 0 }, { t: "arc", x: 199.99, y: -355.97, r: 3.5, a1: 0, a2: 180, layer: "0", color: 0 }, { t: "arc", x: 199.99, y: -222.97, r: 3.5, a1: 180, a2: 0, layer: "0", color: 0 }, { t: "arc", x: 199.99, y: -222.97, r: 3.5, a1: 0, a2: 180, layer: "0", color: 0 }, { t: "arc", x: -0.01, y: -222.97, r: 3.5, a1: 0, a2: 180, layer: "0", color: 0 }, { t: "arc", x: -0.01, y: -222.97, r: 3.5, a1: 180, a2: 0, layer: "0", color: 0 }] };
+    }
+  });
+
   // views/plan.js
   var require_plan = __commonJS({
     "views/plan.js"(exports, module) {
@@ -1053,22 +1060,38 @@
       var { CONV } = require_conventions();
       var { dimH, dimV } = require_dims();
       var capStamp = require_endcap_left();
+      var cornerDrainStamp = require_g_corner_drain();
       function placeCap(scene, stamp, baseX, baseY, mirror) {
         for (const p of stamp.primitives) {
           if (!mirror) scene.line(baseX + p.x1, baseY + p.y1, baseX + p.x2, baseY + p.y2, p.layer);
           else scene.line(baseX - p.x1, baseY + p.y1, baseX - p.x2, baseY + p.y2, p.layer);
         }
       }
-      function drawPlanView(scene, x0, y0, lay, L, D, comp, nscale = 20, split = null) {
+      function drawPlanView(scene, x0, y0, lay, L, D, comp, nscale = 20, split = null, tip = "S", drain = "both") {
         const NA = nscale === 30 ? { capLineBot: 5734.4, centerBot: 5789.4, centerTop: 6863.7 } : { capLineBot: 3674.4, centerBot: 3633.3, centerTop: 4426.7 };
         const x1 = x0 + lay.rail;
         const yWall = y0 + D;
-        const stripH = 22;
+        const stripH = tip === "G" ? 73 : 22;
         scene.line(x0, y0, x0, yWall, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x1, y0, x1, yWall, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x0, y0, x1, y0, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x0, yWall, x1, yWall, "\u672C\u4F53\u30D1\u30CD\u30EB");
         scene.line(x0, y0 + stripH, x1 - 15.5, y0 + stripH, "\u672C\u4F53\u30D1\u30CD\u30EB");
+        if (tip === "G") {
+          scene.line(x0 + 2, y0 + 4, x1 - 2, y0 + 4, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.line(x0 + 2, y0 + 54.8, x1 - 2, y0 + 54.8, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          scene.line(x0 + 5, y0 + 184, x1 - 5, y0 + 184, "\u672C\u4F53\u30D1\u30CD\u30EB");
+          const drx = x1 - 200, dry = y0 + 53;
+          const dsf = nscale / 20;
+          for (const p of cornerDrainStamp.primitives) {
+            if (p.t === "line") scene.line(drx + p.x1 * dsf, dry + p.y1 * dsf, drx + p.x2 * dsf, dry + p.y2 * dsf, p.layer);
+            else if (p.t === "arc") scene.arc(drx + p.x * dsf, dry + p.y * dsf, p.r * dsf, p.a1, p.a2, p.layer);
+            else if (p.t === "circle") scene.circle(drx + p.x * dsf, dry + p.y * dsf, p.r * dsf, p.layer);
+            else if (p.t === "text") {
+              scene.items.push({ t: "text", x: drx + p.x * dsf, y: dry + p.y * dsf, s: p.s, h: p.h * dsf, align: "ML", layer: p.layer, rot: p.rot || 0 });
+            }
+          }
+        }
         placeCap(scene, capStamp, x0, y0 - 2.5, false);
         placeCap(scene, capStamp, x1, y0 - 2.5, true);
         scene.line(x0, y0 + D - 18, x1, y0 + D - 18, "\u540A\u5143\u30EC\u30FC\u30EB");
@@ -1703,7 +1726,7 @@
         drawFrontView(scene, frontX0, LAYOUT.front.y0, lay, L, split, N);
         const planX0 = N >= 30 ? cx0 : LAYOUT.plan.x0;
         if (N < 50) {
-          drawPlanView(scene, planX0, LAYOUT.plan.y0, lay, L, D, comp, N, split);
+          drawPlanView(scene, planX0, LAYOUT.plan.y0, lay, L, D, comp, N, split, tip, drain);
         }
         if (N >= 50 && split && split.joints.length > 0) {
           drawRailDim(scene, frontX0, lay, split, N);
