@@ -24,9 +24,19 @@
   /* summary cards */
   .sumgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
   @media(min-width:700px){ .sumgrid{grid-template-columns:repeat(4,1fr)} }
-  .sum{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+  .sum{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; transition:box-shadow .12s,border-color .12s}
+  .sum:hover{border-color:var(--doing); box-shadow:0 4px 14px rgba(20,40,80,.13)}
+  .sum.on{outline:2px solid var(--doing); outline-offset:-1px}
   .sum .num{font-size:24px; font-weight:700; line-height:1.2}
   .sum .lbl{font-size:11px; color:var(--sub)}
+  .sum .sub{font-size:10.5px; color:var(--sub); margin-top:3px; line-height:1.4;
+            display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .sum .hint{font-size:10px; color:#aab6c2; margin-top:3px}
+  /* 心拍・鮮度ストリップ */
+  .fresh{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; font-size:11px; color:var(--sub); margin:8px 0 0}
+  .fresh .pulse{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:baseline}
+  .fresh .pulse.ok{background:var(--done)} .fresh .pulse.warn{background:var(--waiting)} .fresh .pulse.dead{background:var(--blocked)}
+  .fresh b{color:var(--ink)}
   /* phase roadmap */
   .phases{display:flex; flex-direction:column; gap:6px}
   .phase{display:flex; align-items:center; gap:8px; font-size:13px}
@@ -68,16 +78,17 @@
   .bd-seg.waiting{background:#e8a13c} .bd-seg.blocked{background:#e05252} .bd-seg.out{background:#7c6aa8}
   .bd-total{width:30px; flex:none; font-size:11px; color:#5b6b7f}
   .bd-hint{font-size:11px; color:#5b6b7f; margin:2px 0 10px}
-  /* rich tooltip */
-  #bdTip{position:fixed; z-index:99; display:none; max-width:430px; background:#fff; border:1px solid #c9d4e0;
+  /* rich tooltip (bdTip=ブレイクダウン, sumTip=サマリーカード) */
+  .rtip{position:fixed; z-index:99; display:none; max-width:430px; background:#fff; border:1px solid #c9d4e0;
          border-radius:10px; box-shadow:0 8px 28px rgba(20,40,80,.18); padding:10px 12px; font-size:12px; pointer-events:none}
-  #bdTip .tt-head{font-weight:800; font-size:12.5px; margin-bottom:5px; display:flex; align-items:center; gap:6px}
-  #bdTip .tt-dot{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none}
-  #bdTip .tt-task{margin:5px 0 0; padding-top:5px; border-top:1px solid #eef1f5}
-  #bdTip .tt-task:first-of-type{border-top:none; padding-top:0}
-  #bdTip .tt-title{font-weight:700; line-height:1.45}
-  #bdTip .tt-note{color:#5b6b7f; font-size:11px; margin-top:2px; line-height:1.5}
-  #bdTip .tt-empty{color:#5b6b7f}
+  .rtip .tt-head{font-weight:800; font-size:12.5px; margin-bottom:5px; display:flex; align-items:center; gap:6px}
+  .rtip .tt-dot{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none}
+  .rtip .tt-task{margin:5px 0 0; padding-top:5px; border-top:1px solid #eef1f5}
+  .rtip .tt-task:first-of-type{border-top:none; padding-top:0}
+  .rtip .tt-title{font-weight:700; line-height:1.45}
+  .rtip .tt-note{color:#5b6b7f; font-size:11px; margin-top:2px; line-height:1.5}
+  .rtip .tt-empty{color:#5b6b7f}
+  .rtip .tt-meta{font-size:10.5px; color:var(--waiting); font-weight:700; margin-top:1px}
   svg text{font-family:inherit}
   .legend{display:flex; flex-wrap:wrap; gap:10px; font-size:11px; color:var(--sub); margin-top:6px}
   .legend span{display:inline-flex; align-items:center; gap:4px}
@@ -142,6 +153,7 @@
 
 <h2>サマリー</h2>
 <div class="sumgrid" id="summary"></div>
+<div class="fresh" id="fresh"></div>
 
 <h2>全体の見通し — あと何をすれば完成か</h2>
 <div class="card" style="font-size:13px;line-height:1.7">
@@ -182,7 +194,8 @@
 
 <h2>タスク一覧</h2>
 <div class="card">
-  <div class="filterbar" id="filters"></div>
+  <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:11px;color:#5b6b7f;white-space:nowrap">状態:</span><div class="filterbar" id="stfilters" style="margin-bottom:0"></div></div>
+  <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><span style="font-size:11px;color:#5b6b7f;white-space:nowrap">種類:</span><div class="filterbar" id="filters" style="margin-bottom:0"></div></div>
   <div style="overflow-x:auto"><table id="tasks">
     <thead><tr><th>状態</th><th>カテゴリ</th><th>タスク</th><th>フェーズ</th></tr></thead>
     <tbody></tbody>
@@ -213,7 +226,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-27 03:48",
+  updated: "2026-12-27 04:20",
   startDate: "2026-12-17",
 
   phases: [
@@ -473,20 +486,91 @@ const $ = s => document.querySelector(s);
 
 document.getElementById("upd").textContent = "最終更新: " + DATA.updated + " JST";
 
-/* summary */
+/* summary — インタラクティブカード: hoverで内訳ツールチップ・clickで一覧を状態絞込 */
 (function(){
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const strip = s => String(s).replace(/<[^>]+>/g,"");
+  const short = (s,n) => { s = strip(s); return s.length>n ? s.slice(0,n)+"…" : s; };
+  const parseUpd = () => new Date(DATA.updated.replace(" ","T")+":00+09:00");
+  const daysWait = t => {
+    const d0 = new Date(String(t.created||DATA.startDate).slice(0,10)+"T00:00:00+09:00");
+    return Math.max(0, Math.round((parseUpd()-d0)/86400000));
+  };
   const t = DATA.tasks.filter(x=>x.status!=="out");
   const done = t.filter(x=>x.status==="done").length;
   const total = t.length;
-  const wait = t.filter(x=>x.status==="waiting").length;
-  const blk = t.filter(x=>x.status==="blocked").length;
   const pct = Math.round(done/total*100);
-  $("#summary").innerHTML = [
-    [done+"/"+total, "完了タスク("+pct+"%)"],
-    [t.filter(x=>x.status==="doing").length, "進行中"],
-    [wait, "回答待ち(父親/ユーザ)"],
-    [blk, "ブロック(環境依存)"]
-  ].map(([n,l])=>`<div class="sum"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join("");
+  const bySt = st => t.filter(x=>x.status===st);
+  const latestDone = t.filter(x=>x.status==="done"&&x.done).sort((a,b)=>String(b.done).localeCompare(String(a.done)))[0];
+  const cards = [
+    {st:"done",    n:done+"/"+total,           l:"完了タスク("+pct+"%)",   sub: latestDone ? "直近: "+short(latestDone.title,40) : "", color:"#2e9e5b"},
+    {st:"doing",   n:bySt("doing").length,     l:"進行中",                 sub: bySt("doing").map(x=>short(x.title,34)).join("・")||"なし", color:"#2f7fd6"},
+    {st:"waiting", n:bySt("waiting").length,   l:"回答待ち(外部)",         sub: bySt("waiting").map(x=>short(x.title,30)+"("+daysWait(x)+"日)").join("・")||"なし", color:"#e8a13c"},
+    {st:"blocked", n:bySt("blocked").length,   l:"ブロック(環境依存)",     sub: bySt("blocked").map(x=>short(x.title,34)).join("・")||"なし", color:"#e05252"}
+  ];
+  const box = $("#summary");
+  box.innerHTML = cards.map(c=>
+    `<div class="sum" data-st="${c.st}"><div class="num" style="color:${c.color}">${c.n}</div><div class="lbl">${c.l}</div>${c.sub?`<div class="sub">${esc(c.sub)}</div>`:""}<div class="hint">hoverで内訳 / clickで一覧表示</div></div>`).join("");
+
+  /* ツールチップ(ブレイクダウンと同じ.rtip様式) */
+  const tip = document.createElement("div");
+  tip.className = "rtip";
+  document.body.appendChild(tip);
+  const STPLAIN = {
+    done:"完了したタスク", doing:"今まさに作業しているタスク",
+    waiting:"外部(父親・アルフィン等)からの回答・資料を待っている状態",
+    blocked:"参照図面や環境が無くて進められない状態"
+  };
+  const showFor = (el,st)=>{
+    const list = bySt(st);
+    const MAXSHOW = 7;
+    const items = list.slice(0,MAXSHOW).map(t=>{
+      let meta = "";
+      if(st==="waiting") meta = `<div class="tt-meta">${daysWait(t)}日待ち${t.note&&/父親|美好/.test(t.note)?" — 父親側":t.note&&/アルフィン/.test(t.note)?" — アルフィン側":""}</div>`;
+      let note = "";
+      if(t.note && st!=="done") note = `<div class="tt-note">${esc(short(t.note,st==="blocked"?150:120))}</div>`;
+      else if(t.done && st==="done") note = `<div class="tt-note">完了: ${esc(String(t.done))}</div>`;
+      return `<div class="tt-task"><div class="tt-title">${esc(strip(t.title))}</div>${meta}${note}</div>`;
+    }).join("");
+    tip.innerHTML = `<div class="tt-head"><span class="tt-dot" style="background:${cards.find(c=>c.st===st).color}"></span>${STNAME[st]} (${list.length}件)</div>`
+      + `<div style="color:#5b6b7f;font-size:11px;margin-bottom:2px">${STPLAIN[st]||""}</div>`
+      + (items || `<div class="tt-empty">タスクなし</div>`)
+      + (list.length>MAXSHOW ? `<div class="tt-empty" style="margin-top:4px">…他${list.length-MAXSHOW}件(クリックで一覧へ)</div>` : "")
+      + `<div class="tt-empty" style="margin-top:5px;font-size:10px">クリックで下のタスク一覧をこの状態に絞り込みます</div>`;
+    const r = el.getBoundingClientRect();
+    tip.style.display = "block";
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = Math.min(r.left, window.innerWidth - tw - 12); x = Math.max(8, x);
+    let y = r.bottom + 8;
+    if(y + th > window.innerHeight - 8) y = r.top - th - 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  };
+  const hide = ()=>{ tip.style.display="none"; };
+  box.querySelectorAll(".sum").forEach(el=>{
+    el.addEventListener("mouseenter", ()=>showFor(el, el.dataset.st));
+    el.addEventListener("mouseleave", hide);
+    el.addEventListener("click", ()=>{
+      hide();
+      const st = el.dataset.st;
+      const already = el.classList.contains("on");
+      box.querySelectorAll(".sum").forEach(x=>x.classList.remove("on"));
+      window.__setStatusFilter(already ? "すべて" : st);
+      if(!already) el.classList.add("on");
+      document.getElementById("tasks").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  /* 心拍・鮮度ストリップ: 自動開発が生きているか一目で分かる表示 */
+  const upd = parseUpd();
+  const hrs = Math.max(0, Math.round((Date.now()-upd.getTime())/3600000));
+  const rel = hrs<1 ? "1時間未満前" : hrs<24 ? hrs+"時間前" : Math.round(hrs/24)+"日前";
+  const cls = hrs<24 ? "ok" : hrs<72 ? "warn" : "dead";
+  const stTxt = hrs<24 ? "稼働中" : hrs<72 ? "更新遅れ" : "停止疑い";
+  const cyc = DATA.lastCycle ? `最終サイクル: ${DATA.lastCycle} JST` : `最終データ更新: ${DATA.updated} JST`;
+  $("#fresh").innerHTML =
+    `<span><i class="pulse ${cls}"></i><b>自動開発サイクル: ${stTxt}</b>(45分間隔で継続実行)</span>`
+    + `<span>${cyc} — ${rel}</span>`
+    + `<span>更新が止まるとこの行の色が橙→赤に変わります</span>`;
 })();
 
 /* phases: クリックで展開 — 完了/残りタスク・ブロッカー・次のアクションを表示 */
@@ -624,7 +708,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
 
   /* リッチツールチップ */
   const tip = document.createElement("div");
-  tip.id = "bdTip";
+  tip.className = "rtip";
   document.body.appendChild(tip);
   const STPLAIN = {
     done:"完了", doing:"進行中 — 今まさに作業しているタスク", todo:"未着手 — これからやるタスク",
@@ -670,22 +754,44 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   });
 })();
 
-/* tasks table + filters */
+/* tasks table + filters (種類=カテゴリ / 状態=status 2軸絞込、サマリーカードからも連動) */
 (function(){
   const cats = ["すべて", ...new Set(DATA.tasks.map(t=>t.cat))];
-  let cur = "すべて";
+  const sts = ["すべて","doing","todo","waiting","blocked","done","out"];
+  let cur = "すべて", curSt = "すべて";
   const render = ()=>{
-    const rows = DATA.tasks.filter(t=>cur==="すべて"||t.cat===cur)
+    const rows = DATA.tasks.filter(t=>(cur==="すべて"||t.cat===cur)&&(curSt==="すべて"||t.status===curSt))
       .sort((a,b)=>{
         const o={doing:0,blocked:1,waiting:2,todo:3,out:4,done:5};
         return o[a.status]-o[b.status];
       });
-    $("#tasks tbody").innerHTML = rows.map(t=>
+    $("#tasks tbody").innerHTML = rows.length ? rows.map(t=>
       `<tr><td><span class="st ${t.status}">${STNAME[t.status]}</span></td>
        <td class="cat">${t.cat}</td>
        <td>${t.title}${t.note?`<div class="tnote">${t.note}</div>`:""}</td>
-       <td>${t.phase}</td></tr>`).join("");
+       <td>${t.phase}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="color:#5b6b7f;padding:14px">該当タスクなし</td></tr>`;
   };
+  const renderStBar = ()=>{
+    $("#stfilters").innerHTML = sts.map(s=>{
+      const n = s==="すべて"? DATA.tasks.length : DATA.tasks.filter(t=>t.status===s).length;
+      const lbl = s==="すべて" ? "すべて" : STNAME[s];
+      return `<button data-s="${s}" class="${s===curSt?'on':''}">${lbl}(${n})</button>`;
+    }).join("");
+  };
+  window.__setStatusFilter = s=>{
+    curSt = s;
+    renderStBar();
+    render();
+  };
+  $("#stfilters").addEventListener("click", e=>{
+    if(e.target.dataset.s){
+      curSt = e.target.dataset.s;
+      renderStBar();
+      document.querySelectorAll("#summary .sum").forEach(x=>x.classList.toggle("on", curSt!=="すべて"&&x.dataset.st===curSt));
+      render();
+    }
+  });
   $("#filters").innerHTML = cats.map(c=>{
     const n = c==="すべて"? DATA.tasks.length : DATA.tasks.filter(t=>t.cat===c).length;
     return `<button data-c="${c}" class="${c===cur?'on':''}">${c}(${n})</button>`;
@@ -695,6 +801,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
       document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on", b.dataset.c===cur));
       render(); }
   });
+  renderStBar();
   render();
 })();
 
