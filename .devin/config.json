@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(git status)",
+      "Exec(git diff)",
+      "Exec(git log)",
+      "Exec(git add)",
+      "Exec(git commit)",
+      "Exec(git pull)",
+      "Exec(git fetch)",
+      "Exec(git push)"
+    ],
+    "deny": [
+      "Exec(git push --force)",
+      "Exec(git push -f)",
+      "Exec(git reset --hard)",
+      "Exec(git config --global)",
+      "Exec(rm -rf)",
+      "Exec(sudo)"
+    ]
+  }
+}
