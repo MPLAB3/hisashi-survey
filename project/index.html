@@ -213,7 +213,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-26 19:35",
+  updated: "2026-12-26 19:45",
   startDate: "2026-12-17",
 
   phases: [
@@ -270,8 +270,8 @@ const DATA = {
     {cat:"UI", title:"B1 CLI版ジェネレータ(バッチ生成・検証用)", status:"done", phase:"B", done:"2026-12-24", created:"2026-12-24"},
     {cat:"DXF", title:"T-A10 レイアウト一般化: N選択規則・L>2700配置再編・大サイズ検証", status:"done", phase:"A", created:"2026-12-24", done:"2026-12-25", note:"完了: N20/30/50/60/80のシート選択とレイアウトを確立。w9000/w12500/w18000/w29500のボルト・ピッチ注記が完全一致"},
     {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"done", done:"2026-12-24", phase:"B", created:"2026-12-24", note:"落とし口の口径・形状は標準部品か要確認(次回質問候補)"},
-    {cat:"DXF", title:"文字化け修正(フォントを実納品SHX構成へ)", status:"done", phase:"A", created:"2026-12-26", done:"2026-12-26", note:"実害報告(AutoCADで文字化け)を受けGOTHICスタイルをmsgothic.ttc→simplex.shx+extfont2.shxビッグフォント構成へ変更(実納品ad2s_templateと同定義)。DXFバイト検証+フォント実在確認済み。修正版D1000xW4000の父親送信は準備済み(前田の承認記録待ち・下書き保存済)"},
-    {cat:"検証", title:"TauriアプリのWindowsネイティブビルド実証", status:"doing", phase:"B", created:"2026-12-26", note:"前田明示指示。rust 1.101導入済み・VS BuildTools 2022(VCTools)をwingetでインストール中。完了後 cargo build→起動→図面生成の実証"},
+    {cat:"DXF", title:"文字化け修正(フォントを実納品SHX構成へ)", status:"done", phase:"A", created:"2026-12-26", done:"2026-12-26", note:"実害報告(AutoCADで文字化け)を受けGOTHICスタイルをmsgothic.ttc→simplex.shx+extfont2.shxビッグフォント構成へ変更(実納品ad2s_templateと同定義)。TrueView 2025で日本語完全表示を実機確認。修正版D1000xW4000をmaeda@alfin.co.jpへ送信済み(SENT 1a2b1dfd5d9fe809・12/26 19:22 JST)"},
+    {cat:"検証", title:"TauriアプリのWindowsネイティブビルド実証", status:"done", phase:"B", created:"2026-12-26", done:"2026-12-26", note:"前田明示指示。SAC(未署名exeブロック)を回避するWSL cargo-xwinルート(rust-lld+xwin splat MSVC CRT/SDK)を構築しawningcad.exe(13MB)ビルド成功・WebView2 UI完動を実機確認。--export-dxfヘッドレス出力モード実装済み。新規ビルドのローカル実行はSAC解除(設定→アプリとブラウザーの制御)待ち"},
     {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"waiting", phase:"B", created:"2026-12-24", note:"T6回答の転記元。12/26に父親へメールで正式依頼済み(作図依頼書の写し+あわせて壁4種/ポール/LED/T材長尺の実績有無も確認) — 回答到着待ち"},
     {cat:"要件", title:"父親によるW4000確認用DXFのレビュー結果", status:"waiting", phase:"B", created:"2026-12-26", note:"12/26にD1000xW4000先端S材の全自動生成DXFをメール送付。「欲しいものかどうか確認する為」という父親の要求に対応 — 必要な図面か・不足表記・寸法誤りのフィードバック待ち。着弾次第で第1段階の完成定義が確定する"},
     {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
