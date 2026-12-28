@@ -171,6 +171,34 @@
   <div style="margin-top:8px;color:#5b6b7f;font-size:12px">実装可能なものは全て実装済みです。残りは「Rattle実測ビルドの完走可否(進行中)」「M3証明拡大」「父親側の回答待ち(v2レビュー・w29500配分)」「参照実績が物理的に存在しない項目(サポートポール/LED/T材大サイズ)」のみです。</div>
 </div>
 
+<h2>v1(JS) vs v2(Rust) 性能比較 — 実測データ</h2>
+<div class="card" style="font-size:13px;line-height:1.7">
+  <b>測定条件</b>: 同一マシン(WSL2)・同一パラメータ(D1000・先端S材・排水なし)・各5回計測の中央値(12/29実施)。計測はコマンド実行の所要時間全体(起動〜生成〜ファイル書出まで)です。<br><br>
+  <table style="border-collapse:collapse;width:100%;font-size:12.5px">
+    <tr style="background:#f0f4f8"><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">図面サイズ(L)</th><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">v1 (JavaScript)</th><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">v2 (Rust)</th><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">速度比</th><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">出力DXF</th><th style="padding:6px 10px;border:1px solid #dde4ec;text-align:left">出力の一致</th></tr>
+    <tr><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">900mm(最小)</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">2.21秒</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right"><b>0.20秒</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right;color:#1a7f37"><b>約11倍</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">1.13MB</td><td style="padding:6px 10px;border:1px solid #dde4ec">全バイト一致</td></tr>
+    <tr><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">4,000mm</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">2.30秒</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right"><b>0.20秒</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right;color:#1a7f37"><b>約12倍</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">1.32MB</td><td style="padding:6px 10px;border:1px solid #dde4ec">全バイト一致</td></tr>
+    <tr><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">15,000mm(分割)</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">3.16秒</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right"><b>0.42秒</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right;color:#1a7f37"><b>約7.5倍</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">2.52MB</td><td style="padding:6px 10px;border:1px solid #dde4ec">全バイト一致</td></tr>
+    <tr><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">29,500mm(最大)</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">3.29秒</td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right"><b>0.42秒</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right;color:#1a7f37"><b>約8倍</b></td><td style="padding:6px 10px;border:1px solid #dde4ec;text-align:right">2.74MB</td><td style="padding:6px 10px;border:1px solid #dde4ec">全バイト一致</td></tr>
+  </table>
+  <div style="margin-top:10px">
+    <div style="margin:3px 0">L=29500: v1 <span style="display:inline-block;background:#2f7fd6;height:12px;width:329px;vertical-align:middle"></span> 3.29秒</div>
+    <div style="margin:3px 0">　　　　　 v2 <span style="display:inline-block;background:#1a7f37;height:12px;width:42px;vertical-align:middle"></span> 0.42秒</div>
+    <div style="margin:3px 0">L=4000:&nbsp; v1 <span style="display:inline-block;background:#2f7fd6;height:12px;width:230px;vertical-align:middle"></span> 2.30秒</div>
+    <div style="margin:3px 0">　　　　　 v2 <span style="display:inline-block;background:#1a7f37;height:12px;width:20px;vertical-align:middle"></span> 0.20秒</div>
+  </div><br>
+  <b>変わったもの・変わらないもの</b>
+  <table style="border-collapse:collapse;width:100%;font-size:12.5px;margin-top:4px">
+    <tr style="background:#f0f4f8"><th style="padding:5px 10px;border:1px solid #dde4ec;text-align:left;width:160px">項目</th><th style="padding:5px 10px;border:1px solid #dde4ec;text-align:left">変化</th></tr>
+    <tr><td style="padding:5px 10px;border:1px solid #dde4ec">出力される図面</td><td style="padding:5px 10px;border:1px solid #dde4ec"><b>変わらない</b> — 全サイズで1バイト単位まで同一(顧客に見える差はゼロ)</td></tr>
+    <tr><td style="padding:5px 10px;border:1px solid #dde4ec">生成速度</td><td style="padding:5px 10px;border:1px solid #dde4ec"><b>7.5〜12倍高速</b> — 全構成チェック・CI検査・45分ごとの自動開発サイクルがその分速く回る。将来の大量生成(図面工場構想)でコスト差になる</td></tr>
+    <tr><td style="padding:5px 10px;border:1px solid #dde4ec">バグの出にくさ</td><td style="padding:5px 10px;border:1px solid #dde4ec">JSは型の間違いが動かすまで分からない → Rustはビルド時にコンパイラが却下。人間が検査テストで埋めていた領域を言語が肩代わり</td></tr>
+    <tr><td style="padding:5px 10px;border:1px solid #dde4ec">数学的証明との一致</td><td style="padding:5px 10px;border:1px solid #dde4ec">JSの小数誤差由来の『証明は正しいのに実装がずれる』隙間を、整数演算(tmm)で根絶 — 実際にその隙間から2件の実バグが見つかり修復済み</td></tr>
+    <tr><td style="padding:5px 10px;border:1px solid #dde4ec">速さの内訳</td><td style="padding:5px 10px;border:1px solid #dde4ec">v1はNode.jsの起動だけで約0.4秒+部品データ61ファイルの読込が毎回走る。v2は単体バイナリで起動約0.03秒・部品データは実行ファイル内蔵</td></tr>
+  </table>
+  <div style="margin-top:8px;color:#5b6b7f;font-size:12px">正直な評価: お客様が受け取る図面は今日時点で何も変わりません(それが『同じ図面を出す』移植の証明です)。効果はすべて開発・検証の基盤側 — 壊れにくい・速い・数学的証明と実装が一致する土台への乗り換えです。</div>
+</div>
+
 <h2>フェーズ進捗(クリックで各フェーズのタスク内訳が開きます)</h2>
 <div class="card"><div class="phases" id="phases"></div>
 <div class="note">各行をクリックすると「完了したタスク・残っているタスク・止まっている理由・次やること」が展開されます。Phase Eは契約と無関係に開発継続中。</div></div>
@@ -229,7 +257,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 08:10",
+  updated: "2026-12-29 08:25",
   lastCycle: "2026-12-29 07:30",
   startDate: "2026-12-17",
 
