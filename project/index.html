@@ -140,6 +140,7 @@
   .plainbox{background:#f8fafc; border-radius:6px; padding:8px 10px; color:var(--sub); font-size:12px}
   details{margin-top:4px}
   summary{font-size:12px; color:var(--doing); cursor:pointer}
+  li{overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -448,7 +449,7 @@ const DATA = {
       note:"<b>完了(12/28) — M1全9ファイル移植が全てJS厳密一致で検証済み</b>: rules/conventions/dims/scene/composer/dxfwriter/writefile/generate+views×4をproduct_v2/へ移植。検証10器全緑 — rules 34,967/0・scene 962/0・dxf 5/0・resources 61/0・raildim 34,861/0・annotations 5,633,424/0・front 221,597/0・plan 41,852,996/0・composer 15,826,077/0・<b>generate 78/0(v1 CLIとstdout/stderr/終了コード/出力DXFのcp932バイト列が完全一致)</b>。--export-dxf spec経路(Tauri互換EXPORT-FAIL)も実装。発見修正: JS parseInt先頭パース・align欠落undefined保持・overCapキー非含有・Math.round丸め方向差(id72)。clippy警告0。レビュー: docs/review_v2_m1_rules.md追補A-E"},
     {cat:"検証", title:"v2 M2: boltLayout/splitLayoutの全称契約証明(AnTT)", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了(12/29) — 両カーネルの全称(∀L・全入力)契約証明が完備</b>: verify/anttにContracts.antt新設(55定理)+Bolts/Split内証明と合わせ<b>7,406宣言admitted/0 rejected/0 holes</b>。boltグリッド: 位置の厳密単調・全域性(∀i≤nSpans→メンバ)・非全域⇒index越境・全ボルト<rail・本数=n+1・マージン室∈[2996,4985]。splitSpec: fits/anyOver反転・全ジョイント=boltグリッド上・deCoincide回避事後条件・search/tryPair/全バリアント生成器がfitsするpairのみ返す健全性連鎖・staggerFail/overCapフラグ=出力述語そのもの・カバージョイント=正確中心or最左ボルト/レールジョイント隣接±1・ソート済ジョイントのsegments敷き詰め(sum=rail)。Oracle層(1,040 L値でspec≡JS)と合わせ二層化。<b>「JSの分割ルールが満たすべき数学的性質」が網羅的に定理化され、specからの逸脱・構造保証の破れは両方機械検出可能になった</b>。レビュー: docs/review_v2_kernel_proofs.md(20視点・実発見4件対応・収束)"},
-    {cat:"検証", title:"Rattleコンパイラbootstrap実測ビルド(本機15.7GB+swap 39Gi) — 低メモリ手順での完走可否を検証", status:"in_progress", phase:"A", created:"2026-12-29",
+    {cat:"検証", title:"Rattleコンパイラbootstrap実測ビルド(本機15.7GB+swap 39Gi) — 低メモリ手順での完走可否を検証", status:"doing", phase:"A", created:"2026-12-29",
       note:"進行中(12/29 07:42開始): ユーザー指示『実際にどうなるかやってみて』により前回の32GiB不可判定を実測検証。Zenn記録(16GB機4.5h完走)の手順を適用: swap24GiB追加・RUN_UNDERにflockスロットラッパー(4枠・MemAvailable 6GiBゲート)・Stage1並列JOBS=4・nightly-2026-08-15のmuslターゲット補完。Stage 0(cargo)進行中。完走すればStage 5不動点検証(Stage4==Stage5バイト一致)まで実施 — 失敗時は実測メモリピークと停止箇所を記録して判定の証拠とする"},
     {cat:"検証", title:"v2全構成スイープ検証を新設・実施 — Rust移植版が全4,946構成でJS版と全アイテム一致(v1修正の移植漏れ2件を発見・修復)", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了(12/29) — 移植版(v2)の品質を「全部の構成」で保証する検査を新設し、初回実行で潜んでいた実欠陥2件を発見・修復</b>: runbookの予定工程「全スイープをv2に再実行」を実装 — 長さ・出幅・材質・排水の全掃引4,946構成それぞれについて、JS版の図面構成要素(線・円・文字・楕円…全部)とRust版の出力を1件ずつ突合する tests/v2_sweep_parity.js を新設。初回実行で322構成の差分を検出し、原因は2系統: <b>①Rust側のJSON解析ライブラリ(serde_json)が一部の小数を1ulp(最下位ビット1個分)違いで読んでいた</b> — 普段は無害だが、表示桁数丸めの境界上の値だけ出力DXFの文字が1桁変わる(例 2.6056↔2.6057) → ライブラリの高精度モード(arbitrary_precision)を有効化して根絶 ②<b>当日朝にJS版へ入った壁詳細図の配置修正(シート2で罫線を跨がないクランプ)がRust版へ未反映</b>で、壁詳細図が233mm右にずれていた — v1→v2の追従漏れを実害として初捕捉、移植済み。修正後は4,946構成・全アイテム・全警告フラグが厳密一致で完全緑。<b>再発防止</b>: CIテストに「Rust版をビルドして突合する」検査を追加(v1だけに修正が入るとCIが自動で赤くなる)。併せて移植手順書(runbook)の進捗表記の陳腐化を修復。レビュー: docs/review_v2_sweep_parity.md"},
@@ -658,7 +659,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const done = t.filter(x=>x.status==="done").length;
   const total = t.length;
   const pct = Math.round(done/total*100);
-  const bySt = st => t.filter(x=>x.status===st);
+  const bySt = st => t.filter(x=>{const n = x.status==="in_progress" ? "doing" : x.status; return n===st;});
   const latestDone = t.filter(x=>x.status==="done"&&x.done).sort((a,b)=>String(b.done).localeCompare(String(a.done)))[0];
   const cards = [
     {st:"done",    n:done+"/"+total,           l:"完了タスク("+pct+"%)",   sub: latestDone ? "直近: "+short(latestDone.title,40) : "", color:"#2e9e5b"},
