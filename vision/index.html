@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自動開発工場構想 — AIがソフトウェアを作る会社の設計図</title>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#4a5568; --accent:#2b6cb0; --accent2:#c05621;
+    --bg:#f7f8fa; --card:#ffffff; --line:#e2e8f0; --good:#276749; --warn:#b7791f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.85; font-size:16px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 18px 80px;}
+  header{
+    background:linear-gradient(135deg,#1a2332 0%,#2b4a6f 100%);
+    color:#fff; padding:56px 18px 48px; text-align:center;
+  }
+  header h1{font-size:1.75rem; line-height:1.5; font-weight:700; letter-spacing:.02em;}
+  header p{margin-top:14px; color:#c8d6e8; font-size:.95rem;}
+  .badge{display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:3px 14px; font-size:.78rem; margin-bottom:16px; letter-spacing:.05em;}
+  nav.toc{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:20px 24px; margin:28px 0 8px;
+  }
+  nav.toc h2{font-size:.95rem; color:var(--sub); margin-bottom:10px; letter-spacing:.05em;}
+  nav.toc ol{padding-left:20px;}
+  nav.toc li{margin:4px 0; font-size:.92rem;}
+  nav.toc a{color:var(--accent); text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  section.chapter{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:30px 26px; margin-top:26px;
+  }
+  section.chapter h2{
+    font-size:1.3rem; line-height:1.55; margin-bottom:6px;
+    padding-bottom:12px; border-bottom:3px solid var(--accent);
+  }
+  section.chapter h2 .num{
+    display:inline-block; background:var(--accent); color:#fff; border-radius:8px;
+    width:34px; height:34px; line-height:34px; text-align:center; font-size:1rem;
+    margin-right:10px; vertical-align:middle;
+  }
+  section.chapter h3{font-size:1.05rem; margin:26px 0 8px; color:var(--accent);}
+  section.chapter p{margin:12px 0;}
+  section.chapter ul, section.chapter ol{margin:10px 0 10px 24px;}
+  section.chapter li{margin:6px 0;}
+  .lead{font-size:1.05rem; color:var(--ink); background:#edf2f9; border-left:4px solid var(--accent);
+    padding:14px 18px; border-radius:0 8px 8px 0; margin:16px 0;}
+  .point{
+    background:#fffbeb; border:1px solid #f6e05e; border-radius:10px;
+    padding:14px 18px; margin:16px 0;
+  }
+  .point strong{color:var(--warn);}
+  .honest{
+    background:#fff5f5; border:1px solid #feb2b2; border-radius:10px;
+    padding:14px 18px; margin:16px 0;
+  }
+  .honest strong{color:#c53030;}
+  figure{margin:22px 0; text-align:center;}
+  figure svg{max-width:100%; height:auto;}
+  figcaption{font-size:.82rem; color:var(--sub); margin-top:8px;}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:.92rem;}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top;}
+  td:first-child, th:first-child{word-break:keep-all; min-width:5.5em;}
+  th{background:#edf2f9; font-weight:600;}
+  tr:nth-child(even) td{background:#fafbfc;}
+  .glossary dt{font-weight:700; margin-top:14px; color:var(--accent);}
+  .glossary dd{margin:4px 0 0 0; padding-left:8px; border-left:3px solid var(--line); padding-left:14px;}
+  footer{
+    text-align:center; color:var(--sub); font-size:.8rem; margin-top:40px; padding-top:20px;
+    border-top:1px solid var(--line);
+  }
+  .imgweb{max-width:100%; border:1px solid var(--line); border-radius:8px; background:#fff;}
+  @media (max-width:600px){
+    header h1{font-size:1.35rem;}
+    section.chapter{padding:22px 16px;}
+    body{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">Oceanos 内部構想資料 — 関係者限定共有</div>
+  <h1>自動開発工場構想<br>AIがソフトウェアを作る会社の設計図</h1>
+  <p>要件を入れたら、数日でソフトウェアが出てくる仕組みをどう作るか。<br>
+  実際の開発現場で検証した結果をもとに、誰にでも分かる言葉でまとめた構想書です。</p>
+  <p style="margin-top:10px; font-size:.8rem;">2026年12月版 — 前田・Devin(開発AI)の壁打ち議論を集約</p>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ch1">この構想を一言でいうと</a></li>
+    <li><a href="#ch2">なぜ本気なのか — すでに起きた実績</a></li>
+    <li><a href="#ch3">自動開発工場の5つのパーツ</a></li>
+    <li><a href="#ch4">要件の聞き出しも自動化する</a></li>
+    <li><a href="#ch5">出来上がった物を直し続けるループ</a></li>
+    <li><a href="#ch6">品質は人間ではなく機械に守らせる</a></li>
+    <li><a href="#ch7">忘れない組織 — 経験を貯金する仕組み</a></li>
+    <li><a href="#ch8">原価の話 — 何にお金がかかるのか</a></li>
+    <li><a href="#ch9">人の役割 — 誰を採用し、何をしてもらうか</a></li>
+    <li><a href="#ch10">80対20の法則と「最後の詰め」の自動化</a></li>
+    <li><a href="#ch11">ロードマップ — 2027年・2028年に向けて</a></li>
+    <li><a href="#ch12">用語集(分からない言葉はここへ)</a></li>
+  </ol>
+</nav>
+
+<!-- ========== 第1章 ========== -->
+<section class="chapter" id="ch1">
+  <h2><span class="num">1</span>この構想を一言でいうと</h2>
+  <div class="lead">
+    お客さんが「こういうソフトがほしい」と窓口に入れたら、<br>
+    AIの作業員たちがパソコンの中で何日もかけずに作り上げ、<br>
+    機械の検査を通ったものだけが出荷される。<br>
+    —— <strong>ソフトウェアの自動化工場</strong>を作ろう、という構想です。
+  </div>
+  <p>いまソフトウェアの開発は、人間のエンジニアが何ヶ月もかけて手作業で行うのが普通です。だから高い。3ヶ月で数百万円、というのが相場です。この構想は、その開発の大部分をAIにやらせることで、<strong>同じものを数日で、桁違いに安い原価で</strong>作れるようにしようというものです。</p>
+  <p>ポイントは「AIに任せっぱなし」ではないことです。工場に例えるなら、機械が作るのはあくまで製品で、<strong>レシピ(作り方の指示書)と検査(品質チェック)は会社の財産として人間が管理する</strong>。この2つさえ押さえておけば、機械がいくら進化しても、むしろ進化するほど得をする構造になります。</p>
+</section>
+
+<!-- ========== 第2章 ========== -->
+<section class="chapter" id="ch2">
+  <h2><span class="num">2</span>なぜ本気なのか — すでに起きた実績</h2>
+  <p>これは絵空事ではありません。2026年の年末に、私たち自身が以下を実際にやってしまいました。</p>
+  <table>
+    <tr><th>実績</th><th>内容</th><th>意味すること</th></tr>
+    <tr>
+      <td><strong>実績A</strong><br>図面自動生成ソフト</td>
+      <td>専門的なCAD図面(設計図)を自動で描くソフト。人間なら習熟に年単位かかる仕事の自動化。<strong>動くものが3日で完成</strong>し、その後1週間で実際の取引先への提出品質に到達。</td>
+      <td>「3ヶ月かかる開発が数日で終わる」は仮説ではなく観測事実になった。</td>
+    </tr>
+    <tr>
+      <td><strong>実績B</strong><br>大手メーカー向け開発</td>
+      <td>3ヶ月の契約で受けた開発案件が、2人+AIで<strong>2週間で8割完成</strong>。</td>
+      <td>受託開発の時間が1桁圧縮できることが、実際の契約案件で確認できた。</td>
+    </tr>
+    <tr>
+      <td><strong>実績C</strong><br>無人での連続開発</td>
+      <td>Windowsパソコン1台の中で、AIが45分ごとに自動で目覚め、指示された仕事を自分で判断しながら進め、問題が起きれば自分で直し、結果を報告する仕組みが実際に回っている。</td>
+      <td>「人が見ていなくても開発が進む」仕組みが、想像ではなく稼働中の現実として存在する。</td>
+    </tr>
+  </table>
+  <div class="point">
+    <strong>正直な注意点も記録してあります。</strong>「3日で完成」は魔法ではなく、裏では人間が方向を決め、AIが大量に失敗し、機械の検査がその失敗をはじく、というサイクルが高速で回っていた結果です。この構想書は、美しい話だけでなく<strong>実際に起きた失敗とその対策まで含めて</strong>書いています。
+  </div>
+</section>
+
+<!-- ========== 第3章 ========== -->
+<section class="chapter" id="ch3">
+  <h2><span class="num">3</span>自動開発工場の5つのパーツ</h2>
+  <p>構想の全体像です。工場に例えると、以下の5つのパーツでできています。</p>
+
+  <figure>
+  <svg viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自動開発工場の5つのパーツ">
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#2b6cb0"/>
+      </marker>
+    </defs>
+    <!-- part1 玄関 -->
+    <rect x="20" y="40" width="150" height="110" rx="10" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="95" y="70" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2332">① 玄関</text>
+    <text x="95" y="92" text-anchor="middle" font-size="11" fill="#4a5568">お客さんの受付</text>
+    <text x="95" y="108" text-anchor="middle" font-size="11" fill="#4a5568">「何を作りたいか」を</text>
+    <text x="95" y="124" text-anchor="middle" font-size="11" fill="#4a5568">質問形式で聞き出す</text>
+    <!-- arrow -->
+    <line x1="170" y1="95" x2="205" y2="95" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- part4 spec (center top) -->
+    <rect x="210" y="20" width="180" height="70" rx="10" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+    <text x="300" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2332">④ レシピ倉庫(最重要)</text>
+    <text x="300" y="68" text-anchor="middle" font-size="11" fill="#4a5568">業種ごとの作り方・検査基準の蓄積</text>
+    <!-- part2 engine -->
+    <rect x="210" y="110" width="180" height="90" rx="10" fill="#f0fff4" stroke="#276749" stroke-width="2"/>
+    <text x="300" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2332">② AIエンジン</text>
+    <text x="300" y="160" text-anchor="middle" font-size="11" fill="#4a5568">実際にコードを書く頭脳</text>
+    <text x="300" y="176" text-anchor="middle" font-size="11" fill="#4a5568">車のエンジン同様に交換可能</text>
+    <!-- part3 PCs -->
+    <rect x="430" y="110" width="180" height="90" rx="10" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="520" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2332">③ 作業員パソコン群</text>
+    <text x="520" y="160" text-anchor="middle" font-size="11" fill="#4a5568">パソコン1台=作業員1人</text>
+    <text x="520" y="176" text-anchor="middle" font-size="11" fill="#4a5568">増員=パソコンを買うだけ</text>
+    <line x1="390" y1="155" x2="425" y2="155" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- engine uses spec -->
+    <line x1="300" y1="90" x2="300" y2="106" stroke="#b7791f" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- part5 quality -->
+    <rect x="650" y="110" width="135" height="90" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+    <text x="717" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a2332">⑤ 3段の検査場</text>
+    <text x="717" y="160" text-anchor="middle" font-size="11" fill="#4a5568">合格品だけが出荷</text>
+    <text x="717" y="176" text-anchor="middle" font-size="11" fill="#4a5568">(第6章で詳しく)</text>
+    <line x1="610" y1="155" x2="645" y2="155" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- output -->
+    <rect x="640" y="240" width="150" height="60" rx="10" fill="#2b6cb0"/>
+    <text x="715" y="265" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">お客さんへ納品</text>
+    <text x="715" y="285" text-anchor="middle" font-size="11" fill="#c8d6e8">+ フィードバックを回収</text>
+    <line x1="717" y1="200" x2="717" y2="235" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- feedback loop -->
+    <path d="M 640 270 C 400 340, 200 300, 95 155" fill="none" stroke="#c05621" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arr)"/>
+    <text x="360" y="330" text-anchor="middle" font-size="12" fill="#c05621" font-weight="bold">お客さんの「ここが違う」が玄関に戻り、次の修正材料になる</text>
+    <!-- bottom explanation -->
+    <rect x="20" y="370" width="765" height="85" rx="10" fill="#f7f8fa" stroke="#e2e8f0"/>
+    <text x="40" y="398" font-size="12.5" fill="#1a2332" font-weight="bold">流れ: 玄関で注文を聞く → レシピ倉庫を見ながらAIエンジンが作り方を決める → 作業員パソコンが実際に作る</text>
+    <text x="40" y="420" font-size="12.5" fill="#1a2332">→ 検査場で品質を確認 → 納品。お客さんの指摘は次の仕事とレシピの改善に回収される</text>
+    <text x="40" y="442" font-size="12.5" fill="#c05621" font-weight="bold">人間が関わるのは: 最初の挨拶・最終の合格判・イレギュラー対応だけ</text>
+  </svg>
+  <figcaption>図1: 自動開発工場の全体像 — 5つのパーツと仕事の流れ</figcaption>
+  </figure>
+
+  <h3>それぞれのパーツの意味</h3>
+  <table>
+    <tr><th>パーツ</th><th>役割</th><th>誰のものか</th></tr>
+    <tr><td><strong>① 玄関</strong></td><td>お客さんの「作りたい」を聞き出す受付。メールやスマホの簡単なフォームで質問に答えてもらう(第4章)。</td><td><strong>自社のもの</strong> — ここが商品の顔</td></tr>
+    <tr><td><strong>② AIエンジン</strong></td><td>実際にコードを書く頭脳部分。Devinなど外部のAIサービスを使う。</td><td><strong>借り物</strong> — 車のエンジンのように、良いものが出たら乗せ換える</td></tr>
+    <tr><td><strong>③ 作業員パソコン群</strong></td><td>エンジンを積んで実際に動くパソコンたち。自社の机の上に置いてある。</td><td><strong>自社のもの</strong> — 台数がそのまま働き手の数</td></tr>
+    <tr><td><strong>④ レシピ倉庫</strong></td><td>「この業種ならこう作る」「ここを検査すれば品質が分かる」という知識の蓄積。</td><td><strong>自社の最大の財産</strong> — 競合が一番真似できない部分</td></tr>
+    <tr><td><strong>⑤ 検査場</strong></td><td>出来上がったものを機械が検査する場所(第6章)。</td><td><strong>自社のもの</strong> — 品質への責任の本体</td></tr>
+  </table>
+
+  <div class="point">
+    <strong>なぜ「自社のパソコン」で動かすのが強みなのか。</strong>世の中のAIサービスの多くは「遠くのデータセンター」で動きますが、私たちはあえて自社のパソコンで動かします。理由は3つ。(1)お客さんの図面や仕様書などの秘密が外に出にくい (2)そのパソコンに入っている専門ソフト(CADソフトなど・ライセンスが1台ごとの物も多い)をそのまま使える (3)仕事が増えたらパソコンを買い足すだけで増員できる。しかも実は、この1週間で私たちが苦労しながら自社のWindowsパソコンに作ってきた監視・自動復旧の仕組み(第7章)は、<strong>まさにこの商品の心臓部分の先行開発だった</strong>と位置づけられます。
+  </div>
+</section>
+
+<!-- ========== 第4章 ========== -->
+<section class="chapter" id="ch4">
+  <h2><span class="num">4</span>要件の聞き出しも自動化する</h2>
+  <p>開発で一番時間がかかるのは、実はコードを書くことではありません。<strong>「お客さんが本当は何を作りたいのか」を確定させること</strong>です。お客さん自身も、自分の仕事の暗黙のルールを全部は言葉にできません。</p>
+  <p>そこで、この聞き出し作業そのものをAIにやらせます。</p>
+  <ul>
+    <li><strong>AIが質問を自動で考えて</strong>、メールやスマホのフォームでお客さんに送る</li>
+    <li>お客さんは空いた時間に<strong>「はい/いいえ/選択肢」をポチポチ押すだけ</strong>(コメントも書ける)</li>
+    <li>返事が遅ければ<strong>自動でリマインド</strong>(催促メール)が飛ぶ</li>
+    <li>集まった回答は自動で「仕様書」に整理されていく</li>
+  </ul>
+
+  <div class="point">
+    <strong>なぜアプリではなくメール+Webフォームなのか。</strong>実際に家族経営の会社の年配の担当者(60代)で試したところ、メールとLINEだけで全部のやり取りが完結しました。アプリをわざわざ入れてもらうのは、それだけで挫折の原因になります。<strong>リンクを開くだけ・ログイン不要</strong>が正解です。また質問は一度に3つまで。長い質問リストは返事が返ってこなくなることが実測で分かっています。
+  </div>
+
+  <p>ただし質問票だけでは不十分です。人間は「質問に答える」より「<strong>目の前の間違っている物を直す</strong>」ほうがずっと得意だからです。これが次の章の話です。</p>
+</section>
+
+<!-- ========== 第5章 ========== -->
+<section class="chapter" id="ch5">
+  <h2><span class="num">5</span>出来上がった物を直し続けるループ</h2>
+  <div class="lead">
+    一番情報が集まるのは、質問した時ではなく、<br>
+    <strong>雑でもいいから実物を作って見せた時</strong>でした。
+  </div>
+  <p>図面の自動生成で実際に起きたことです。質問紙への回答は鈍かったのに、出来上がった図面を送った途端に「文字が化けてる」「数字が線に重なって見づらい」と具体的な指摘がどんどん返ってきました。人間は白紙に答えるのは苦手でも、<strong>間違い探しは得意</strong>なのです。</p>
+
+  <figure>
+  <svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="作って見せて直してもらうループ">
+    <defs>
+      <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#c05621"/>
+      </marker>
+    </defs>
+    <rect x="40" y="70" width="170" height="90" rx="10" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="125" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">1. とりあえず作る</text>
+    <text x="125" y="128" text-anchor="middle" font-size="11" fill="#4a5568">完璧でなくていい</text>
+    <text x="125" y="144" text-anchor="middle" font-size="11" fill="#4a5568">AIが数日で生成</text>
+    <rect x="315" y="70" width="170" height="90" rx="10" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+    <text x="400" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">2. お客さんに見せる</text>
+    <text x="400" y="128" text-anchor="middle" font-size="11" fill="#4a5568">比較しやすい形で提示</text>
+    <text x="400" y="144" text-anchor="middle" font-size="11" fill="#4a5568">手間は最小限に</text>
+    <rect x="590" y="70" width="170" height="90" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+    <text x="675" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">3. 指摘をもらう</text>
+    <text x="675" y="128" text-anchor="middle" font-size="11" fill="#4a5568">「ここが違う」は</text>
+    <text x="675" y="144" text-anchor="middle" font-size="11" fill="#4a5568">最高品質の要件情報</text>
+    <line x1="210" y1="115" x2="308" y2="115" stroke="#c05621" stroke-width="2.5" marker-end="url(#arr2)"/>
+    <line x1="485" y1="115" x2="583" y2="115" stroke="#c05621" stroke-width="2.5" marker-end="url(#arr2)"/>
+    <path d="M 675 160 C 675 215, 125 215, 125 165" fill="none" stroke="#c05621" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arr2)"/>
+    <text x="400" y="228" text-anchor="middle" font-size="12" fill="#c05621" font-weight="bold">指摘を反映してまた作る — このループが数回回れば、言語化できなかった要件まで形になる</text>
+  </svg>
+  <figcaption>図2: 生成→反応ループ — 「作って見せて、直してもらう」の繰り返し</figcaption>
+  </figure>
+
+  <p>このループの重要な特徴は、<strong>直す側のコストがほぼゼロ</strong>だということです。人間のエンジニアが直せば高い人件費がかかりますが、AIが直す分にはエンジン代以外ほぼかかりません。そしてジャッジするのはお客さん——自分の製品だから本気でチェックしてくれます。つまりこのループの人件費は、弊社側ではほぼ発生しない構造です。</p>
+
+  <div class="honest">
+    <strong>正直な注意点:</strong> お客さんの気力は無限ではありません。何度も直しを出せば「自分たちが仕事を押し付けられている」と感じて信頼を失います。だから大事なのは<strong>1回目に見せる物の質をできるだけ上げておくこと</strong>と、1回の確認の手間を最小にすること。そのために必要なのが、次に説明する「検査の機械化」と「経験の蓄積」です。
+  </div>
+</section>
+
+<!-- ========== 第6章 ========== -->
+<section class="chapter" id="ch6">
+  <h2><span class="num">6</span>品質は人間ではなく機械に守らせる</h2>
+  <p>2人の会社が年間100件もの仕事を引き受けるとき、最大の問題は「品質に責任が持てるか」です。人間の目では全件をチェックしきれません。そこで品質管理を3つの層に分けます。</p>
+
+  <table>
+    <tr><th>層</th><th>方法</th><th>守れるもの</th><th>例</th></tr>
+    <tr>
+      <td><strong>1段目</strong><br>数学的な証明</td>
+      <td>計算が正しいことを数学の力で証明する。証明できなければ作れない仕組み(Rattleという新技術を検証中)。</td>
+      <td>数値計算の部分 — ボルトの間隔や寸法の配分など</td>
+      <td>「間隔の合計は必ず全長と一致する」ことを数学的に保証</td>
+    </tr>
+    <tr>
+      <td><strong>2段目</strong><br>機械の自動検査</td>
+      <td>「正解」との比較や、ルール違反の自動スキャン。</td>
+      <td>見た目や仕様との一致 — 過去の正解データと違ったら不合格、文字が線に重なっていたら不合格など</td>
+      <td>図面の重なり検査・過去の正解との突合(実際に稼働中)</td>
+    </tr>
+    <tr>
+      <td><strong>3段目</strong><br>契約と人間の目</td>
+      <td>機械では判断できない部分は、人間の確認と契約で整理する。</td>
+      <td>使い勝手・実機での動作・予期しない事態</td>
+      <td>最終の合格判は人間が押す。ロボットの現地テストなど</td>
+    </tr>
+  </table>
+
+  <div class="point">
+    <strong>なぜこれがお客さんへの売りになるのか。</strong>世の中のAI開発サービスは「AIなら何でもできます」と過大な宣伝をしがちです。私たちは逆に、「この部分は機械が保証します、この部分は人間が見ます」と<strong>正直に線引きを見せる</strong>。一見弱く見えますが、長い目で見るとこの誠実さこそが信頼を生み、競合との違いになります。
+  </div>
+
+  <p>また、お客さんがジャッジするのは主に「見える部分」(画面・図面・動くかどうか)です。セキュリティや内部の作り込みなど<strong>見えない部分はお客さんも判断できない</strong>ので、そこは必ず機械検査が担う——この棲み分けが3層構造の意味です。</p>
+</section>
+
+<!-- ========== 第7章 ========== -->
+<section class="chapter" id="ch7">
+  <h2><span class="num">7</span>忘れない組織 — 経験を貯金する仕組み</h2>
+  <p>この1週間の開発で分かった重大な問題があります。AIの作業員は「使い捨て」なので、<strong>せっかく覚えた解決策を、仕事が終わると全部忘れてしまう</strong>のです。同じ問題を何度も調べ直す。これでは経験が貯まりません。</p>
+  <p>そこで、経験を3つの層で貯金する仕組みを作りました。</p>
+
+  <figure>
+  <svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="経験の貯金3層構造">
+    <defs>
+      <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#276749"/>
+      </marker>
+    </defs>
+    <rect x="30" y="60" width="220" height="120" rx="10" fill="#f7f8fa" stroke="#4a5568" stroke-width="2"/>
+    <text x="140" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">層1: 化石(全記録)</text>
+    <text x="140" y="115" text-anchor="middle" font-size="11" fill="#4a5568">全セッションの作業記録を</text>
+    <text x="140" y="131" text-anchor="middle" font-size="11" fill="#4a5568">そのまま保管。読むのは</text>
+    <text x="140" y="147" text-anchor="middle" font-size="11" fill="#4a5568">「あの時どう解いたっけ」の時だけ</text>
+    <line x1="250" y1="120" x2="288" y2="120" stroke="#276749" stroke-width="2.5" marker-end="url(#arr3)"/>
+    <rect x="292" y="60" width="220" height="120" rx="10" fill="#fffbeb" stroke="#b7791f" stroke-width="2"/>
+    <text x="402" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">層2: 結晶(教訓)</text>
+    <text x="402" y="115" text-anchor="middle" font-size="11" fill="#4a5568">「こういう状況ではこうしろ」の</text>
+    <text x="402" y="131" text-anchor="middle" font-size="11" fill="#4a5568">抽象化された教訓。仕事終わりに</text>
+    <text x="402" y="147" text-anchor="middle" font-size="11" fill="#4a5568">1件書くことが全作業員の義務</text>
+    <line x1="512" y1="120" x2="550" y2="120" stroke="#276749" stroke-width="2.5" marker-end="url(#arr3)"/>
+    <rect x="554" y="60" width="220" height="120" rx="10" fill="#f0fff4" stroke="#276749" stroke-width="2"/>
+    <text x="664" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2332">層3: 教科書(商品)</text>
+    <text x="664" y="115" text-anchor="middle" font-size="11" fill="#4a5568">業種別の失敗パターン集・</text>
+    <text x="664" y="131" text-anchor="middle" font-size="11" fill="#4a5568">正解データ集。新しい案件や</text>
+    <text x="664" y="147" text-anchor="middle" font-size="11" fill="#4a5568">将来のサービスにそのまま使う</text>
+    <text x="400" y="225" text-anchor="middle" font-size="12.5" fill="#1a2332" font-weight="bold">生の記録(鉱石) → 教訓に精錬(金属) → 教科書に編纂(製品) — 貯めるのはデータではなく「結晶」</text>
+  </svg>
+  <figcaption>図3: 経験の貯金 — 3層の記憶アーキテクチャ</figcaption>
+  </figure>
+
+  <p>この仕組みの要点は2つです。1つ目は「<strong>ただ記録するだけでは価値にならない</strong>」ということ。生の作業記録はノイズだらけの鉱石であって、価値があるのは「症状→原因→直し方」に精錬された結晶です。だからAIの作業員には「仕事の終わりに教訓を1件書け」という義務を課しています(書かないと自然には貯まらないことが分かったため)。</p>
+  <p>2つ目は「<strong>この蓄積こそが将来の商品の中身</strong>」だということ。2027年・2028年にサービスとして外に売るとき、差別化になるのはAIそのものではなく、業種ごとに積み上げたこの「正解と失敗の教科書」です。エンジンは誰でも借りられますが、この教科書は我々にしかありません。</p>
+</section>
+
+<!-- ========== 第8章 ========== -->
+<section class="chapter" id="ch8">
+  <h2><span class="num">8</span>原価の話 — 何にお金がかかるのか</h2>
+  <p>構想の商業的な核心です。開発にかかるお金を分解すると、こうなります。</p>
+
+  <table>
+    <tr><th>費用項目</th><th>従来の開発</th><th>この構想</th><th>理由</th></tr>
+    <tr>
+      <td>人間のエンジニアの人件費</td>
+      <td><strong>数百万円/案件</strong>(原価の本体)</td>
+      <td><strong>ほぼ不要</strong>(監督と例外処理のみ)</td>
+      <td>コードを書くのはAI。人間は方向決めと最終確認だけ</td>
+    </tr>
+    <tr>
+      <td>AIエンジンの利用料</td>
+      <td>—</td>
+      <td><strong>ほぼゼロ〜少額</strong></td>
+      <td>AI提供会社が自社製モデルを無料枠で提供しており、実際に今回の開発もその枠内で完成した。仮に有料になっても案件あたり数百ドル=売上の1%程度</td>
+    </tr>
+    <tr>
+      <td>パソコン代</td>
+      <td>—</td>
+      <td><strong>数万円/台</strong>(増員するときだけ)</td>
+      <td>作業員1人分=パソコン1台。人を雇うより桁違いに安い</td>
+    </tr>
+    <tr>
+      <td>営業・顧客対応の人件費</td>
+      <td>必要</td>
+      <td><strong>必要(ここが主な人件費)</strong></td>
+      <td>お客さんとの信頼関係・要件の最終確認は人間の仕事</td>
+    </tr>
+  </table>
+
+  <div class="point">
+    <strong>つまりどういうことか。</strong>原価の本体だった「書く人の人件費」が消え、残るのは「お客さんと話す人の人件費」だけになります。売上が同じなら粗利は桁違いに上がる。そして価格を下げて勝負することもできる —— <strong>「業界の半額でも粗利6割」という価格破壊を、競合ではなく自分たちから仕掛けられる</strong>のがこの構造の本当の強さです。
+  </div>
+
+  <div class="honest">
+    <strong>正直な注意点:</strong> 「無料のAI」は今の料金体系の話であり、将来値上げされる可能性はあります。ただし対策は2つ済み。(1)エンジンは交換可能な設計なので、別の安いAIに乗せ換えられる (2)仮に値上がりしても、高単価の受託案件の売上に比べれば誤差の範囲です。本当の原価は「AIが迷走して無駄に働く時間」——これを減らすには、レシピ倉庫(第3章)の充実が効きます。正解を教えられた作業員は迷わないからです。
+  </div>
+</section>
+
+<!-- ========== 第9章 ========== -->
+<section class="chapter" id="ch9">
+  <h2><span class="num">9</span>人の役割 — 誰を採用し、何をしてもらうか</h2>
+  <p>AIが書く時代に、人間の仕事はどうなるか。この構想では、人間の役割は4つだけ残ります。</p>
+
+  <table>
+    <tr><th>役割</th><th>内容</th><th>求められる人</th></tr>
+    <tr>
+      <td><strong>技術営業</strong></td>
+      <td>お客さんと会い、困りごとを聞き、信頼を作る。最終的な「これで合格」という判を押す。</td>
+      <td>対人能力が高く、技術の分かる人(創業メンバーの主任務)</td>
+    </tr>
+    <tr>
+      <td><strong>レシピの管理人</strong></td>
+      <td>業種ごとの「正しい作り方・検査方法」の蓄積を整え、品質を守る。</td>
+      <td>深い技術経験を持つ人(創業メンバーの経験がここに生きる)</td>
+    </tr>
+    <tr>
+      <td><strong>オペレーター</strong></td>
+      <td>複数の開発案件がAIで回っている状況を監視画面で見守り、機械の検査結果に従って進め、イレギュラーだけを上に報告する。</td>
+      <td><strong>エンジニアである必要はない。</strong>理系の素養があれば、仕組み次第で務まる — 採用の裾野が広いのがこの構想の強み</td>
+    </tr>
+    <tr>
+      <td><strong>カスタマーサクセス</strong>(将来)</td>
+      <td>固定費で基盤を使ってもらう顧客が、ちゃんと使いこなせるよう支援する。</td>
+      <td>商品化の段階で必要になる新しい職種</td>
+    </tr>
+  </table>
+
+  <div class="point">
+    <strong>オペレーター採用の条件は「仕組みができていること」。</strong>「AIの出力を見て良し悪しを判断できる人」は結局エンジニアと同じ希少さです。だから判断は機械の検査に任せ、人間は「検査の結果と手順書に従って動き、判断不能な時だけ報告する」形に設計します。これなら理工学系の学位レベルの素養で十分に回せる —— 人を増やすことが100件・200件の受注能力に直結する構造です。
+  </div>
+</section>
+
+<!-- ========== 第10章 ========== -->
+<section class="chapter" id="ch10">
+  <h2><span class="num">10</span>80対20の法則と「最後の詰め」の自動化</h2>
+  <p>ソフトウェア開発には昔から「80対20の法則(パレートの法則)」の経験則があります。<strong>全体の8割はすぐできるのに、残り2割の詰め——細かい確認・テスト・バグ取り——に時間の大半が食われる</strong>、というものです。実際に私たちの案件でも「2週間で8割」は本当にできましたが、残り2割が勝負です。</p>
+
+  <figure>
+    <img class="imgweb" src="pareto.png" alt="パレートの法則の模式図 — 原因の20%が結果の80%を生む" loading="lazy">
+    <figcaption>図4: パレートの法則のイメージ(画像: Wikimedia Commons・パブリックドメイン)。開発では「最後の20%の詰め」に工数が集中しがちです</figcaption>
+  </figure>
+
+  <p>この「最後の2割」こそが自動化の価値が問われる場所で、答えは第6章の検査の仕組みにあります。<strong>確認作業を「ルール」として明文化し、AIに守らせ、機械の検査で採点する</strong>。例えば図面なら「文字が線に重なっていないか」「寸法の合計は合っているか」は機械が全部自動で採点できます。こうして「なんとなく不安」だった最後の2割を、「未合格の検査項目リスト」に変えて1つずつ潰していく。不安は消せなくても、リストは潰せる、というわけです。</p>
+
+  <div class="honest">
+    <strong>正直な限界:</strong> すべてが自動化できるわけではありません。特にロボットのような実物が絡む仕事では、実機でのテストは原理的に人間が必要です。だから案件を2種類に分けて考えます。<strong>ソフトだけの案件</strong>(Web・アプリ・図面生成など)は尾まで自動化して高速回転。<strong>実物と結合する案件</strong>(ロボット等)は高単価を維持し、尾は人間が丁寧に持つ。この使い分け自体が事業設計です。
+  </div>
+</section>
+
+<!-- ========== 第11章 ========== -->
+<section class="chapter" id="ch11">
+  <h2><span class="num">11</span>ロードマップ — 2027年・2028年に向けて</h2>
+  <p>AIで開発できること自体は、もう世間に知られています。しかし「実際に運用して回せている会社」はまだほとんどありません。無人で回すには、今回私たちが体験したように、認証・監視・知識の蓄積といった地道な整地が大量に必要だからです。<strong>この運用の成熟度こそが参入障壁</strong>であり、今のうちに実績と資産に変換していく時間帯にいます。</p>
+
+  <table>
+    <tr><th>時期</th><th>やること</th><th>目的</th></tr>
+    <tr>
+      <td><strong>2026年冬〜2027年春</strong></td>
+      <td>今ある案件で実績とレシピ蓄積に集中。基盤を「他人でも回せる商品」に作り替える工事に着手。</td>
+      <td>実績・教科書・運用知識という長持ちする資産を作る</td>
+    </tr>
+    <tr>
+      <td><strong>2027年夏</strong></td>
+      <td>株主・取引先の大企業に開発パートナーとして基盤を使ってもらう実験(固定費+開発費)。パイロットも有償で。</td>
+      <td>大企業での実績という「通行証」を得る。固定費モデルの検証</td>
+    </tr>
+    <tr>
+      <td><strong>2027年秋〜2028年</strong></td>
+      <td>「大企業の社内開発を自動化した実績」を持って商品化。同業種への横展開。案件数を100件規模へ。</td>
+      <td>実績を武器にした拡大。蓄積した教科書が競合との差になる</td>
+    </tr>
+    <tr>
+      <td><strong>2028年以降</strong></td>
+      <td>要件を入れれば数日でソフトが出来上がるオンラインサービスを検討(月額課金)。</td>
+      <td>蓄積が十分に溜まった時点での開放。これは結果であって急がない</td>
+    </tr>
+  </table>
+
+  <div class="point">
+    <strong>この時間帯に変換すべきものの優先順位:</strong> ①レシピ倉庫(永久に残る) ②運用の知識の結晶(永久に残る) ③実績と信頼(永久に残る) ④現金(運転資本)。お金だけ稼いで資産が残らなければ、誰もがAIで開発できる時代が来たときに裸になります。逆に資産さえ残れば、その時代が来ても「一番効率の良い供給者」として勝ち続けられます。
+  </div>
+
+  <div class="honest">
+    <strong>正直な注意点を3つ。</strong>(1)「隠して稼ぐ」ことは柱にしません —— 聞かれれば「独自の自動化基盤を使っています」と正直に言います。隠すことを柱にすると、知られた時に信頼ごと倒れるからです。(2)基盤を外の会社に使ってもらうには、セットアップや管理画面を商品として整える工事が必要で、これは2027年春までに着手しないと間に合いません。(3)大企業案件で生まれたレシピ資産がどちらの会社の所有になるかは、契約で最初に決めておく必要があります(ここを曖昧にすると財産の根幹を失います)。
+  </div>
+</section>
+
+<!-- ========== 第12章 ========== -->
+<section class="chapter" id="ch12">
+  <h2><span class="num">12</span>用語集(分からない言葉はここへ)</h2>
+  <dl class="glossary">
+    <dt>AIエンジン</dt>
+    <dd>コードを書く頭脳の部分のAI。例えるなら車のエンジン。DevinやDeepSeekなど複数の選択肢があり、性能や料金で乗せ換えられるよう「交換可能」に設計するのがこの構想の原則。</dd>
+    <dt>spec(スペック)/ 仕様書</dt>
+    <dd>「何を作るか・どうあるべきか」を書き下した設計図・要件の文章。AIはこれがあるほど正確に作れる。逆にこれが曖昧だと、AIも人間も迷走する。</dd>
+    <dt>レシピ倉庫 / spec資産</dt>
+    <dd>業種ごとに蓄積した「正しい作り方・検査方法」の集合。この構想の中でいちばん大事な会社の財産。エンジンを乗せ換えても残り、競合が一番真似できない部分。</dd>
+    <dt>golden master(ゴールデンマスター)</dt>
+    <dd>「これが正解」と確認済みの過去の成果物データ。新しく作ったものと突き合わせて、違いがあれば不合格にする検査に使う。</dd>
+    <dt>オラクル(テストオラクル)</dt>
+    <dd>「出力が正しいかどうか」を機械が判定するための基準や仕組みのこと。正解データとの比較や、数式による検査など。「オラクルが書ける=自動検査できる」という意味で使う。</dd>
+    <dt>Rattle(ラトル)</dt>
+    <dd>AIが書いたコードが数学的に正しいかを証明するための新しい言語(研究段階)。証明が通らないと完成とみなされないので、計算ミスを根本から防げる可能性がある。ただし未完成の技術なので、使える場所を見極めながら育てている途中。</dd>
+    <dt>要件定義 / 要件抽出</dt>
+    <dd>お客さんの「作りたい」を聞き出して確定させる作業。開発で一番時間がかかる部分であり、この構想ではAIによる質問と「作って見せて直してもらう」ループで自動化する。</dd>
+    <dt>検収(けんしゅう)</dt>
+    <dd>出来上がったものをお客さんが確認して「合格」を出す工程。人が作ってもAIが作っても必要な工程だが、この構想ではループの自動化で弊社側のコストをほぼ消す。</dd>
+    <dt>ACU / トークン / クォータ</dt>
+    <dd>AIサービスの利用量の単位や上限のこと。AIは使った量に応じて料金や制限があるが、提供会社の自社製モデルには無料枠があり、今回の開発はその枠内で完成した。</dd>
+    <dt>fleet(フリート)管理</dt>
+    <dd>作業員パソコンたちを船団のようにまとめて管理すること。「生きてるか」の確認(心拍)、倒れたら起こす(番犬)、やりかけの仕事の回収(サルベージ)からなる。</dd>
+    <dt>使い捨てセッション</dt>
+    <dd>AIの作業員1回分の仕事単位。短い仕事を何度も立ち上げる方式で、AIの無料枠の上限と相性が良い反面、終わると経験を忘れるので「教訓を書き残す義務」を課している。</dd>
+    <dt>灯台顧客(とうだいこきゃく)</dt>
+    <dd>最初に深く付き合って製品を一緒に磨き、その実績が次の顧客への通行証になる重要な最初のお客さん。英語ではライトハウスカスタマー。</dd>
+    <dt>HIL(ヒル) / 実機テスト</dt>
+    <dd>ロボットなどを実際のハードウェアで動かして試す検査。ソフトだけの世界では正しさを完全には確かめられないので、実物が絡む案件では原理的に人間の時間が必要になる部分。</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>この資料はOceanos社内および関係者への共有を目的とした構想書です。内容は検討中のものを含みます。</p>
+  <p>2026年12月 — 前田陵 × Devin(自動開発AI)の壁打ち議論および実開発の検証結果をもとに作成</p>
+</footer>
+
+</div>
+</body>
+</html>
