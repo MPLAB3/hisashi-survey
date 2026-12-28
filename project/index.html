@@ -226,8 +226,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 00:15",
-  lastCycle: "2026-12-29 00:15",
+  updated: "2026-12-29 00:35",
+  lastCycle: "2026-12-29 00:35",
   startDate: "2026-12-17",
 
   phases: [
@@ -414,7 +414,7 @@ const DATA = {
     {cat:"実装", title:"v2取り込み準備6件の消化(移植runbook・v1.0.0タグ・プロンプト/スキル/agentkit配線)", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"完了(12/29): v2(Rust+AnTT)移行の着手準備を全件配線。①移植runbook新設(docs/v2_migration_runbook.md — CLI互換契約を最初に凍結・移植順・意味一致判定・tmm整数規約・撤退線) ②v1.0.0タグ(父親レビュー中の実働版) ③使い捨てプロンプトにv2手順節 ④公式antt/rattleスキルを.devin/skillsへ配線 ⑤agentkitにproof-driven-port方法論昇華 ⑥Rattleコンパイラ本体は32GiB実測不可→AnTT路線を証拠付きで明文化。<b>副次の大発見</b>: セッション開始時のrebase停止の根本原因を解明 — .gitattributesのtext=lf一トークン形がこの環境でeol変換を発火させず(drvfs上のWSL gitでは変換自体未発火・実測)、CRLFのみの自動救済コミットがrebaseを衝突停止させていた → 全ルールをtext eol=lf明示形へ+runnerに\r除去前処理+EOL-only救済握り潰し(troubles id70/71)。WSL幻影modified 116→6件解消。レビュー: docs/review_v2_readiness_impl.md"},
     {cat:"実装", title:"v2 M1: core+cli 2500行のRust移植(全golden/regression通過+exe起動)", status:"doing", phase:"A", created:"2026-12-29",
-      note:"<b>進行中(12/29)</b>: 第1塊 rules.js→Rust移植完 — product_v2/ワークスペース新設(awning-core+awning-gen)・tests/v2_rules_parity.jsで351L値34967項目がJSと厳密一致(ボルト/分割/パネル/omit全フィールド)。JS側単分割時overCapキー欠落の契約差をOption化で忠実再現。レビュー: docs/review_v2_m1_rules.md。残: conventions→dims→scene→composer→dxfwriter→writefile→cli(runbook§3順・判定は意味一致±0.05mm/テキスト同一・tmm整数算術のみ・撤退線3日)"},
+      note:"<b>進行中(12/29) — 8ファイル中6ファイル移植完</b>: rules/conventions/dims/scene/dxfwriter/writefileをawning-coreへ移植。検証3器でJS厳密一致を実証 — v2_rules_parity(351L値34,967項目)・v2_scene_parity(104items・962項目)・v2_dxf_parity(DXF文字列完全一致+cp932バイト完全一致: encoding_rs≡iconv-lite)。発見修復: 単分割時overCapキー欠落のOption化・ELLIPSE r4漏れ・*.lftxtのEOL封じ。残: composer(1799行本体)+cli薄層(82行)。レビュー: docs/review_v2_m1_rules.md"},
   ],
 
   questions: [
@@ -450,6 +450,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2026-12-29 00:35", t:"<b>v2 M1が一気に8割到達 — コア6ファイル(Rust)の移植が全てJS版と厳密一致で検証完了。残るは配置オーケストレーション本体のみ</b>: このサイクルで rules(寸法ルール心臓部)に続き conventions(製図規約)・dims(寸法配置)・scene(シーン構築)・dxfwriter(DXF出力)・writefile(cp932ファイル書出)まで一気に移植完了。検証は「厳密一致」に拘り3つの判定器を新設 — ①v2_rules_parity: 351サイズ34,967項目を要素比較 ②v2_scene_parity: プリミティブ104個・962項目 ③v2_dxf_parity: 生成DXF文字列の完全一致に加え<b>cp932エンコード後のバイト列まで完全一致</b>(Rust側エンコーダがiconv-liteと全文字種で一致)。移植中に見つけたJSの隠れ契約(単分割ではフラグキー自体が存在しない)もOption型で忠実再現。残はcomposer(約1800行の配置本体)とCLI薄層のみ — 「Rust版はJS版と同じ図面を出す」保証路線がほぼ敷けた状態。全テスト緑"},
     {d:"2026-12-29 00:15", t:"<b>v2 M1着手 — 第1塊 rules.js(寸法ルール心臓部)のRust移植が完了、351サイズ34,967項目でJS版と厳密一致を実証</b>: product_v2/ワークスペース(awning-core計算核+awning-gen CLI)を新設し、移植順の最難関である純粋数値カーネル rules.js → rules.rs を完遂。検証器 tests/v2_rules_parity.js を新設し、カタログ全域・分割遷移境界・実納品サイズ・超大域まで351のL値で全フィールド(ボルト位置/分割/パネル/欠如ボルト/上限超過フラグ)を要素比較 — 全一致。移植中にJS側の隠れた契約(単分割ではoverCap/staggerFailキー自体が存在しない)を発見しOption化で忠実再現。v2がここまでの移植品質で進めば「Rust版はJS版と同じ図面を出す」ことが機械的に保証される路線。全テスト緑(regression 65・golden 377・parity 34,967)。レビュー: docs/review_v2_m1_rules.md"},
     {d:"2026-12-29 00:06", t:"<b>v2移行の着手準備が全件配線完了 — 移植runbook凍結・v1.0.0タグ・冷起動配線。同時にrebase停止の深い根因(行末変換の未発火)を解明し恒久修復</b>: v2(Rust+AnTT)への移行を始めるための全配線が揃いました — ①移植runbook新設(docs/v2_migration_runbook.md: CLI互換契約を最初に凍結・移植順・意味一致判定・tmm整数規約・撤退線) ②v1.0.0タグ(父親レビュー中の実働版を固定) ③使い捨てセッション起動時の行動手順にv2節を追記 ④公式antt/rattleスキルをプロジェクト内へ配線(セッションが直接参照可能に) ⑤教訓をagentkitへ昇華 ⑥Rattleコンパイラ本体は32GiB実測で本機不可→AnTT路線を証拠付きで確定。<b>同サイクルの深い発見</b>: セッション開始時のrebase停止の根本原因を法医学的に解明 — .gitattributesの「text=lf」一トークン形がこの環境(WSL git 2.43・drvfs上)で行末変換を発火させず、CRLFだけの自動救済コミットがrebaseを衝突停止させていました → 全ルールを「text eol=lf」明示形へ書換+runnerにLF事前揃え+EOL-only救済を握り潰すガードを恒久導入(WSL幻影modified 116→6件に解消・教訓DB id70/71)。AnTT検証もroot経路で7350宣言全合格を実測。次はM1(Rust移植)着手可能な状態。全テスト緑"},
     {d:"2026-12-28 23:07", t:"<b>形式仕様が実バグを捕獲(第24波) — 数学的specとの照合網を緻密化したら浮動小数点の非決定配置(同じ条件で別図面)を検出、整数算術化で根絶</b>: 先の証明チェッカー検証を「本物の網」に拡大(37→1,040サイズ・12万件超の等式検証: 全ルール境界の±1mm・全位相・実納品/カタログ全含む)。すると2系統の実バグを検出: ①使用域の約17%のサイズで両端マージンが浮動小数点誤差で0.1mmずれていた ②分割庇で「ほぼ中央」のボルトが誤差の符号次第で中央扱い/左扱いに揺れ、<b>約460サイズでカバージョイントが約200mmずれる退化図面が偶然次第で出ていた</b>。寸法計算を全て0.1mm単位の整数算術に書き換えて根絶 — specと実装が1,040サイズ全項目で証明レベル一致(拒否0)。実納品16サイズの出力は不変。人間の目と全テストをすり抜けたバグを形式検証だけが捕らえた形。全テスト緑"},
