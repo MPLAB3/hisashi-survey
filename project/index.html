@@ -226,8 +226,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-28 17:26",
-  lastCycle: "2026-12-28 17:26",
+  updated: "2026-12-29 07:30",
+  lastCycle: "2026-12-29 07:30",
   startDate: "2026-12-17",
 
   phases: [
@@ -417,6 +417,8 @@ const DATA = {
       note:"<b>完了(12/28) — M1全9ファイル移植が全てJS厳密一致で検証済み</b>: rules/conventions/dims/scene/composer/dxfwriter/writefile/generate+views×4をproduct_v2/へ移植。検証10器全緑 — rules 34,967/0・scene 962/0・dxf 5/0・resources 61/0・raildim 34,861/0・annotations 5,633,424/0・front 221,597/0・plan 41,852,996/0・composer 15,826,077/0・<b>generate 78/0(v1 CLIとstdout/stderr/終了コード/出力DXFのcp932バイト列が完全一致)</b>。--export-dxf spec経路(Tauri互換EXPORT-FAIL)も実装。発見修正: JS parseInt先頭パース・align欠落undefined保持・overCapキー非含有・Math.round丸め方向差(id72)。clippy警告0。レビュー: docs/review_v2_m1_rules.md追補A-E"},
     {cat:"検証", title:"v2 M2: boltLayout/splitLayoutの全称契約証明(AnTT)", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了(12/29) — 両カーネルの全称(∀L・全入力)契約証明が完備</b>: verify/anttにContracts.antt新設(55定理)+Bolts/Split内証明と合わせ<b>7,406宣言admitted/0 rejected/0 holes</b>。boltグリッド: 位置の厳密単調・全域性(∀i≤nSpans→メンバ)・非全域⇒index越境・全ボルト<rail・本数=n+1・マージン室∈[2996,4985]。splitSpec: fits/anyOver反転・全ジョイント=boltグリッド上・deCoincide回避事後条件・search/tryPair/全バリアント生成器がfitsするpairのみ返す健全性連鎖・staggerFail/overCapフラグ=出力述語そのもの・カバージョイント=正確中心or最左ボルト/レールジョイント隣接±1・ソート済ジョイントのsegments敷き詰め(sum=rail)。Oracle層(1,040 L値でspec≡JS)と合わせ二層化。<b>「JSの分割ルールが満たすべき数学的性質」が網羅的に定理化され、specからの逸脱・構造保証の破れは両方機械検出可能になった</b>。レビュー: docs/review_v2_kernel_proofs.md(20視点・実発見4件対応・収束)"},
+    {cat:"検証", title:"v2全構成スイープ検証を新設・実施 — Rust移植版が全4,946構成でJS版と全アイテム一致(v1修正の移植漏れ2件を発見・修復)", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
+      note:"<b>完了(12/29) — 移植版(v2)の品質を「全部の構成」で保証する検査を新設し、初回実行で潜んでいた実欠陥2件を発見・修復</b>: runbookの予定工程「全スイープをv2に再実行」を実装 — 長さ・出幅・材質・排水の全掃引4,946構成それぞれについて、JS版の図面構成要素(線・円・文字・楕円…全部)とRust版の出力を1件ずつ突合する tests/v2_sweep_parity.js を新設。初回実行で322構成の差分を検出し、原因は2系統: <b>①Rust側のJSON解析ライブラリ(serde_json)が一部の小数を1ulp(最下位ビット1個分)違いで読んでいた</b> — 普段は無害だが、表示桁数丸めの境界上の値だけ出力DXFの文字が1桁変わる(例 2.6056↔2.6057) → ライブラリの高精度モード(arbitrary_precision)を有効化して根絶 ②<b>当日朝にJS版へ入った壁詳細図の配置修正(シート2で罫線を跨がないクランプ)がRust版へ未反映</b>で、壁詳細図が233mm右にずれていた — v1→v2の追従漏れを実害として初捕捉、移植済み。修正後は4,946構成・全アイテム・全警告フラグが厳密一致で完全緑。<b>再発防止</b>: CIテストに「Rust版をビルドして突合する」検査を追加(v1だけに修正が入るとCIが自動で赤くなる)。併せて移植手順書(runbook)の進捗表記の陳腐化を修復。レビュー: docs/review_v2_sweep_parity.md"},
     {cat:"検証", title:"CIゲート赤連鎖の根治 — 衝突2系統解消+鮮度ガード3件修復", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了 — test-js連続FAIL(~33s)の根本原因を全解消し全ゲート緑</b>: ①壁種スタンプの縮尺セル「S=1:5」がシート2列罫線(x7054/7084)を跨ぐ217件族 → 配置を実幅右端クランプ(ox=max(4320,min(4800,7054-40-smax)))に変更 ②n30帯マップの帯境界誤配属によるtext-text 4件 → reband機構で'Ｄ'→断面帯・'5'→側面帯(元N20上下順序を復元・m2212042実績と一致) ③鮮度系3件(out/accore+audit再生成・exe再ビルド・バンドル再生成)。併せてreview_comb_latent_23.mdのコミット済み破損(1035行diff混入)修復・stale rebase残骸回収。検証: replay_fails 0/322(旧217族全消)・text-text=0維持・golden288/regression65/split377他全緑。レビュー: docs/review_ci_gate_repair.md"},
   ],
@@ -454,6 +456,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2026-12-29 07:30", t:"<b>v2全構成スイープ検証が全緑 — Rust移植版はJS版と4,946構成で全アイテム一致。途中で見つけた実欠陥2件(数値ライブラリの丸め誤差・v1修正の移植漏れ)も修復済み</b>: 移植手順書の予定工程だった「全スイープ再実行」を tests/v2_sweep_parity.js として実装。初回で322構成の差分を検出 → ①serde_json(JSON解析ライブラリ)が長い小数を1ulp誤丸めする既知の落とし穴(知識DB id75に登録) → 高精度モードで根治 ②同日朝にJS版へ入った壁詳細配置修正がRust版に未反映(233mmずれ) → 追従完了。<b>「v1にだけ修正が入るとRust版が静かにずれる」リスクに対し、CIに自動突合ゲートを追加して恒久的に塞いだ</b>"},
     {d:"2026-12-29 03:20", t:"<b>CIゲート連続赤の根治 — 潜んでいた図面衝突2系統(計221件)を実害レベルで解消し、全テスト緑に復旧</b>: mainブランチのCI(test-js)が約33秒で連続失敗していた原因を法医学的に特定し修復。①<b>壁種詳細図の縮尺表記「S=1:5」がシート2の列罫線を跨いでいた217件族</b> — 仮説配置の右端が枠線を超過していたため、スタンプ実幅を実測して右端を罫線の内側に揃えるクランプに変更(全9壁種で罫線侵入を機械的に回避・左側の部品パネル線との文字衝突が無いことも全種実測で確認) ②<b>N30先端詳細スタンプ内の文字同士の重なり4件</b> — 帯別レイアウト変換が帯境界直上の注記を誤った帯へ配属し、「Ｄ」方向ラベルと寸法値「62」の上下が実績と逆転して重なっていた(部品番号「5」と「端部フタ」ラベルも同型) → 生成スクリプトに帯強制配属機構を追加し、元図面通りの上下順序を正確に復元。併せて検証用DXFセット・出荷exe・画面バンドルの陳腐化3件も再生成で修復し、コミット済み文書に混入していた1,035行の破損データも切除・再接合。<b>衝突検査リプレイ322構成が全てクリーンになり、ゲート全16項目緑</b>。レビュー: docs/review_ci_gate_repair.md"},
     {d:"2026-12-29 02:05", t:"<b>【マイルストン】v2 M2完了 — boltLayout/splitLayoutの全称契約証明55定理が完備、全7,406宣言admitted・0拒否・0 hole</b>: 従来のOracle層(1,040 L値でspec≡JSの点検査)に加え、Contracts.anttで<b>任意の入力・任意のLで成り立つ構造保証を定理化</b> — bolt位置の厳密単調性・全ボルトがレール内・本数=n+1・マージン室の両側境界・ジョイント=ボルトグリッド上・deCoincideの回避事後条件・探索/バリアント生成器の健全性連鎖(返すpairは必ずfits)・staggerFail/overCap=述語そのもの・カバー=中心or最左・segments敷き詰めsum=rail。<b>分割ルールの『正しさの意味』が形式的に固定され、将来の移植・改修で破れば即座に機械検出される</b>。20視点レビューで実発見4件(README陳腐化・未使用補題等)を対応済み、docs/review_v2_kernel_proofs.mdに記録"},
     {d:"2026-12-28 17:26", t:"<b>【マイルストン】v2 M1完了 — JS作図コア+CLIのRust移植が全9ファイル完了、v1 CLIと出力DXFがcp932バイト列まで完全一致</b>: 最終ファイルgenerate.js(82行)を移植し本番CLI経路(parseArgs・parseInt・meta構築・20種警告系列・自動命名・DXF書出)と--export-dxf spec経路(Tauri互換EXPORT-FAIL/exit 2)を実装。26ケースのgenerateパリティでstdout/stderr/終了コード/出力バイト列がgenerate.jsと厳密一致(78/0)。M1累計の検証器は10器 — rules・scene・dxf・resources・raildim・annotations・front・plan・compose(1,580万項目)×・generate。<b>「Rust版はJS版と同じ図面を出す」が全層で機械的に証明された</b>。同時に本番ダッシュボードを12/29から描画不能にしていた構文エラー(未エスケープ引用符)を発見・修復。全テスト緑・clippy警告0"},
