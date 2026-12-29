@@ -333,14 +333,15 @@ const DATA = {
   live: [
     {title:"Rattleコンパイラ bootstrap(フルビルド実測)",
      step:"Stage 1/6: MIR全バッチ完了 ✓ → 不動点検証(survey)処理中",
-     cur:2679, max:2679, unit:"MIRバッチ(完了)",
-     next:"現在: survey(不動点検証) — コンパイラのワークリストが4,949項目で飽和し処理フェーズへ。残り: survey → コード生成418個 → Stage2-5(最適化検証)",
-     updated:"2026-12-29 17:35",
+     cur:70, max:100, unit:"%(全6ステージ概算)",
+     next:"現在: survey(不動点検証) — ワークリスト4,949項目の約13%を処理(排出中)。残り: survey → コード生成418個 → Stage2-5(最適化検証)",
+     updated:"2026-12-29 17:55",
      detail:{
        started:"12/29 07:42",
        mem:"メモリ安定(空き約7GiB・スワップほぼ未使用・強制終了なし)",
-       eta:"MIR(最大の関門)は完走。survey〜最終検証であと1〜2時間(外部実績ベース・共有マシンのため前後あり)",
+       eta:"MIR(最大の関門)は完走。surveyは17:55時点で約13%処理 — 残りは処理速度次第で1〜3時間の見込み(不確実・正直に幅を持たせた推定)。その後コード生成+Stage2-5",
        what:"証明機能付き次期言語『Rattle』のコンパイラ(翻訳機)そのものをゼロから組み立てる一度きりの作業。出来上がれば使い回せるので、以後のプログラム修正ごとのビルドは数秒〜数分。図面エンジン本体(Rust)や日々の開発とは無関係の将来投資実験で、失敗しても現行開発に影響なし",
+       pctnote:"バーの%は全6ステージ通しの概算(外部実績の時間配分: Stage0約6%・Stage1約80%・Stage2-5約14%で重み付け)。以前はMIR工程だけで100%が出てしまう誤表示だったため修正(知識DB trouble id87)",
        stages:[
          {name:"Stage 0: コンパイラの部品(最初の翻訳器)をビルド", state:"done", note:"完了・56分"},
          {name:"Stage 1: 自己コンパイル(自分で自分を翻訳 — 全体の約8割)", state:"doing", note:"名前解決76単位+MIR 2,679バッチ全完了 → survey(不動点検証)処理中"},
@@ -801,6 +802,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
         +`<div style="font-size:11.5px;color:#31404f;line-height:1.55;margin-bottom:6px">${L.detail.what}</div>`
         +`<div class="tt-meta">開始: ${L.detail.started} ／ ${L.detail.mem}</div>`
         +`<div class="tt-meta" style="margin-bottom:4px">完了見込: ${L.detail.eta}</div>`
+        +(L.detail.pctnote?`<div class="tt-meta" style="margin-bottom:4px;color:#8a6d1a">${L.detail.pctnote}</div>`:"")
         +rows;
       const r=el.getBoundingClientRect();
       tip.style.display="block";
