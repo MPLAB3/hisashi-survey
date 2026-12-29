@@ -260,7 +260,7 @@
 <div class="card"><div class="tl" id="timeline"></div></div>
 
 <h2>正解データ(実納品図面 13案件)</h2>
-<p style="font-size:12px;color:#5b6b7f">父親(前田美好)が提供してくれた<b>アルフィンの実際の納品図面13案件</b> — これが自動生成システムの「正解」。生成した図面がこれらと寸法・構成で一致するかを全検証の基準にしている。W=庇の長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。<b>画像クリックで拡大表示</b>(f2601084のみ特別オーダ品のため検証母集団から除外・実質12案件で突合)</p>
+<p style="font-size:12px;color:#5b6b7f">父親(前田美好)が提供してくれた<b>アルフィンの実際の納品図面13案件</b> — これが自動生成システムの「正解」。生成した図面がこれらと寸法・構成で一致するかを全検証の基準にしている。W=庇の長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。画像は父親がAutoCADで印刷した公式PDFから生成した高解像度版。<b>画像クリックで拡大・「原本PDF」リンクで原本そのものが開けます</b>(f2601084のみ特別オーダ品のため検証母集団から除外・実質12案件で突合)</p>
 <div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
 
 <h2>リンク</h2>
@@ -668,13 +668,13 @@ DATA.inventory = [
    expl:"最もシンプルな分割なし案件。第1段階で最初に自動生成との一致を目指す基準図面"},
   {type:"ad2t", d:500,  w:1200,  num:"f2601084", scale:20, img:"f2601084.png", seg:"分割なし",
    expl:"T材の参考図面だったが、ボルトピッチが特殊で父親に質問したところ「特別オーダ品」と判明。検証母集団からは除外"},
-  {type:"ad2t", d:900,  w:1600,  num:"k2601099", scale:10, img:"右排水.png", seg:"分割なし",
+  {type:"ad2t", d:900,  w:1600,  num:"k2601099", scale:10, img:"k2601099.png", seg:"分割なし",
    expl:"右排水・後付け(as)の実例。唯一の用紙倍率x10。排水仕様の参照"},
   {type:"ad2n", d:1000, w:1300,  num:"d2601078", scale:20, img:"d2601078.png", seg:"分割なし",
    expl:"N材(先端部材の種類)の参考。分割なし"},
   {type:"ad2s", d:1000, w:6500,  num:"f2512074", scale:30, img:"f2512074.png", seg:"2分割",
    expl:"2分割の実例。分割レール長のルール逆算の材料"},
-  {type:"ad2s", d:700,  w:29500, num:"t2601046", scale:80, img:"t2601046.png", seg:"8分割",
+  {type:"ad2s", d:700,  w:29500, num:"t2601046", sheets:2, scale:80, img:"t2601046.png", seg:"8分割",
    expl:"最長29.5m・8分割の実例。用紙倍率x80。JP(調整プレート)配置の参照"},
   {type:"ad2s", d:1000, w:16200, num:"m2312122", scale:60, img:"m2312122.png", seg:"5分割",
    expl:"指定割付の実例 — この図面を逆測して手入力モードを実装した"},
@@ -682,13 +682,13 @@ DATA.inventory = [
    expl:"DR(ドレイン=排水)仕様・食堂入口の実例"},
   {type:"ad2n", d:900,  w:4400,  num:"ta2512008", scale:30, img:"ta2512008.png", seg:"2分割",
    expl:"N材で2分割の実例"},
-  {type:"ad2g", d:850,  w:2600,  num:"ta2507112", scale:20, img:"ta2507112.png", seg:"分割なし",
+  {type:"ad2g", d:850,  w:2600,  num:"ta2507112", sheets:2, scale:20, img:"ta2507112.png", seg:"分割なし",
    expl:"G材(樋付き)の参考。タテ樋図面の構造参照"},
-  {type:"ad2g", d:850,  w:9000,  num:"f2511102", scale:30, img:"f2511102.png", seg:"3分割",
+  {type:"ad2g", d:850,  w:9000,  num:"f2511102", sheets:2, scale:30, img:"f2511102.png", seg:"3分割",
    expl:"3分割(×14/×11/×14)構造を解読した実例。分割ルール解析の主材料"},
-  {type:"ad2g", d:850,  w:12500, num:"f2511103", scale:50, img:"f2511103.png", seg:"4分割",
+  {type:"ad2g", d:850,  w:12500, num:"f2511103", sheets:2, scale:50, img:"f2511103.png", seg:"4分割",
    expl:"4分割の実例"},
-  {type:"ad2g", d:970,  w:18000, num:"ta2605026B-1", scale:60, img:"ta2605026B-1.png", seg:"5分割",
+  {type:"ad2g", d:970,  w:18000, num:"ta2605026B-1", sheets:2, scale:60, img:"ta2605026B-1.png", seg:"5分割",
    expl:"G材最長クラス。5分割"}
 ];
 
@@ -1095,6 +1095,9 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
       <div style="font-size:11px;color:#5b6b7f;margin-bottom:4px">
         図番 ${it.num} ／ ${it.seg} ／ 用紙A3×${it.scale}
       </div>
+      <div style="font-size:11px;margin-bottom:4px">${it.sheets===2
+        ? `<a href="ref_pdfs/${encodeURIComponent(it.num)}_s1.pdf" target="_blank" style="color:#2f7fd6">原本PDF 1枚目</a> ・ <a href="ref_pdfs/${encodeURIComponent(it.num)}_s2.pdf" target="_blank" style="color:#2f7fd6">2枚目</a>`
+        : `<a href="ref_pdfs/${encodeURIComponent(it.num)}.pdf" target="_blank" style="color:#2f7fd6">原本PDF(AutoCAD印刷)を開く</a>`}</div>
       <div style="font-size:12px;line-height:1.5">${it.expl}</div>
     </div>`;
   }).join("");
