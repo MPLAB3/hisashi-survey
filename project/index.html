@@ -141,6 +141,16 @@
   details{margin-top:4px}
   summary{font-size:12px; color:var(--doing); cursor:pointer}
   li{overflow-wrap:anywhere;}
+  /* live progress bar */
+  .livecard{background:#fff;border:1px solid #dde4ec;border-radius:10px;padding:12px 14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(30,45,60,.06)}
+  .livecard .ltitle{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .livecard .ltitle .spin{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2f7fd6;animation:livepulse 1.2s ease-in-out infinite}
+  @keyframes livepulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .lbar{height:14px;background:#e8edf3;border-radius:7px;margin:8px 0 6px;overflow:hidden}
+  .lbar>i{display:block;height:100%;background:linear-gradient(90deg,#2f7fd6,#4fa3ff);border-radius:7px;transition:width .4s}
+  .lmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#5b6b7f}
+  .lmeta b{color:#2f7fd6}
+  .loverall{margin-bottom:14px}
   @media(max-width:600px){
     table{font-size:10px !important;}
     th,td{padding:2px 3px !important; overflow-wrap:anywhere; white-space:normal !important;}
@@ -155,6 +165,8 @@
   </h1>
   <div class="updated" id="upd"></div>
 </header>
+
+<div id="live"></div>
 
 <h2>サマリー</h2>
 <div class="sumgrid" id="summary"></div>
@@ -262,9 +274,18 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 14:33",
+  updated: "2026-12-29 15:20",
   lastCycle: "2026-12-29 14:33",
   startDate: "2026-12-17",
+
+  /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
+  live: [
+    {title:"Rattleコンパイラ bootstrap(フルビルド実測)",
+     step:"Stage 1/6: MIR生成",
+     cur:2323, max:2679, unit:"バッチ",
+     next:"残り: MIR 356バッチ → コード生成418個 → Stage2-5(最適化・不動点検証)",
+     updated:"2026-12-29 15:15"}
+  ],
 
   phases: [
     {key:"A", name:"Phase A: 図面生成コア", desc:"実納品と一致するDXFを自動生成する心臓部", active:true,
@@ -658,6 +679,24 @@ const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回
 const $ = s => document.querySelector(s);
 
 document.getElementById("upd").textContent = "最終更新: " + DATA.updated + " JST";
+
+/* live: 進行中の長時間作業 — 進捗バー付き表示 */
+(function(){
+  const box=document.getElementById("live");
+  const t=DATA.tasks.filter(x=>x.status!=="out");
+  const dn=t.filter(x=>x.status==="done").length, tt=t.length;
+  const opct=Math.round(dn/tt*100);
+  let h=`<div class="livecard loverall"><div class="ltitle"><span>全体完成度</span><b style="color:#2e9e5b">${opct}%</b><span style="font-weight:400;color:#5b6b7f;font-size:12px">(${dn}/${tt}タスク)</span></div>`
+    +`<div class="lbar"><i style="width:${opct}%;background:linear-gradient(90deg,#2e9e5b,#5cc98a)"></i></div></div>`;
+  (DATA.live||[]).forEach(L=>{
+    const pct=L.max?Math.round(L.cur/L.max*100):0;
+    h+=`<div class="livecard"><div class="ltitle"><i class="spin"></i><span>実行中: ${L.title}</span><b style="color:#2f7fd6">${pct}%</b></div>`
+      +`<div class="lbar"><i style="width:${pct}%"></i></div>`
+      +`<div class="lmeta"><span>${L.step} — <b>${L.cur.toLocaleString()}/${L.max.toLocaleString()}</b> ${L.unit}</span><span>更新 ${L.updated}</span></div>`
+      +(L.next?`<div class="lmeta" style="margin-top:3px"><span>${L.next}</span></div>`:"")+`</div>`;
+  });
+  box.innerHTML=h;
+})();
 
 /* summary — インタラクティブカード: hoverで内訳ツールチップ・clickで一覧を状態絞込 */
 (function(){
