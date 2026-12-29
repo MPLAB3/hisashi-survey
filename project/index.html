@@ -259,8 +259,8 @@
 <h2>活動ログ</h2>
 <div class="card"><div class="tl" id="timeline"></div></div>
 
-<h2>参考資料インベントリ(父親解凍の13案件)</h2>
-<p style="font-size:12px;color:#5b6b7f">前田美好氏が解凍・提供してくれた実納品図面13案件の一覧。これらが自動生成システムの「正解データ」で、生成した図面がこれらと一致するかで品質を検証する。W=長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。画像クリックで拡大</p>
+<h2>正解データ(実納品図面 13案件)</h2>
+<p style="font-size:12px;color:#5b6b7f">父親(前田美好)が提供してくれた<b>アルフィンの実際の納品図面13案件</b> — これが自動生成システムの「正解」。生成した図面がこれらと寸法・構成で一致するかを全検証の基準にしている。W=庇の長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。<b>画像クリックで拡大表示</b>(f2601084のみ特別オーダ品のため検証母集団から除外・実質12案件で突合)</p>
 <div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
 
 <h2>リンク</h2>
@@ -1047,7 +1047,7 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
         <span style="font-size:13px;font-weight:700">W${it.w.toLocaleString()}×D${it.d}</span>
       </div>
       <a href="ref_imgs/${encodeURIComponent(it.img)}" target="_blank" style="display:block;margin:6px 0;border:1px solid #eef2f6;border-radius:4px;overflow:hidden">
-        <img src="ref_imgs/${encodeURIComponent(it.img)}" style="width:100%;height:110px;object-fit:contain;background:#fafbfc;display:block" loading="lazy">
+        <img src="ref_imgs/${encodeURIComponent(it.img)}" style="width:100%;height:180px;object-fit:contain;background:#fafbfc;display:block" loading="lazy">
       </a>
       <div style="font-size:11px;color:#5b6b7f;margin-bottom:4px">
         図番 ${it.num} ／ ${it.seg} ／ 用紙A3×${it.scale}
