@@ -332,14 +332,14 @@ const DATA = {
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
     {title:"Rattleコンパイラ bootstrap(フルビルド実測)",
-     step:"Stage 1/6: MIR生成+正規化",
-     cur:2621, max:2679, unit:"バッチ",
-     next:"残り: MIR 58バッチ → コード生成418個 → Stage2-5(最適化・不動点検証)",
-     updated:"2026-12-29 17:05",
+     step:"Stage 1/6: MIR全バッチ完了 ✓ → 不動点検証(survey)処理中",
+     cur:2679, max:2679, unit:"MIRバッチ(完了)",
+     next:"現在: survey(不動点検証) — コンパイラのワークリストが4,949項目で飽和し処理フェーズへ。残り: survey → コード生成418個 → Stage2-5(最適化検証)",
+     updated:"2026-12-29 17:35",
      detail:{
        started:"12/29 07:42",
        mem:"メモリ安定(空き約7GiB・スワップほぼ未使用・強制終了なし)",
-       eta:"MIR完了まで残り約10〜30分(98%通過)。その後Stage2-5で約1時間(外部実績ベース)",
+       eta:"MIR(最大の関門)は完走。survey〜最終検証であと1〜2時間(外部実績ベース・共有マシンのため前後あり)",
        what:"証明機能付き次期言語『Rattle』のコンパイラ(翻訳機)そのものをゼロから組み立てる一度きりの作業。出来上がれば使い回せるので、以後のプログラム修正ごとのビルドは数秒〜数分。図面エンジン本体(Rust)や日々の開発とは無関係の将来投資実験で、失敗しても現行開発に影響なし",
        stages:[
          {name:"Stage 0: コンパイラの部品(最初の翻訳器)をビルド", state:"done", note:"完了・56分"},
@@ -589,6 +589,8 @@ const DATA = {
   ],
 
   events: [
+    {d:"2026-12-29 17:35", t:"<b>bootstrapはMIR全2,679バッチを完走 — 17GB警告の最大関門をOOMなしで通過し不動点検証(survey)フェーズへ</b>: コンパイラ自身のワークリストが4,949項目で飽和し処理フェーズに移行(5-6並列・メモリ安定avail約5Gi)。build配下にstage2/stage3ディレクトリが出現しパイプライン後半へ進行中。残り: survey完了 → コード生成418個 → Stage2-5の最終検証"},
+
     {d:"2026-12-29 15:56", t:"<b>検証セット鮮度回復 — 26分staleの検証セットを検出・再生成し実機+独立パーサで全緑。bootstrapはMIR 92%で終盤</b>: 衝突修復コミット(04:14)が検証セット再生成(03:47/04:00)の後にスタンプ+composerを変更していたため、検証セットは生成直後からstaleでした。verify_staleガードが捕捉し out/accore 42件・out/audit 162件を再生成 — AutoCAD同一エンジンaccoreconsole 42/42 PASS・ezdxf独立監査 204ファイル/0 fail(295万entities)。変更対象のN30先端詳細スタンプ(T材左排水・N材)をレンダリング目視で確認済み。教訓: 検証セットの再生成はそのサイクル最後のソース変更の後でないと無効 — cycle/learnings.mdに結晶化"},
     {d:"2026-12-29 14:33", t:"<b>proofs/Invariants第4監査=意味照合 — spec全定義×全20ループ不変条件の項形突合で実害2件を.dev前に修正。bootstrapはMIR~54.0k項で健在</b>: ①de-coincideのloop-i不変条件が所有Vecローカル idx に now.idx.now と書かれていた(&引数専用の.now誤用 — 正形はnow.idx。初回.devでフィールド不存在エラーになる所だった) ②let bad=match badのshadowing — コンパイラソース(names/taken.rt+names.rt)で同名2回目takeに「-2」接尾辞が付く規則を確定し、usize版を指すnow.badが不定になるのをbad_i改名で解消(意味不変・draft_parity 19101/0)。全不変条件をspec定義と照合: twoGo/minNSegGo/escGo/deCoincideGoのfuelモデル・segGo末尾rail追補・u2jbGo・mapBuild∘filterPos・findBad継続・native.Listのreplicate/get_or引数順 — 全て整合。静的監査はこれで打止め、以降は.dev実測待ち。troubles id83・regression 65/0・golden 377/0"},
     {d:"2026-12-29 14:12", t:"<b>proofs/Invariants第3監査 — 実生成物・実稼働proofsと照合しDRAFT形が文書正規形であることを確定。bootstrapはMIR~50.9k項で健在</b>: コンパイラ自身のproofs実例(drafts/Root.antt・vec/app・driver/Modules.antt)と突合 — ①宣言形 abbrev pub f {𝓁} : f-given {𝓁,_} はREFERENCE L375の正規形そのもの・mod形もvec/app例と一字一致 ②measureはloop{}/while(#[total]配下)のみ必要で、19個のforループは不要・bump-measure既存で正しい ③measureは&変数を直接見る(.now無し) ④hidden parts解析: Vecの-read-Hiddenはrattleツリー全域に存在せず(VecDeque/HashMapにはある) → u64/bool/Vec/&[u64]のみのad2全関数はhidden binder不要見込み(要る場合.devエラーが全件列挙) ⑤lib.rt全20ループのフィールド名を命名規約で再照合・実害ゼロ。mock crate.given検査は不採用(given実形は.dev生成物のみが正)。GOALS_AUDIT.mdに第3監査節を追記"},
