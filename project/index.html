@@ -169,7 +169,7 @@
     <li><b>【完了】父親指摘の文字配置修復(12/28)</b> — 「ボックス内文字が中央から下にずれる」「寸法値の位置が規約と違う」の根本原因(DXF出力が全テキストに垂直中央を固定出力)を特定・修復。実納品13図面3,260テキストから整列データを厳密復元し、TrueView拡大目視でボックス中央・寸法線上を全て確認。<b>修正版v2 DXFを父親へ送付済み</b></li>
     <li><b>【完了】分割配分・排水の実装反映(12/25-28)</b> — 父親回答の決定的ルール(センター分割・レールは右・8000超3分割・カバー対称優先・落とし口30φ/200mm)は全て実装済み・形式spec化済み</li>
     <li><b>【完了】v2 M1+M2(12/28-29)</b> — 生成コア全9ファイルをRustへ移植(出力バイト一致・速度6〜12倍)。寸法ルールにAnTT全称証明55定理を完備(7,406宣言・拒否0) — 全テストをすり抜けていた実バグ2系統を証明チェッカーが検出・修復済み。全4,946構成でv1≡v2を機械検証</li>
-    <li><b>【進行中】Rattleコンパイラbootstrap実測(12/29開始)</b> — 『32GiB要求で本機不可』の前回判定を、低メモリ手順(swap39Gi+並列制限)で実測検証中。<b>Stage 0完走(56分)→現在Stage 1の78%(60/76単位)</b>。並行して verify/rattle/ の実装ドラフト+形式specを完成域まで仕上げ、<b>spec↔JS一致(1,040 L値)をコンパイラ不要のshadow検査で11,537宣言全admittedで機械担保済み</b> — コンパイラ起動次第そのまま証明ループに入れる状態</li>
+    <li><b>【進行中】Rattleコンパイラbootstrap実測(12/29開始)</b> — 『32GiB要求で本機不可』の前回判定を、低メモリ手順(swap39Gi+並列制限)で実測検証中。<b>Stage 0完走(56分)→Stage 1 names解決完走(76/76)→MIR生成(2,679バッチ)へ移行・終盤</b>。並行して verify/rattle/ の実装ドラフト+形式specを完成域まで仕上げ、<b>spec↔JS一致(1,040 L値)をコンパイラ不要のshadow検査で11,537宣言全admittedで機械担保済み</b> — コンパイラ起動次第そのまま証明ループに入れる状態</li>
     <li><b>【未着手】v2 M3: 証明範囲の拡大</b> — カーネル2関数以外への証明拡大が次段</li>
     <li><b>【相手待ち】父親のv2再レビュー回答</b> — 修正版DXF(12/28送信)での確認結果待ち。アルフィンへの回答も父親経由で進行中</li>
   </ol>
@@ -262,8 +262,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 10:41",
-  lastCycle: "2026-12-29 10:41",
+  updated: "2026-12-29 11:50",
+  lastCycle: "2026-12-29 11:50",
   startDate: "2026-12-17",
 
   phases: [
@@ -494,7 +494,8 @@ const DATA = {
   ],
 
   events: [
-    {d:"2026-12-29 10:41", t:"<b>Rattle側oracleを配備 — spec↔JS一致(1,040 L値・11,440宣言)をコンパイラ不要で機械検証。bootstrapはStage 1の78%通過で健在</b>: bootstrap完走を待たずにできる検証をさらに前倒し — verify/antt版と同一カバレッジ(1,040 L値: ピッチ境界±1・分割遷移±2・97/499step全位相掃引・実納品/edge全含む)の refl アサート群をRattle spec名で生成する tools/gen_rattle_oracle.js を新設し、specs/Oracle.antt へ配備。shadow antt検査で spec97+oracle11,440=<b>計11,537宣言全admitted・0拒否・0 hole(27.45s)</b> — Rattle版形式specが全スイープでJS実装と厳密一致であることが証明チェッカーレベルで担保された。bazel配線も一次確認済(rules.bzl実在・ad2.devターゲット自動生成・const_eval/front_logicは実使用パターン)。spec_guardの保護対象にverify/rattle/specs/を追加(無承認spec書換の検出範囲を拡張)。残る.dev依存は『デフォルトtacticがrequires/overflow goalを潰せるか』の1点のみ。bootstrap本体はnames: link_versions(60/76)まで進行、メモリ8-9Gi空きで健全"},
+    {d:"2026-12-29 11:50", t:"<b>Rattle bootstrap終盤 — Stage 1 names解決76/76完走→MIR生成フェーズ(2,679バッチ)へ移行</b>: Stage 0(56分)に続くStage 1(AnTT評価器上の自己コンパイル・全体の約8割)が全76コンパイル単位の名前解決を完了しMIR生成へ。メモリ7Gi空き・swap39Giで健全稼働中。完走検出はwatcher常駐化済み(bootstrap終了→stage4==stage5固定点検証→bazel run //:ad2.dev初回実行まで自動連鎖)。.dev残件はデフォルトtacticのgoal解消強度の1点のみ。副次: 12/29送信メールの二重送信(8秒差・同一内容2通)を検出しtroubles id80に登録 — 送信系の冪等チェック欠如として記録"},
+    {d:"2026-12-29 10:41", t:"<b>Rattle側oracleを配備 — spec↔JS一致(1,040 L値・11,440宣言)をコンパイラ不要で機械検証。bootstrapはStage 1の78%通過で健在</b>: bootstrap完走を待たずにできる検証をさらに前倒し — verify/antt版と同一カバレッジ(1,040 L値: ピッチ境界±1・分割遷移±2・97/499step全位相掃引・実納品/edge全含む)の refl アサート群をRattle spec名で生成する tools/gen_rattle_oracle.js を新設し、specs/Oracle.antt へ配備。shadow antt検査で spec97+oracle11,440=<b>計11,537宣言全admitted・0拒否・0 hole(27.45s)</b> — Rattle版形式specが全スイープでJS実装と厳密一致であることが証明チェッカーレベルで担保された。bazel配線も一次確認済(rules.bzl実在・ad2.devターゲット自動生成・const_eval/front_logicは実使用パターン)。spec_guardの保護対象にverify/rattle/specs/を追加(無承認spec書換の検出範囲を拡張)。残る.dev依存は『デフォルトtacticがrequires/overflow goalを潰せるか』の1点のみ。bootstrap本体はnames 76/76完走→MIR生成フェーズ(メモリ7Gi空き・健全)"},
     {d:"2026-12-29 10:00", t:"<b>verify/rattle のspec補題を全件証明項付きで完成 — 95宣言全admitted・0拒否・0 hole</b>: u64 overflow-goalのrequires充足に必要だった補題リスト(8件)を全て機械検証済みの形で実装: ①sumL上界系(elemn-le-sumL・u2jb-elemn-le・sumL-u2jb-le=項数×上限・sumL-distrib-le≤pool+n*20) ②drift系(shiftEnds/zigzagのsumL≤入力+len*d) ③保存系(findBad-bound→tryShift-sumL→tryDs-sumL→deCoincideGo-sumL→sumL-preserve-deCoincide: deCoincideがsomeを返したらユニット総和不変 — 8パス×6方向の連鎖を証明) ④BoltsのnSpans-le≤298・margin10-le≤2493(margin-roomからomega)。set/get_orの総和補題 sumL-set も証明。.dev残件はcrate.given生成名とrequires充足確認のみ — spec層は実質完成"},
     {d:"2026-12-29 09:39", t:"<b>verify/rattle specs層を機械検証 — 全70宣言admitted・0拒否・0 hole(Rattleコンパイラ不要の検証経路を確立)</b>: specs/*.anttはplain AnTTなので既存anttバイナリで検証可能と判明 — shadow project(name=ad2spec・モジュールprefixをsed変換)を新設し check_specs.sh として常設化。結果: Bolts 17宣言・Split 48宣言・Panels 5宣言・Lib再輸出 全合格。検出・修正した実欠陥: 補題8本のpub欠落(Lib再輸出でScopeエラー)・未使用import警告3件。<b>橋渡し補題 boltList-is-boltCount・u2jb-length・margin-room系5本を含む全spec補題の証明項が受理された</b> — 「unfoldable展開挙動は.dev待ち」だった残懸念も解消。残る.dev依存はcrate.given生成名の実在とrequires/bound充足のみ"},
     {d:"2026-12-29 09:33", t:"<b>Rattleドラフトのu64 overflow契約境界を全関数に実装 — 真の証明不能箇所3件を検出・修復</b>: u64算術は全て「overflowしない」の証明goalになる(REFERENCE.md L403確定)ため、draftの全関数にrequires bound連鎖を実装した: ①l≤60000のドメインbound(全10関数) — <b>rail_length10・hisashi_length10・panel_composition は requires 無しで真にunprovable/underflowする実欠陥だった</b>(2*l*9985は無boundで2^64を超え得る) ②sumL/prefix和による要素bound(bolt_pos10・build_j・units_to_joint_bolts) ③n_seg∈[3,12]・n_c/n_r∈[2,12]の分割数bound(distribute/pair_at/esc_go)。副次: verify/anttの証明済み補題6本(margin-room等)を無改変移植・sumLとu2jb-lengthを新設、two_split'scanとesc_go'bumpの⊤ドラフト不変条件をtwoGo/escGoの同値形に具体化(消費fuel=状態差分)。残る.dev依存点は生成名の実在確認と補題証明項の受理のみ。検証: regression 65/0・split_golden 377/0・draft_parity 59,101ケース(900..60000全区間)0差分"},
