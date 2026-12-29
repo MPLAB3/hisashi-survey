@@ -284,7 +284,19 @@ const DATA = {
      step:"Stage 1/6: MIR生成+正規化",
      cur:2474, max:2679, unit:"バッチ",
      next:"残り: MIR 205バッチ → コード生成418個 → Stage2-5(最適化・不動点検証)",
-     updated:"2026-12-29 15:50"}
+     updated:"2026-12-29 15:50",
+     detail:{
+       started:"12/29 07:42",
+       mem:"メモリ安定(空き約7GiB・スワップほぼ未使用・強制終了なし)",
+       eta:"MIR完了まで残り約30〜60分。その後Stage2-5で約1時間(外部実績ベース)",
+       what:"証明機能付き次期言語『Rattle』のコンパイラ(翻訳機)そのものをゼロから組み立てる一度きりの作業。出来上がれば使い回せるので、以後のプログラム修正ごとのビルドは数秒〜数分。図面エンジン本体(Rust)や日々の開発とは無関係の将来投資実験で、失敗しても現行開発に影響なし",
+       stages:[
+         {name:"Stage 0: コンパイラの部品(最初の翻訳器)をビルド", state:"done", note:"完了・56分"},
+         {name:"Stage 1: 自己コンパイル(自分で自分を翻訳 — 全体の約8割)", state:"doing", note:"名前解決76単位完了→MIR 2,474/2,679バッチ"},
+         {name:"Stage 2: 第2世代コンパイラを生成(正しさの交叉検証)", state:"todo", note:"外部実績 約9分"},
+         {name:"Stage 3: 最適化ありで再ビルド(O3)", state:"todo", note:"外部実績 約4分"},
+         {name:"Stage 4-5: 不動点検証 — 2回連続で自分をコンパイルし結果が完全に一致するか(組み立て成功の最終証明)", state:"todo", note:"外部実績 約3分"}
+       ]}}
   ],
 
   phases: [
@@ -696,12 +708,42 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     +`<div class="lbar"><i style="width:${opct}%;background:linear-gradient(90deg,#2e9e5b,#5cc98a)"></i></div></div>`;
   (DATA.live||[]).forEach(L=>{
     const pct=L.max?Math.round(L.cur/L.max*100):0;
-    h+=`<div class="livecard"><div class="ltitle"><i class="spin"></i><span>実行中: ${L.title}</span><b style="color:#2f7fd6">${pct}%</b></div>`
+    h+=`<div class="livecard" data-li="${(DATA.live||[]).indexOf(L)}"><div class="ltitle"><i class="spin"></i><span>実行中: ${L.title}</span><b style="color:#2f7fd6">${pct}%</b></div>`
       +`<div class="lbar"><i style="width:${pct}%"></i></div>`
       +`<div class="lmeta"><span>${L.step} — <b>${L.cur.toLocaleString()}/${L.max.toLocaleString()}</b> ${L.unit}</span><span>更新 ${L.updated}</span></div>`
       +(L.next?`<div class="lmeta" style="margin-top:3px"><span>${L.next}</span></div>`:"")+`</div>`;
   });
   box.innerHTML=h;
+
+  /* 実行中カードのhoverツールチップ — ステージ内訳・経過・残りを表示 */
+  const tip=document.createElement("div");
+  tip.className="rtip";
+  tip.style.maxWidth="520px";
+  document.body.appendChild(tip);
+  const hide=()=>{tip.style.display="none";};
+  box.querySelectorAll(".livecard[data-li]").forEach(el=>{
+    const L=(DATA.live||[])[+el.dataset.li];
+    if(!L||!L.detail) return;
+    el.style.cursor="help";
+    el.addEventListener("mouseenter",()=>{
+      const stIcon={done:"✅",doing:"🔄",todo:"⬜"};
+      const rows=(L.detail.stages||[]).map(st=>
+        `<div class="tt-task" style="${st.state==="doing"?"background:#eaf3ff;border-radius:6px;padding:4px 6px":"padding:4px 6px"}"><div class="tt-title">${stIcon[st.state]||"⬜"} ${st.name}</div><div class="tt-note">${st.note||""}</div></div>`).join("");
+      tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2f7fd6"></span>${L.title}</div>`
+        +`<div style="font-size:11.5px;color:#31404f;line-height:1.55;margin-bottom:6px">${L.detail.what}</div>`
+        +`<div class="tt-meta">開始: ${L.detail.started} ／ ${L.detail.mem}</div>`
+        +`<div class="tt-meta" style="margin-bottom:4px">完了見込: ${L.detail.eta}</div>`
+        +rows;
+      const r=el.getBoundingClientRect();
+      tip.style.display="block";
+      const tw=tip.offsetWidth, th=tip.offsetHeight;
+      let x=Math.min(r.left, window.innerWidth-tw-12); x=Math.max(8,x);
+      let y=r.bottom+8;
+      if(y+th>window.innerHeight-8) y=r.top-th-8;
+      tip.style.left=x+"px"; tip.style.top=y+"px";
+    });
+    el.addEventListener("mouseleave",hide);
+  });
 })();
 
 /* summary — インタラクティブカード: hoverで内訳ツールチップ・clickで一覧を状態絞込 */
