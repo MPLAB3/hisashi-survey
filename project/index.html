@@ -262,8 +262,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 11:50",
-  lastCycle: "2026-12-29 11:50",
+  updated: "2026-12-29 13:23",
+  lastCycle: "2026-12-29 13:23",
   startDate: "2026-12-17",
 
   phases: [
@@ -494,6 +494,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2026-12-29 13:23", t:"<b>.dev goal充足の前段資産を全て機械検証済みで投入 — bound補題11本+デフォルト戦術拡張+不変条件強化。bootstrapはMIR~44.7k項で健在</b>: コンパイラ完走を待たずにできる最大の前段として goal 監査を成果物化(GOALS_AUDIT.md・関数別棚卸+残リスク5件+open goal手順)。実装: ①specs/Split.anttに bound 補題11本を証明項付き追加 — twoGo戻りindex走査域・coverJoint2/railJoint2 index<n/≤n・shift/zigzag変換後長さ保存・length-distrib・requires大積→線形項抽出・u2jb sumL→大積形、umbrella再輸出連動(SPEC-CHANGEマーカー)。check_specs.sh: <b>全84宣言admitted・0拒否・0 hole・0警告</b> ②proofs/Lib.anttのdefault_tacticを (with_elements, ad2_bounds 約45補題+mul-le-mul族)へ拡張 — spec補題をデフォルト戦術に接続 ③proofs/Invariants de-coincide の passes/loop-dm に length/sumL保存連言 — ループ内 units_to_joint_bolts(&u) の requires「sumL u<2^64」を切出せるように。副次: .git内14件の破損blobを検出・再生成修復(コミット不能の原因を根絶)。残.dev依存はcrate.given生成名・積atom一致・Mem写像の実形のみ — bootstrap完走後はそのまま証明ループへ"},
     {d:"2026-12-29 11:50", t:"<b>Rattle bootstrap終盤 — Stage 1 names解決76/76完走→MIR生成フェーズ(2,679バッチ)へ移行</b>: Stage 0(56分)に続くStage 1(AnTT評価器上の自己コンパイル・全体の約8割)が全76コンパイル単位の名前解決を完了しMIR生成へ。メモリ7Gi空き・swap39Giで健全稼働中。完走検出はwatcher常駐化済み(bootstrap終了→stage4==stage5固定点検証→bazel run //:ad2.dev初回実行まで自動連鎖)。.dev残件はデフォルトtacticのgoal解消強度の1点のみ。副次: 12/29送信メールの二重送信(8秒差・同一内容2通)を検出しtroubles id80に登録 — 送信系の冪等チェック欠如として記録"},
     {d:"2026-12-29 10:41", t:"<b>Rattle側oracleを配備 — spec↔JS一致(1,040 L値・11,440宣言)をコンパイラ不要で機械検証。bootstrapはStage 1の78%通過で健在</b>: bootstrap完走を待たずにできる検証をさらに前倒し — verify/antt版と同一カバレッジ(1,040 L値: ピッチ境界±1・分割遷移±2・97/499step全位相掃引・実納品/edge全含む)の refl アサート群をRattle spec名で生成する tools/gen_rattle_oracle.js を新設し、specs/Oracle.antt へ配備。shadow antt検査で spec97+oracle11,440=<b>計11,537宣言全admitted・0拒否・0 hole(27.45s)</b> — Rattle版形式specが全スイープでJS実装と厳密一致であることが証明チェッカーレベルで担保された。bazel配線も一次確認済(rules.bzl実在・ad2.devターゲット自動生成・const_eval/front_logicは実使用パターン)。spec_guardの保護対象にverify/rattle/specs/を追加(無承認spec書換の検出範囲を拡張)。残る.dev依存は『デフォルトtacticがrequires/overflow goalを潰せるか』の1点のみ。bootstrap本体はnames 76/76完走→MIR生成フェーズ(メモリ7Gi空き・健全)"},
     {d:"2026-12-29 10:00", t:"<b>verify/rattle のspec補題を全件証明項付きで完成 — 95宣言全admitted・0拒否・0 hole</b>: u64 overflow-goalのrequires充足に必要だった補題リスト(8件)を全て機械検証済みの形で実装: ①sumL上界系(elemn-le-sumL・u2jb-elemn-le・sumL-u2jb-le=項数×上限・sumL-distrib-le≤pool+n*20) ②drift系(shiftEnds/zigzagのsumL≤入力+len*d) ③保存系(findBad-bound→tryShift-sumL→tryDs-sumL→deCoincideGo-sumL→sumL-preserve-deCoincide: deCoincideがsomeを返したらユニット総和不変 — 8パス×6方向の連鎖を証明) ④BoltsのnSpans-le≤298・margin10-le≤2493(margin-roomからomega)。set/get_orの総和補題 sumL-set も証明。.dev残件はcrate.given生成名とrequires充足確認のみ — spec層は実質完成"},
