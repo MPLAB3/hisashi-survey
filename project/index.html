@@ -20,7 +20,7 @@
   h1 small{display:block; font-size:12px; color:var(--sub); font-weight:normal; margin-top:4px}
   .updated{font-size:11px; color:var(--sub); text-align:right}
   h2{font-size:15px; margin:22px 0 8px; padding-left:8px; border-left:4px solid var(--doing)}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; overflow-wrap:break-word; word-break:break-word}
   /* summary cards */
   .sumgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
   @media(min-width:700px){ .sumgrid{grid-template-columns:repeat(4,1fr)} }
@@ -54,6 +54,8 @@
   .st.done{background:var(--done)} .st.doing{background:var(--doing)}
   .st.todo{background:var(--todo)} .st.blocked{background:var(--blocked)} .st.waiting{background:var(--waiting)}
   .st.out{background:#7c6aa8}
+  .st.future{background:#efe7f5;color:#7c6aa8}
+  .st.biz{background:#e8f0e9;color:#3f7a52}
   /* tasks table */
   .filterbar{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
   .filterbar button{font-size:12px; padding:4px 10px; border-radius:14px; border:1px solid var(--line); background:#fff; cursor:pointer}
@@ -76,6 +78,7 @@
   .bd-seg:hover{filter:brightness(1.18)}
   .bd-seg.done{background:#2e9e5b} .bd-seg.doing{background:#2f7fd6} .bd-seg.todo{background:#9aa7b5}
   .bd-seg.waiting{background:#e8a13c} .bd-seg.blocked{background:#e05252} .bd-seg.out{background:#7c6aa8}
+  .bd-seg.future{background:#b48ec9} .bd-seg.biz{background:#3f7a52}
   .bd-total{width:30px; flex:none; font-size:11px; color:#5b6b7f}
   .bd-hint{font-size:11px; color:#5b6b7f; margin:2px 0 10px}
   /* rich tooltip (bdTip=ブレイクダウン, sumTip=サマリーカード) */
@@ -101,9 +104,23 @@
   
 
 
+/* biztasks: ビジネス側タスク一覧 */
+(function(){
+  const list = DATA.tasks.filter(t=>t.status==="biz");
+  $("#biztasks").innerHTML = list.length ? list.map(t=>
+    `<div style="border:1px solid #dce8de;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#f7fbf8">
+      <div style="font-weight:700;font-size:13px">${t.title}</div>
+      ${t.note?`<div style="font-size:12px;color:#5b6b7f;margin-top:3px;line-height:1.6">${t.note}</div>`:""}
+    </div>`).join("")
+    : '<div style="color:#5b6b7f;font-size:12px">現在ビジネス側の未完了タスクはありません</div>';
+})();
+
 /* timeline */
   .tl{position:relative; padding-left:18px}
   .tl:before{content:""; position:absolute; left:5px; top:4px; bottom:4px; width:2px; background:var(--line)}
+  .tlday{margin-bottom:4px;border-bottom:1px solid #f0f4f8;padding-bottom:2px}
+  .tlday summary{cursor:pointer;font-size:13px;padding:4px 2px;user-select:none}
+  .tlday summary:hover{background:#f7fafc}
   .ev{position:relative; margin-bottom:10px; font-size:12px}
   .ev:before{content:""; position:absolute; left:-16px; top:5px; width:8px; height:8px; border-radius:50%; background:var(--doing)}
   .ev .d{font-weight:700; font-size:11px; color:var(--sub)}
@@ -173,19 +190,44 @@
 <div class="fresh" id="fresh"></div>
 
 <h2>全体の見通し — あと何をすれば完成か</h2>
-<div class="card" style="font-size:13px;line-height:1.7">
-  <b>結論: 図面を自動生成する技術は完成しています(v1.0.0リリース済み)。</b>実際の納品図面13案件を「正解データ」として数値突合し、長さ900mm〜29.5m・全4材質・排水3パターン・指定割付・木造後付け・15m超JP表記まで実装済み。ブラウザデモは本番稼働中・Windowsアプリ(Tauri exe)はデスクトップショートカットから起動可能。<b>現在はv2(Rust+形式証明)への基盤移行フェーズ</b> — M1(全コアのRust移植・出力バイト一致)とM2(寸法ルールの全称証明55定理)まで完了しています。<br><br>
-  <b>完成までに残っていること(依存関係の順):</b>
-  <ol style="margin:6px 0 0 20px">
-    <li><b>【完了】Windows実機検証・文字化け修復(12/26)</b> — JW_CAD全件正常・DWG TrueView(AutoCAD同一エンジン)で開通確認済み。SHXフォント構成で日本語完全表示</li>
-    <li><b>【完了】父親指摘の文字配置修復(12/28)</b> — 「ボックス内文字が中央から下にずれる」「寸法値の位置が規約と違う」の根本原因(DXF出力が全テキストに垂直中央を固定出力)を特定・修復。実納品13図面3,260テキストから整列データを厳密復元し、TrueView拡大目視でボックス中央・寸法線上を全て確認。<b>修正版v2 DXFを父親へ送付済み</b></li>
-    <li><b>【完了】分割配分・排水の実装反映(12/25-28)</b> — 父親回答の決定的ルール(センター分割・レールは右・8000超3分割・カバー対称優先・落とし口30φ/200mm)は全て実装済み・形式spec化済み</li>
-    <li><b>【完了】v2 M1+M2(12/28-29)</b> — 生成コア全9ファイルをRustへ移植(出力バイト一致・速度6〜12倍)。寸法ルールにAnTT全称証明55定理を完備(7,406宣言・拒否0) — 全テストをすり抜けていた実バグ2系統を証明チェッカーが検出・修復済み。全4,946構成でv1≡v2を機械検証</li>
-    <li><b>【進行中】Rattleコンパイラbootstrap実測(12/29開始)</b> — 『32GiB要求で本機不可』の前回判定を、低メモリ手順(swap39Gi+並列制限)で実測検証中。<b>Stage 0完走(56分)→Stage 1 names解決完走(76/76)→MIR生成(2,679バッチ・~54.0k項処理済)進行中</b>。並行して verify/rattle/ の実装ドラフト+形式specを完成域まで仕上げ、<b>spec↔JS一致(1,040 L値)をコンパイラ不要のshadow検査で11,548宣言全admittedで機械担保済み</b> — 不変条件ドラフトは計4回の監査(生成名規約・decl形・意味照合)で実害5件を.dev前に潰し済み、コンパイラ起動次第そのまま証明ループに入れる状態</li>
-    <li><b>【未着手】v2 M3: 証明範囲の拡大</b> — カーネル2関数以外への証明拡大が次段</li>
-    <li><b>【相手待ち】父親のv2再レビュー回答</b> — 修正版DXF(12/28送信)での確認結果待ち。アルフィンへの回答も父親経由で進行中</li>
-  </ol>
-  <div style="margin-top:8px;color:#5b6b7f;font-size:12px">実装可能なものは全て実装済みです。残りは「Rattle実測ビルドの完走可否(進行中)」「M3証明拡大」「父親側の回答待ち(v2レビュー・w29500配分)」「参照実績が物理的に存在しない項目(サポートポール/LED/T材大サイズ)」のみです。</div>
+<div class="card" style="font-size:13px;line-height:1.8">
+
+<b>結論: 図面を自動生成する技術は完成しています(v1.0.0リリース済み)。</b><br>
+実際の納品図面13案件を「正解データ」として数値突合済み。長さ900mm〜29.5m・全4材質・排水3パターン・指定割付・木造後付け・15m超JP表記まで実装済みです。<br>
+ブラウザデモは本番稼働中、Windowsアプリはデスクトップのショートカットから起動できます。<br>
+現在は「図面は完成済み」の上で、<b>品質基盤の強化(v2: Rust移植+数学的証明)</b>を進めています — M1・M2が完了し残りはM3のみです。<br><br>
+
+<b>完成までに残っていること:</b>
+<ol style="margin:8px 0 0 20px;line-height:1.85">
+  <li><b>【進行中】v2 M3: 証明範囲の拡大</b><br>
+  　寸法ルールのうち証明済みなのはボルト配置と分割計算の2つ。残りのルール(端部パネル・配置ロジック等)にも数学的証明を拡げる作業です。これが終わればv2移行は完了です</li>
+  <li><b>【実験中】Rattleコンパイラのビルド実測</b><br>
+  　将来の証明基盤になりうる新言語のコンパイラをこのPCで組み立てられるか検証中(ページ最上部のバーが進捗)。<b>これは成功・失敗どちらでも開発に支障のない将来投資です</b></li>
+  <li><b>【回答待ち】父親のレビュー(最新=12/29送信のRust版図面)</b><br>
+  　12/26初期版への指摘(文字ずれ等)は全て修復済み。修復版を経て12/29にRust版で生成した最新図面を送付済みで、その確認結果を待っています。届き次第、内容を反映します</li>
+  <li><b>【回答待ち】アルフィンへの実現可否回答</b><br>
+  　「自動作図できます」の回答内容は父親へLINE送信済み。父親側でアルフィンと進めてもらう段階です</li>
+</ol>
+
+<div style="margin-top:10px;color:#5b6b7f;font-size:12px;line-height:1.7">
+開発側で実装可能なものは全て実装済みです。残りは上記4件のみ — うち2件は外部(父親)の回答待ちです。<br>
+なお第2〜4段階の拡張(サポートポール・LED)は「将来ステップ」として完成度の計算から外して管理しています(実績図面が存在せず今は作れないため)。</div>
+</div>
+
+<h2>v2移行(Rust+形式証明+Rattle) — 何を目指しているか</h2>
+<div class="card" style="font-size:13px;line-height:1.8">
+<b>図面自体は完成済みです。では何故まだ作り続けているのか</b> — 目的は「これから先も壊れない・速い・数学的に正しいと保証できる土台」に乗り換えることです。3本立てで進めています:<br><br>
+
+<b>① Rust移植(M1=完了)</b><br>
+図面エンジンをJavaScriptからRust言語へ書き換え。効果: 速度7.5〜12倍・型ミスをビルド時にコンパイラが却下(動かすまで分からないJSと違う)・単体exeで配布が軽い。<b>出力図面は全バイト一致 — 図面の中身は一切変わっていません</b><br><br>
+
+<b>② 形式証明(M2=完了 / M3=これから)</b><br>
+「ボルト間隔は必ず199.7mm系になる」「分割は必ず正しい位置に来る」といった寸法ルールを、テスト(サンプル確認)ではなく<b>数学的証明で全サイズについて保証</b>する仕組み。証明チェッカーAnTTが55定理を機械検証済み(拒否ゼロ)。途中で全テストをすり抜けていた実バグ2件を証明チェッカーが発見・根絶しました — 「証明は飾りではなく実際にバグを捕える網」であることを実証済みです。M3では対象を残りのルール全体へ拡げます<br><br>
+
+<b>③ Rattle(実験中)</b><br>
+証明機能を言語自体に内蔵した次期基盤の研究言語。成功すれば「実装を書く=同時に証明される」世界に近づきます。<b>ただし研究プレビュー段階の外部ソフトで、今のbootstrap実験が失敗しても①②で目的は達成済み</b> — あくまで将来の選択肢を広げる実験です。ページ最上部の進捗バーがこのビルドです<br><br>
+
+<div style="color:#5b6b7f;font-size:12px">方向性のまとめ: 図面が出る(完成済) → 速く壊れにくく(①) → 正しさを数学で保証(②) → さらに強い証明基盤の探索(③)。①②が本線で、③はオプションです。</div>
 </div>
 
 <h2>v1(JS) vs v2(Rust) 性能比較 — 実測データ</h2>
@@ -238,6 +280,8 @@
   <span><i style="background:#9aa7b5"></i>未着手</span>
   <span><i style="background:#e8a13c"></i>回答待ち</span>
   <span><i style="background:#e05252"></i>ブロック</span>
+  <span><i style="background:#b48ec9"></i>将来(段階2-4・完成度対象外)</span>
+  <span><i style="background:#3f7a52"></i>ビジネス(開発対象外)</span>
 </div>
 
 <h2>タスク一覧</h2>
@@ -248,6 +292,13 @@
     <thead><tr><th>状態</th><th>カテゴリ</th><th>タスク</th><th>フェーズ</th></tr></thead>
     <tbody></tbody>
   </table></div>
+</div>
+
+<h2>ビジネス側のタスク(開発対象外 — 前田のアクション)</h2>
+<div class="card" style="font-size:13px;line-height:1.8">
+開発の完成度計算には含めない別枠です。開発が一段落したら、ビジネスサイドで進めるステップ:
+<div id="biztasks" style="margin-top:6px"></div>
+<div style="margin-top:8px;color:#5b6b7f;font-size:12px">想定の流れ: 開発一段落 → アルフィンの社長と面談 → デモ提示 → 契約・価格交渉。これらはソフト開発ではなく人間の商談アクションなので、開発ダッシュボードの完成度には影響しません。</div>
 </div>
 
 <h2>確認事項の状況(T1-T7は回答済み・T8/T9は実装済みのため確認用)</h2>
@@ -274,7 +325,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 16:05",
+  updated: "2026-12-29 16:45",
   lastCycle: "2026-12-29 14:33",
   startDate: "2026-12-17",
 
@@ -359,8 +410,10 @@ const DATA = {
     {cat:"UI", title:"B2 排水仕様の入力(なし/両端/右/左+口径)", status:"done", done:"2026-12-24", phase:"B", created:"2026-12-24", note:"落とし口の口径・形状は標準部品か要確認(次回質問候補)"},
     {cat:"DXF", title:"文字化け修正(フォントを実納品SHX構成へ)", status:"done", phase:"A", created:"2026-12-26", done:"2026-12-26", note:"実害報告(AutoCADで文字化け)を受けGOTHICスタイルをmsgothic.ttc→simplex.shx+extfont2.shxビッグフォント構成へ変更(実納品ad2s_templateと同定義)。TrueView 2025で日本語完全表示を実機確認。修正版D1000xW4000をmaeda@alfin.co.jpへ送信済み(SENT 1a2b1dfd5d9fe809・12/26 19:22 JST)"},
     {cat:"検証", title:"TauriアプリのWindowsネイティブビルド実証", status:"done", phase:"B", created:"2026-12-26", done:"2026-12-26", note:"前田明示指示。SAC(未署名exeブロック)を回避するWSL cargo-xwinルート(rust-lld+xwin splat MSVC CRT/SDK)を構築しawningcad.exe(13MB)ビルド成功・WebView2 UI完動を実機確認。--export-dxfヘッドレス出力モード実装済み。新規ビルドのローカル実行はSAC解除(設定→アプリとブラウザーの制御)待ち"},
-    {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"waiting", phase:"B", created:"2026-12-24", note:"T6回答の転記元。12/26に父親へメールで正式依頼済み(作図依頼書の写し+あわせて壁4種/ポール/LED/T材長尺の実績有無も確認) — 回答到着待ち"},
-    {cat:"要件", title:"父親によるW4000確認用DXFのレビュー結果", status:"waiting", phase:"B", created:"2026-12-26", note:"12/28 16:13に父親から返信着弾: 旧版をAutoCAD 2026で印刷したPDF添付で「寸法線の欠如・文字位置にズレ」の指摘+使用中CADの質問。幾何照合で描画欠落0(寸法線83/83)を実証する一方、「文字位置ズレ」は実バグと確定 — 全TEXTの垂直揃えコード(group73)がmiddle固定で、父のCADでは全文字が0.35×字高分だけ下に沈んでいた(実測で裏付け・自前レンダラでは検出不能な盲点)。valign修復を実装中で、修復版DXFを改めて送付予定(16:58再送分は修正前)。CAD質問には自作エンジン+TrueView/JW_CAD検証と回答済み"},
+    {cat:"要件", title:"作図依頼書フォーマットの入手(タイトル欄項目の確定)", status:"done", done:"2026-12-29", phase:"B", created:"2026-12-24", note:"T6回答の転記元。12/26に父親へメールで正式依頼済み(作図依頼書の写し+あわせて壁4種/ポール/LED/T材長尺の実績有無も確認) — 回答到着待ち",
+      note:"不要と判断(12/29 前田): 実納品13案件は全てほぼ同一の図枠 — その図枠をそのまま雛形として使うため作図依頼書の実物入手は不要。表題欄の項目は13案件の図枠から読み取って確定する"},
+    {cat:"要件", title:"父親による確認用DXFのレビュー結果(最新=12/29送信のRust版)", status:"waiting", phase:"B", created:"2026-12-26", note:"12/28 16:13に父親から返信着弾: 旧版をAutoCAD 2026で印刷したPDF添付で「寸法線の欠如・文字位置にズレ」の指摘+使用中CADの質問。幾何照合で描画欠落0(寸法線83/83)を実証する一方、「文字位置ズレ」は実バグと確定 — 全TEXTの垂直揃えコード(group73)がmiddle固定で、父のCADでは全文字が0.35×字高分だけ下に沈んでいた(実測で裏付け・自前レンダラでは検出不能な盲点)。valign修復を実装中で、修復版DXFを改めて送付予定(16:58再送分は修正前)。CAD質問には自作エンジン+TrueView/JW_CAD検証と回答済み",
+      note:"最新の時系列: 12/26初期版へのレビュー指摘(寸法線欠如・文字ずれ)→全て修復→12/28に修復版v2送信→<b>12/29にRust版エンジン生成の最新図面を送信</b>(前回版と日付以外バイト一致を検証済み)。現在はこの最新版での実機確認・レビュー回答待ち。回答が来たら内容を反映"},
     {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
       note:"完了: Windowsインストーラ(NSIS exe)がGitHub Actionsで自動ビルド・リリース公開済み"},
@@ -413,8 +466,8 @@ const DATA = {
       note:"完了(12/27): compose()に入力検証が無く L=0/-100/NaN/文字列・D=100/2000/NaN でも例外なしで図面を返していた実害を確認し、L<900・D<300・D>1000・非有限値でthrow化(L上限はoverSheet警告の担域)。併せて3件の同類欠陥を修正: ①--tip t(小文字)が厳密比較に落ちてS材図面を出力しつつファイル名はad2t_になる不整合 → tip大文字正規化+ファイル名連動 ②未知のtip/drainがサイレントにS材/排水なしへフォールバック → unknownTip/unknownDrainフラグを新設しCLI/画面警告へ配線 ③CLIの「検証範囲900-4000」警告が長尺実装済みなのに全L>4000に出ていた陳腐化 → 実績上限29500基準に修正。アプリのヘッドレス出力経路でもtip/drain値のガードを追加し、main.rs既定値drain=noneに合わせ画面の排水選択肢へ「排水なし」を追加。regression65・golden377・衝突生成側0・プローブ93構成0+ドメイン15件全ok。レビュー: docs/review_input_validation.md"},
 {cat:"UI", title:"入力検証第2弾 — 壁種/割付縮退形の警告フラグ + N30長尺の寸法重版修正", status:"done", phase:"B", created:"2026-12-27", done:"2026-12-27",
       note:"完了(12/27): サイレント誤出力3系統を撲滅 — ①存在しない壁種を指定しても警告なしに標準図面が出ていた → unknownWallフラグ ②割付指定が1区画だけ等の成立しない形でも黙って自動配分に切替わっていた → splitSpecRejected表面化+CLIにも警告配線 ③1P(≦200mm)の縮退セグメント指定でジョイント寸法が注記に重版 → degenerateSplitフラグ。併せてN30シートの実績未確認域(L≳7000)で寸法値が焼込みラベル列(吊元レール寸法/ボルトピッチ)に重版する実害を修正 — ビュー左端を実績下界2925へクランプ(G材は別寸法系で除外・w9000実績整合)。クランプ不能域・右側注記帯に届く域はn30Crowded警告。タイトル枝番セル(124幅)に縮小床h12でも収まらず枠を貫通していた欠陥も床6へ緩和で解消。レンダリング目視3枚確認。regression65・golden377・衝突0・プローブ129構成0・bundle/deploy/dxf全緑。レビュー: docs/review_input_validation_2.md"},
-    {cat:"第2+", title:"E2 サポートポール(第3段階)", status:"blocked", phase:"E", created:"2026-12-24", note:"父親回答(12/26)で**第2段階スコープと正式確定** — 第1段階の図面は壁種類を指定しない。鉄骨/RC/ALC/ECPの実績図面は第2段階着手時に入手"},
-    {cat:"第2+", title:"E3 LED照明(第4段階)", status:"blocked", phase:"E", created:"2026-12-24", note:"参照図面が1件も存在しないため実装物理的に不可能。実績入手が唯一の解除条件"},
+    {cat:"第2+", title:"E2 サポートポール(第3段階)", status:"future", phase:"E", created:"2026-12-24", note:"父親回答(12/26)で**第2段階スコープと正式確定** — 第1段階の図面は壁種類を指定しない。鉄骨/RC/ALC/ECPの実績図面は第2段階着手時に入手"},
+    {cat:"第2+", title:"E3 LED照明(第4段階)", status:"future", phase:"E", created:"2026-12-24", note:"参照図面が1件も存在しないため実装物理的に不可能。実績入手が唯一の解除条件"},
     {cat:"検証", title:"出荷バンドル同期ガード(tests/bundle_fresh.js)", status:"done", phase:"A", created:"2026-12-26", done:"2026-12-26",
       note:"完了: app/uiバンドルがコア改修(a77aa40)後に未再生成で陳腐化していた実害を修正。再発防止にバンドル再実行→dist/app/uiバイト比較の自動ガードを恒久化"},
     {cat:"検証", title:"詳細ライブラリDXFと生成スタンプの数値突合", status:"done", phase:"A", created:"2026-12-26", done:"2026-12-26",
@@ -444,8 +497,9 @@ const DATA = {
     // --- ビジネス ---
     {cat:"Biz", title:"アルフィンへの実現可否回答<span style=\"white-space:nowrap\">(12/25父親へLINE送信済み)</span>", status:"done", phase:"F", created:"2026-12-21", done:"2026-12-25",
       note:"完了: 12/25に前田美好へLINE送信済み。こちらの行動は完了 — その後の契約進展は別タスク(デモ提示→契約交渉)で追跡"},
-    {cat:"Biz", title:"第1段階試作のデモ提示→契約・価格交渉", status:"todo", phase:"F", created:"2026-12-24"},
-    {cat:"Biz", title:"図面データ利用許諾の確認(参考資料の使用範囲)", status:"todo", phase:"F", created:"2026-12-24"},
+    {cat:"Biz", title:"第1段階試作のデモ提示→契約・価格交渉", status:"biz", phase:"F", created:"2026-12-24"},
+    {cat:"Biz", title:"図面データ利用許諾の確認(参考資料の使用範囲)", status:"done", done:"2026-12-29", phase:"F", created:"2026-12-24",
+      note:"解決(12/29 前田判断): 父親(アルフィン開発担当部長)が正式な依頼メールで実納品図面を検討用に送付 — 自動作図の開発・検証への利用許諾は正式に得られている。なお社外公開・配布は別問題なので、公開ページへの掲載は必要最小限に留める運用は継続"},
     {cat:"検証", title:"生成DXFの実機再検証 — 現行出力14構成をaccoreconsole(AutoCAD同一エンジン)で全件開通確認", status:"done", phase:"A", created:"2026-12-27", done:"2026-12-27",
       note:"完了(12/27): 12/26のAutoCAD互換検証以降に加わった全変更(排水コールアウト・壁種スタンプ・色セル・N30先端詳細・タイトルfit・命名規則)を含む現行生成DXFを、DWG TrueView 2025同梱accoreconsole(AutoCAD同一エンジン V.58)で再検証 — 14構成(N20-80全シート×S/T/N/G材×排水4×壁種5×指定割付×色×長タイトル)全件が正常オープン・全図再生・画層21層列挙・エラー0。検証を定型ツール化(tools/accore_verify.ps1)し、破損DXFでFAIL検出をネガティブ実証。TrueViewにAUDITコマンドが無いことを発見し、開通+全図再生+画層列挙の代理判定を設計 — 構造検証はezdxf側と住分け"},
     {cat:"検証", title:"出力サニティ監査スイープ(第10波) — 図面データの重複・枠外・退化・文字コードの健全性を912構成で総掃引し実害5件修正", status:"done", phase:"B", created:"2026-12-28", done:"2026-12-28",
@@ -694,15 +748,24 @@ DATA.inventory = [
 
 /* ============ /DATA ============ */
 
-const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回答待ち", blocked:"ブロック", out:"スコープ外"};
+const STNAME = {done:"完了", doing:"進行中", todo:"未着手", waiting:"回答待ち", blocked:"ブロック", out:"スコープ外", future:"将来(段階2-4)", biz:"ビジネス"};
 const $ = s => document.querySelector(s);
 
 document.getElementById("upd").textContent = "最終更新: " + DATA.updated + " JST";
 
+/* markdown風 **太字** をHTMLへ変換(データ内の表記ゆれ吸収) */
+(function(){
+  const md = v => typeof v==="string" ? v.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>") : v;
+  DATA.tasks.forEach(t=>{ t.note=md(t.note); t.title=md(t.title); });
+  (DATA.events||[]).forEach(e=>{ e.t=md(e.t); });
+  (DATA.inventory||[]).forEach(i=>{ i.expl=md(i.expl); });
+  (DATA.phases||[]).forEach(ph=>{ ph.plain=md(ph.plain); ph.blocker=md(ph.blocker); ph.next=md(ph.next); });
+})();
+
 /* live: 進行中の長時間作業 — 進捗バー付き表示 */
 (function(){
   const box=document.getElementById("live");
-  const t=DATA.tasks.filter(x=>x.status!=="out");
+  const t=DATA.tasks.filter(x=>x.status!=="out"&&x.status!=="future"&&x.status!=="biz");
   const dn=t.filter(x=>x.status==="done").length, tt=t.length;
   const opct=Math.round(dn/tt*100);
   let h=`<div class="livecard loverall"><div class="ltitle"><span>全体完成度</span><b style="color:#2e9e5b">${opct}%</b><span style="font-weight:400;color:#5b6b7f;font-size:12px">(${dn}/${tt}タスク)</span></div>`
@@ -757,7 +820,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     const d0 = new Date(String(t.created||DATA.startDate).slice(0,10)+"T00:00:00+09:00");
     return Math.max(0, Math.round((parseUpd()-d0)/86400000));
   };
-  const t = DATA.tasks.filter(x=>x.status!=="out");
+  const t = DATA.tasks.filter(x=>x.status!=="out"&&x.status!=="future"&&x.status!=="biz");
   const done = t.filter(x=>x.status==="done").length;
   const total = t.length;
   const pct = Math.round(done/total*100);
@@ -838,7 +901,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
 (function(){
   $("#phases").innerHTML = DATA.phases.map(p=>{
     const tsAll = DATA.tasks.filter(t=>t.phase===p.key);
-    const ts = tsAll.filter(t=>t.status!=="out"); // スコープ外は分母から除外
+    const ts = tsAll.filter(t=>t.status!=="out"&&t.status!=="future"&&t.status!=="biz"); // スコープ外・将来・ビジネスは分母から除外
     const done = ts.filter(t=>t.status==="done").length;
     const pct = ts.length? Math.round(done/ts.length*100) : 0;
     const hasBlocker = ts.some(t=>t.status==="blocked"||t.status==="waiting") || (p.blocker && pct<100);
@@ -886,7 +949,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     if(d>today) break;
     let total=0, done=0;
     for(const t of DATA.tasks){
-      if(t.status==="out") continue; // スコープ外は残数に含めない
+      if(t.status==="out"||t.status==="future"||t.status==="biz") continue; // スコープ外・将来段階・ビジネスは残数に含めない
       if(t.created && t.created<=ds){ total++; const dd=t.done||t.completed; if(dd && dd<=ds) done++; }
     }
     series.push({d:ds, total, done, rem:total-done});
@@ -894,7 +957,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const cur = series[series.length-1];
   const totalNow = cur.total;
   const W=Math.max(560, days.length*16), H=240, PL=34, PB=30, PT=18, PR=16;
-  const maxV = Math.max(totalNow, ...series.map(s=>s.rem), 5);
+  const maxV = Math.ceil(Math.max(...series.map(s=>s.rem), 5)*1.12); // 実績ピーク+12%の余白(理想線の起点はクリップされる)
   const x = d => PL + (W-PL-PR) * ((d-start)/(target-start));
   const xi = i => x(days[i]);
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
@@ -920,16 +983,18 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const base = `${x(parse(cur.d))},${y(0)} ${x(start)},${y(0)}`;
   g += `<polygon points="${pts} ${base}" fill="#2f7fd6" opacity="0.10"/>`;
   g += `<polyline points="${pts}" fill="none" stroke="#2f7fd6" stroke-width="2.5" stroke-linejoin="round"/>`;
-  series.forEach((s)=>{
-    g += `<circle cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6"><title>${s.d}: 残${s.rem}件(完了累積${s.done})</title></circle>`;
+  series.forEach((s,si)=>{
+    g += `<circle class="bdpt" data-si="${si}" cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="7" fill="transparent" style="cursor:help"/>`;
+    g += `<circle cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6" pointer-events="none"/>`;
   });
   // スコープ増の注記
   for(let i=1;i<series.length;i++){
     const inc = series[i].total - series[i-1].total;
     if(inc>=3){
       const xx = x(parse(series[i].d));
-      g += `<line x1="${xx}" y1="${y(series[i].rem)}" x2="${xx}" y2="${y(maxV)}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
-      g += `<text x="${xx-4}" y="${y(maxV)+11}" font-size="9" fill="#e8a13c" text-anchor="end">+${inc}件</text>`;
+      g += `<line x1="${xx}" y1="${y(series[i].rem)}" x2="${xx}" y2="${PT+4}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
+      const alt = (i%2===0)? -4 : 10;
+      g += `<text x="${xx+alt}" y="${PT+11}" font-size="9" fill="#e8a13c" text-anchor="${alt<0?"end":"start"}">+${inc}件</text>`;
     }
   }
   // 今日マーカー
@@ -938,17 +1003,46 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   // 終端ラベル
   const pct = cur.total? Math.round(cur.done/cur.total*100):0;
   g += `<text x="${x(today)-5}" y="${y(cur.rem)-8}" font-size="12" font-weight="bold" fill="#2f7fd6" text-anchor="end">残り${cur.rem}件</text>`;
-  g += `<text x="${PL}" y="${PT-5}" font-size="10" fill="#1d7a3f">完了累積${cur.done}件(${pct}%)</text>`;
   g += "</svg>";
-  $("#burndown").innerHTML = g;
+  $("#burndown").innerHTML = g + `<div style="font-size:11px;color:#1d7a3f;margin-top:2px">完了累積 <b>${cur.done}件</b>(${pct}%) ／ 全${cur.total}件中・残り${cur.rem}件 — グラフの点にマウスを乗せるとその日の増減が出ます</div>`;
+
+  /* 日別リッチツールチップ */
+  const tip=document.createElement("div");
+  tip.className="rtip";
+  document.body.appendChild(tip);
+  const escT = v => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  document.querySelectorAll("#burndown .bdpt").forEach(el=>{
+    el.addEventListener("mouseenter",()=>{
+      const si=+el.dataset.si, sd=series[si], prev=series[si-1];
+      const added=DATA.tasks.filter(t=>t.created===sd.d && t.status!=="out" && t.status!=="future" && t.status!=="biz");
+      const doneToday=DATA.tasks.filter(t=>(t.done||t.completed)===sd.d && t.status!=="out" && t.status!=="future" && t.status!=="biz");
+      const strip=v=>String(v).replace(/<[^>]+>/g,"");
+      const short=(v,n)=>{v=strip(v);return v.length>n?v.slice(0,n)+"…":v;};
+      let rows="";
+      if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋追加${added.length}件:</div>`+added.slice(0,5).map(t=>`<div class="tt-title" style="font-weight:400">・${escT(short(t.title,46))}</div>`).join("")+(added.length>5?`<div class="tt-empty">…他${added.length-5}件</div>`:"");
+      if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓完了${doneToday.length}件:</div>`+doneToday.slice(0,5).map(t=>`<div class="tt-title" style="font-weight:400">・${escT(short(t.title,46))}</div>`).join("")+(doneToday.length>5?`<div class="tt-empty">…他${doneToday.length-5}件</div>`:"");
+      if(!rows) rows=`<div class="tt-empty">この日は増減なし(開発は進行中だがタスクの区切り増減はなかった日)</div>`;
+      const delta = prev? sd.rem-prev.rem : 0;
+      tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2f7fd6"></span>${sd.d} — 残り${sd.rem}件${prev?` (前日比${delta>0?"+":""}${delta})`:""}</div>`
+        +`<div class="tt-meta">タスク総数${sd.total}件 ／ 完了累積${sd.done}件</div>`+rows;
+      const r=el.getBoundingClientRect();
+      tip.style.display="block";
+      const tw=tip.offsetWidth, th=tip.offsetHeight;
+      let x=Math.min(r.left, window.innerWidth-tw-12); x=Math.max(8,x);
+      let y=r.bottom+8;
+      if(y+th>window.innerHeight-8) y=r.top-th-8;
+      tip.style.left=x+"px"; tip.style.top=y+"px";
+    });
+    el.addEventListener("mouseleave",()=>{tip.style.display="none";});
+  });
 })();
 
 /* breakdown: stacked horizontal bars per category — hoverで中身のタスク表示・クリックで一覧連動 */
 (function(){
   const cats = [...new Set(DATA.tasks.map(t=>t.cat))];
   const order = ["doing","blocked","waiting","todo","out","done"];  // バー内の表示順は従来通りdone先頭が自然なので描画時は別順
-  const drawOrder = ["done","doing","todo","waiting","blocked","out"];
-  const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252",out:"#7c6aa8"};
+  const drawOrder = ["done","doing","todo","waiting","blocked","future","biz","out"];
+  const colors = {done:"#2e9e5b",doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252",out:"#7c6aa8",future:"#b48ec9",biz:"#3f7a52"};
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   const rows = cats.map(c=>{
     const ts = DATA.tasks.filter(t=>t.cat===c);
@@ -974,7 +1068,9 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const STPLAIN = {
     done:"完了", doing:"進行中 — 今まさに作業しているタスク", todo:"未着手 — これからやるタスク",
     waiting:"回答待ち — 外部(父親・アルフィン等)からの回答・資料を待っている状態",
-    blocked:"ブロック — 参照図面や環境が無くて進められない状態", out:"スコープ外"
+    blocked:"ブロック — 参照図面や環境が無くて進められない状態", out:"スコープ外",
+    future:"将来 — 第2〜4段階の拡張タスク。実績図面や契約が揃う未来のステップで、現在の完成度計算には含めない",
+    biz:"ビジネス — 開発ではなく前田が行う商談・契約アクション。開発の完成度計算には含めない"
   };
   box.querySelectorAll(".bd-seg").forEach(seg=>{
     const show = ()=>{
@@ -1018,12 +1114,12 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
 /* tasks table + filters (種類=カテゴリ / 状態=status 2軸絞込、サマリーカードからも連動) */
 (function(){
   const cats = ["すべて", ...new Set(DATA.tasks.map(t=>t.cat))];
-  const sts = ["すべて","doing","todo","waiting","blocked","done","out"];
+  const sts = ["すべて","doing","todo","waiting","blocked","future","biz","done","out"];
   let cur = "すべて", curSt = "すべて";
   const render = ()=>{
     const rows = DATA.tasks.filter(t=>(cur==="すべて"||t.cat===cur)&&(curSt==="すべて"||t.status===curSt))
       .sort((a,b)=>{
-        const o={doing:0,blocked:1,waiting:2,todo:3,out:4,done:5};
+        const o={doing:0,blocked:1,waiting:2,todo:3,future:4,biz:5,out:6,done:7};
         return o[a.status]-o[b.status];
       });
     $("#tasks tbody").innerHTML = rows.length ? rows.map(t=>
@@ -1103,9 +1199,34 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
   }).join("");
 })();
 
-/* timeline */
-$("#timeline").innerHTML = [...DATA.events].sort((a,b)=> b.d.localeCompare(a.d)).map(e=>
-  `<div class="ev"><div class="d">${e.d}</div>${e.t}</div>`).join("");
+/* biztasks: ビジネス側タスク一覧 */
+(function(){
+  const list = DATA.tasks.filter(t=>t.status==="biz");
+  $("#biztasks").innerHTML = list.length ? list.map(t=>
+    `<div style="border:1px solid #dce8de;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#f7fbf8">
+      <div style="font-weight:700;font-size:13px">${t.title}</div>
+      ${t.note?`<div style="font-size:12px;color:#5b6b7f;margin-top:3px;line-height:1.6">${t.note}</div>`:""}
+    </div>`).join("")
+    : '<div style="color:#5b6b7f;font-size:12px">現在ビジネス側の未完了タスクはありません</div>';
+})();
+
+/* timeline: 日付ごと折りたたみ(直近2日は開いた状態) */
+(function(){
+  const byDate = {};
+  [...DATA.events].sort((a,b)=> b.d.localeCompare(a.d)).forEach(e=>{
+    const day = String(e.d).slice(0,10);
+    (byDate[day]=byDate[day]||[]).push(e);
+  });
+  const days = Object.keys(byDate).sort((a,b)=>b.localeCompare(a));
+  $("#timeline").innerHTML = days.map((day,i)=>{
+    const evs = byDate[day];
+    const first = evs[0].t.replace(/<[^>]+>/g,"").slice(0,60);
+    return `<details class="tlday" ${i<2?"open":""}>
+      <summary><b>${day}</b> <span style="color:#5b6b7f;font-weight:400;font-size:11.5px">(${evs.length}件) ${first}…</span></summary>
+      <div style="margin:4px 0 10px">` + evs.map(e=>`<div class="ev"><div class="d">${e.d}</div>${e.t}</div>`).join("") + `</div>
+    </details>`;
+  }).join("");
+})();
 </script>
 </body>
 </html>
