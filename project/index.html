@@ -987,14 +987,19 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     g += `<circle class="bdpt" data-si="${si}" cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="7" fill="transparent" style="cursor:help"/>`;
     g += `<circle cx="${x(parse(s.d))}" cy="${y(s.rem)}" r="2.5" fill="#2f7fd6" pointer-events="none"/>`;
   });
-  // スコープ増の注記
+  // スコープ増の注記(衝突回避レーン付き)
+  let lblLanes=[-999,-999,-999,-999];
   for(let i=1;i<series.length;i++){
     const inc = series[i].total - series[i-1].total;
     if(inc>=3){
       const xx = x(parse(series[i].d));
       g += `<line x1="${xx}" y1="${y(series[i].rem)}" x2="${xx}" y2="${PT+4}" stroke="#e8a13c" stroke-width="1" stroke-dasharray="3,3"/>`;
-      const alt = (i%2===0)? -4 : 10;
-      g += `<text x="${xx+alt}" y="${PT+11}" font-size="9" fill="#e8a13c" text-anchor="${alt<0?"end":"start"}">+${inc}件</text>`;
+      let lane=0;
+      while(lane<4 && Math.abs(xx-lblLanes[lane])<36) lane++;
+      if(lane>3) lane=3;
+      lblLanes[lane]=xx;
+      const alt = (lane%2===0)? 5 : -33;
+      g += `<text x="${xx+alt}" y="${PT+11+lane*11}" font-size="9" fill="#e8a13c" text-anchor="${alt<0?"end":"start"}">+${inc}件</text>`;
     }
   }
   // 今日マーカー
