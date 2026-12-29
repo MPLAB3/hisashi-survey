@@ -169,7 +169,7 @@
     <li><b>【完了】父親指摘の文字配置修復(12/28)</b> — 「ボックス内文字が中央から下にずれる」「寸法値の位置が規約と違う」の根本原因(DXF出力が全テキストに垂直中央を固定出力)を特定・修復。実納品13図面3,260テキストから整列データを厳密復元し、TrueView拡大目視でボックス中央・寸法線上を全て確認。<b>修正版v2 DXFを父親へ送付済み</b></li>
     <li><b>【完了】分割配分・排水の実装反映(12/25-28)</b> — 父親回答の決定的ルール(センター分割・レールは右・8000超3分割・カバー対称優先・落とし口30φ/200mm)は全て実装済み・形式spec化済み</li>
     <li><b>【完了】v2 M1+M2(12/28-29)</b> — 生成コア全9ファイルをRustへ移植(出力バイト一致・速度6〜12倍)。寸法ルールにAnTT全称証明55定理を完備(7,406宣言・拒否0) — 全テストをすり抜けていた実バグ2系統を証明チェッカーが検出・修復済み。全4,946構成でv1≡v2を機械検証</li>
-    <li><b>【進行中】Rattleコンパイラbootstrap実測(12/29開始)</b> — 『32GiB要求で本機不可』の前回判定を、低メモリ手順(swap39Gi+並列制限)で実測検証中。<b>Stage 0完走(56分)→Stage 1 names解決完走(76/76)→MIR生成(2,679バッチ・~49.5k項処理済)進行中</b>。並行して verify/rattle/ の実装ドラフト+形式specを完成域まで仕上げ、<b>spec↔JS一致(1,040 L値)をコンパイラ不要のshadow検査で11,548宣言全admittedで機械担保済み</b> — 不変条件ドラフトも生成名規約のソース実証で監査済み、コンパイラ起動次第そのまま証明ループに入れる状態</li>
+    <li><b>【進行中】Rattleコンパイラbootstrap実測(12/29開始)</b> — 『32GiB要求で本機不可』の前回判定を、低メモリ手順(swap39Gi+並列制限)で実測検証中。<b>Stage 0完走(56分)→Stage 1 names解決完走(76/76)→MIR生成(2,679バッチ・~50.9k項処理済)進行中</b>。並行して verify/rattle/ の実装ドラフト+形式specを完成域まで仕上げ、<b>spec↔JS一致(1,040 L値)をコンパイラ不要のshadow検査で11,548宣言全admittedで機械担保済み</b> — 不変条件ドラフトも生成名規約のソース実証で監査済み、コンパイラ起動次第そのまま証明ループに入れる状態</li>
     <li><b>【未着手】v2 M3: 証明範囲の拡大</b> — カーネル2関数以外への証明拡大が次段</li>
     <li><b>【相手待ち】父親のv2再レビュー回答</b> — 修正版DXF(12/28送信)での確認結果待ち。アルフィンへの回答も父親経由で進行中</li>
   </ol>
@@ -262,8 +262,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-29 13:54",
-  lastCycle: "2026-12-29 13:54",
+  updated: "2026-12-29 14:12",
+  lastCycle: "2026-12-29 14:12",
   startDate: "2026-12-17",
 
   phases: [
@@ -494,6 +494,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2026-12-29 14:12", t:"<b>proofs/Invariants第3監査 — 実生成物・実稼働proofsと照合しDRAFT形が文書正規形であることを確定。bootstrapはMIR~50.9k項で健在</b>: コンパイラ自身のproofs実例(drafts/Root.antt・vec/app・driver/Modules.antt)と突合 — ①宣言形 abbrev pub f {𝓁} : f-given {𝓁,_} はREFERENCE L375の正規形そのもの・mod形もvec/app例と一字一致 ②measureはloop{}/while(#[total]配下)のみ必要で、19個のforループは不要・bump-measure既存で正しい ③measureは&変数を直接見る(.now無し) ④hidden parts解析: Vecの-read-Hiddenはrattleツリー全域に存在せず(VecDeque/HashMapにはある) → u64/bool/Vec/&[u64]のみのad2全関数はhidden binder不要見込み(要る場合.devエラーが全件列挙) ⑤lib.rt全20ループのフィールド名を命名規約で再照合・実害ゼロ。mock crate.given検査は不採用(given実形は.dev生成物のみが正)。GOALS_AUDIT.mdに第3監査節を追記"},
     {d:"2026-12-29 13:54", t:"<b>proofs/Invariants第2監査 — コンパイラソースで生成名規約を確定し実害3件を.dev前に修正。bootstrapはMIR~49.5k項で健在</b>: コンパイラ完走を待たず、生成名規約をrattleの一次ソース(derivation/names/loops.rt・proof-terms/unnamed.rt)から静的確定 — ラベル付きループのフィールド名はラベルそのもの、非ラベルはloop-&lt;var&gt;、イテレータ残部は&lt;var&gt;-iterator、measureは&lt;ループ名&gt;-measure、&参照は.now、usizeはℕ直写。規約照合で発見した実害を修正: ①segments-of不変条件がループ後のrail push分を欠落しentry時点で偽等式(証明不能)だった ②cand-buildsがムーブ走査で消費される now.cands を参照(未定義名) ③findBad走査のloop-iが⊤で some bad のspec対応が証明不能 — findBad/tryDs継続等式に強化。watcherインシデント: 生成時heredocがwsl引数マーシャリングで$(date)を展開し時刻を焼込んでいたのを検出 — 実行中スクリプトの遅延読込み対策として元バイトをmd5照合で復元、恒久対策の verify/rattle/watcher.sh をrepo化。check_specs 11,548宣言全admitted・regression 65/0・split_golden 377/0"},
     {d:"2026-12-29 13:23", t:"<b>.dev goal充足の前段資産を全て機械検証済みで投入 — bound補題11本+デフォルト戦術拡張+不変条件強化。bootstrapはMIR~44.7k項で健在</b>: コンパイラ完走を待たずにできる最大の前段として goal 監査を成果物化(GOALS_AUDIT.md・関数別棚卸+残リスク5件+open goal手順)。実装: ①specs/Split.anttに bound 補題11本を証明項付き追加 — twoGo戻りindex走査域・coverJoint2/railJoint2 index<n/≤n・shift/zigzag変換後長さ保存・length-distrib・requires大積→線形項抽出・u2jb sumL→大積形、umbrella再輸出連動(SPEC-CHANGEマーカー)。check_specs.sh: <b>全84宣言admitted・0拒否・0 hole・0警告</b> ②proofs/Lib.anttのdefault_tacticを (with_elements, ad2_bounds 約45補題+mul-le-mul族)へ拡張 — spec補題をデフォルト戦術に接続 ③proofs/Invariants de-coincide の passes/loop-dm に length/sumL保存連言 — ループ内 units_to_joint_bolts(&u) の requires「sumL u<2^64」を切出せるように。副次: .git内14件の破損blobを検出・再生成修復(コミット不能の原因を根絶)。残.dev依存はcrate.given生成名・積atom一致・Mem写像の実形のみ — bootstrap完走後はそのまま証明ループへ"},
     {d:"2026-12-29 11:50", t:"<b>Rattle bootstrap終盤 — Stage 1 names解決76/76完走→MIR生成フェーズ(2,679バッチ)へ移行</b>: Stage 0(56分)に続くStage 1(AnTT評価器上の自己コンパイル・全体の約8割)が全76コンパイル単位の名前解決を完了しMIR生成へ。メモリ7Gi空き・swap39Giで健全稼働中。完走検出はwatcher常駐化済み(bootstrap終了→stage4==stage5固定点検証→bazel run //:ad2.dev初回実行まで自動連鎖)。.dev残件はデフォルトtacticのgoal解消強度の1点のみ。副次: 12/29送信メールの二重送信(8秒差・同一内容2通)を検出しtroubles id80に登録 — 送信系の冪等チェック欠如として記録"},
