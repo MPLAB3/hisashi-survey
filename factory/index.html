@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動開発ファクトリー — 開発部長ダッシュボード</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f2f5f8;color:#24303e;font-size:14px}
+header{background:#fff;border-bottom:1px solid #dde4ec;padding:14px 20px}
+h1{font-size:19px;margin:0} h1 small{font-size:12px;color:#7a8a9e;font-weight:normal;margin-left:10px}
+main{max-width:1080px;margin:0 auto;padding:14px}
+h2{font-size:15px;margin:22px 0 8px;padding-left:9px;border-left:4px solid #2f7fd6}
+.card{background:#fff;border:1px solid #dde4ec;border-radius:8px;padding:12px 16px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:5px 7px;border-bottom:1px solid #eef2f6;text-align:left;vertical-align:top}
+th{font-size:11px;color:#7a8a9e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{text-align:center;padding:10px}
+.kpi .n{font-size:26px;font-weight:700}
+.kpi .l{font-size:11px;color:#7a8a9e}
+.upd{font-size:11px;color:#8a97a5;text-align:right}
+.note{font-size:12px;color:#5b6b7f;background:#f6f9fc;border-radius:6px;padding:8px 12px;margin-top:8px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}
+table{font-size:10.5px}
+td,th{padding:3px 4px;overflow-wrap:anywhere}
+h1{font-size:16px}}
+</style></head><body>
+<header><h1>自動開発ファクトリー — 開発部長ダッシュボード<small>チーム全体の成長を見張るページ(開発部長=Mac側エージェント専有・他サイクルは編集しない)</small></h1>
+<div class="upd">生成: 2026-12-30 10:22 JST — tools/gen_factory.py による自動再生成</div></header>
+<main>
+
+<h2>チームメイト(自動開発に関わる全エージェント)</h2>
+<div class="card"><table>
+<tr><th>メイト</th><th>場所</th><th>担当</th><th>ノウハウ供給先</th></tr>
+<tr><td>oceanos-win-devin</td><td>Windows/WSL</td><td>庇CAD自動開発(本隊)・Rattle証明</td><td>agentkit troubles.db</td></tr>
+<tr><td>WindowsデスクトップDevin</td><td>Windows</td><td>対話的な開発・検証</td><td>agentkit troubles.db</td></tr>
+<tr><td>開発部長(このページの管理者)</td><td>MacBook Pro</td><td>庇CAD統括・ノウハウ蓄積の管理・このページ</td><td>agentkit troubles.db</td></tr>
+<tr><td>イチゴ自動栽培エージェント(Mac)</td><td>MacBook Pro</td><td>Yanmar PJ(イチゴ収穫ロボット)</td><td><b>未配線 — 投入経路を作る必要あり</b></td></tr>
+<tr><td>イチゴ自動栽培エージェント(Win)</td><td>Windows</td><td>Yanmar PJ同</td><td><b>未配線 — 同上</b></td></tr>
+</table></div>
+
+<h2>① ノウハウ蓄積 — 教師データは増え続けているか</h2>
+<div class="grid3">
+<div class="card kpi"><div class="n" style="color:#2f7fd6">91</div><div class="l">累積トラブル教訓(件)</div></div>
+<div class="card kpi"><div class="n" style="color:#2e9e5b">7</div><div class="l">行動ルール化済み(件)</div></div>
+<div class="card kpi"><div class="n" style="color:#c2571a">0</div><div class="l">同じ原因で二度踏んだミス(種類) — これが減ると「賢くなった」証拠</div></div>
+</div>
+<div class="card"><b>日別の蓄積ペース(直近14日)</b><br><svg viewBox="0 0 560 170" style="width:100%;max-width:560px"><rect x="2" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-17: 0件</title></rect><text x="20" y="154" font-size="8" text-anchor="middle" fill="#99a">12-17</text><rect x="42" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-18: 0件</title></rect><rect x="82" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-19: 0件</title></rect><text x="100" y="154" font-size="8" text-anchor="middle" fill="#99a">12-19</text><rect x="122" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-20: 0件</title></rect><rect x="162" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-21: 0件</title></rect><text x="180" y="154" font-size="8" text-anchor="middle" fill="#99a">12-21</text><rect x="202" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-22: 0件</title></rect><rect x="242" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-23: 0件</title></rect><text x="260" y="154" font-size="8" text-anchor="middle" fill="#99a">12-23</text><rect x="282" y="140" width="36" height="0" rx="2" fill="#2f7fd6"><title>2026-12-24: 0件</title></rect><rect x="322" y="89" width="36" height="51" rx="2" fill="#2f7fd6"><title>2026-12-25: 9件</title></rect><text x="340" y="86" font-size="9" text-anchor="middle" fill="#445">9</text><text x="340" y="154" font-size="8" text-anchor="middle" fill="#99a">12-25</text><rect x="362" y="44" width="36" height="96" rx="2" fill="#2f7fd6"><title>2026-12-26: 17件</title></rect><text x="380" y="41" font-size="9" text-anchor="middle" fill="#445">17</text><rect x="402" y="21" width="36" height="119" rx="2" fill="#2f7fd6"><title>2026-12-27: 21件</title></rect><text x="420" y="18" font-size="9" text-anchor="middle" fill="#445">21</text><text x="420" y="154" font-size="8" text-anchor="middle" fill="#99a">12-27</text><rect x="442" y="10" width="36" height="130" rx="2" fill="#2f7fd6"><title>2026-12-28: 23件</title></rect><text x="460" y="7" font-size="9" text-anchor="middle" fill="#445">23</text><rect x="482" y="27" width="36" height="113" rx="2" fill="#2f7fd6"><title>2026-12-29: 20件</title></rect><text x="500" y="24" font-size="9" text-anchor="middle" fill="#445">20</text><text x="500" y="154" font-size="8" text-anchor="middle" fill="#99a">12-29</text><rect x="522" y="134" width="36" height="6" rx="2" fill="#2f7fd6"><title>2026-12-30: 1件</title></rect><text x="540" y="131" font-size="9" text-anchor="middle" fill="#445">1</text></svg>
+<b>累積の育ち</b><br><svg viewBox="0 0 560 148" style="width:100%;max-width:560px"><polyline points="0,140 43,140 86,140 129,140 172,140 215,140 258,140 302,140 345,127 388,103 431,73 474,40 517,11 560,10" fill="none" stroke="#2e9e5b" stroke-width="2.5"/><text x="556" y="20" font-size="13" text-anchor="end" fill="#2e9e5b" font-weight="bold">累積 91件</text></svg></div>
+<div class="card"><b>プロジェクト別の蓄積:</b> awningcad: 87件・agentkit: 2件・global: 2件<br>
+<span style="color:#c2571a;font-size:12px">※イチゴ(Yanmar)側のエントリがまだ無い/少ない場合、チームメイトの供給が止まっている証拠 — 部長が督促する対象</span></div>
+
+<h2>② ミスは減っているか — カテゴリ別の故障分析</h2>
+<div class="card"><table><tr><th>カテゴリ</th><th>件数</th><th></th></tr><tr><td>tooling</td><td style="text-align:right">15</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:120px"></div></td></tr><tr><td>testing</td><td style="text-align:right">7</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:56px"></div></td></tr><tr><td>automation</td><td style="text-align:right">7</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:56px"></div></td></tr><tr><td>process</td><td style="text-align:right">6</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:48px"></div></td></tr><tr><td>annotation</td><td style="text-align:right">4</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:32px"></div></td></tr><tr><td>verify-methodology</td><td style="text-align:right">2</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:16px"></div></td></tr><tr><td>tooling/silent-skip</td><td style="text-align:right">2</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:16px"></div></td></tr><tr><td>tooling/shell</td><td style="text-align:right">2</td><td><div style="background:#2f7fd6;height:8px;border-radius:3px;width:16px"></div></td></tr></table>
+<div class="note">読み方: 同じカテゴリの新規発生が止まれば「その種のミスは克服した」ことを意味する。件数が多いカテゴリは弱点の地図</div></div>
+
+<h2>③ 賢くなったか — 証明・検証の積み上げ</h2>
+<div class="grid2">
+<div class="card"><b>証明定理数の到達(コミット記録より)</b><table><tr><th>日付</th><th>到達</th></tr><tr><td>2026-12-30</td><td style="text-align:right">25定理</td></tr></table>
+<div class="note">Rattle/AnTTによる全称証明の積み上げ。「テストした例では正しい」から「全ての場合で正しい」へのカバー率が上がり続けている</div></div>
+<div class="card"><b>主な定量実績</b><table>
+<tr><td>AnTT検査の宣言数</td><td style="text-align:right"><b>97</b> 件を0拒否で通過</td></tr>
+<tr><td>証明が捕らえた実バグ</td><td style="text-align:right">2系統(0.1mm丸め・200mm退化図面) — 人間の全テストをすり抜けていたもの</td></tr>
+<tr><td>Rattleコンパイラ</td><td style="text-align:right">自力ビルド完走・SHA-256が公開参照値と一致(12/29 22:01)</td></tr>
+</table></div>
+</div>
+
+<h2>④ 速くなったか — 処理速度の定量</h2>
+<div class="card"><table>
+<tr><th>指標</th><th>v1(JavaScript)</th><th>v2(Rust)</th><th>倍率</th></tr>
+<tr><td>図面1枚の生成(900mm)</td><td>2.21秒</td><td>0.20秒</td><td><b>約11倍</b></td></tr>
+<tr><td>図面1枚の生成(29,500mm)</td><td>3.29秒</td><td>0.42秒</td><td><b>約8倍</b></td></tr>
+</table>
+<div class="note">ビルド面でも改善: Rattle bootstrapは初回11時間(通訳地帯+メモリ制約)だったが、完了後は45分で再構築可能。コンパイラ自体は使い回し資産化済み</div></div>
+
+<h2>⑤ チームの活動量 — 誰がどれだけ動いているか</h2>
+<div class="card"><b>awningcadリポジトリのコミット数(直近14日)</b><br><svg viewBox="0 0 560 170" style="width:100%;max-width:560px"><rect x="2" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-17: 0commit</title></rect><text x="20" y="154" font-size="8" text-anchor="middle" fill="#99a">12-17</text><rect x="42" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-18: 0commit</title></rect><rect x="82" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-19: 0commit</title></rect><text x="100" y="154" font-size="8" text-anchor="middle" fill="#99a">12-19</text><rect x="122" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-20: 0commit</title></rect><rect x="162" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-21: 0commit</title></rect><text x="180" y="154" font-size="8" text-anchor="middle" fill="#99a">12-21</text><rect x="202" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-22: 0commit</title></rect><rect x="242" y="140" width="36" height="0" rx="2" fill="#7c5cbf"><title>2026-12-23: 0commit</title></rect><text x="260" y="154" font-size="8" text-anchor="middle" fill="#99a">12-23</text><rect x="282" y="58" width="36" height="82" rx="2" fill="#7c5cbf"><title>2026-12-24: 69commit</title></rect><text x="300" y="55" font-size="9" text-anchor="middle" fill="#445">69</text><rect x="322" y="121" width="36" height="19" rx="2" fill="#7c5cbf"><title>2026-12-25: 16commit</title></rect><text x="340" y="118" font-size="9" text-anchor="middle" fill="#445">16</text><text x="340" y="154" font-size="8" text-anchor="middle" fill="#99a">12-25</text><rect x="362" y="60" width="36" height="80" rx="2" fill="#7c5cbf"><title>2026-12-26: 68commit</title></rect><text x="380" y="57" font-size="9" text-anchor="middle" fill="#445">68</text><rect x="402" y="71" width="36" height="69" rx="2" fill="#7c5cbf"><title>2026-12-27: 58commit</title></rect><text x="420" y="68" font-size="9" text-anchor="middle" fill="#445">58</text><text x="420" y="154" font-size="8" text-anchor="middle" fill="#99a">12-27</text><rect x="442" y="53" width="36" height="87" rx="2" fill="#7c5cbf"><title>2026-12-28: 74commit</title></rect><text x="460" y="50" font-size="9" text-anchor="middle" fill="#445">74</text><rect x="482" y="10" width="36" height="130" rx="2" fill="#7c5cbf"><title>2026-12-29: 110commit</title></rect><text x="500" y="7" font-size="9" text-anchor="middle" fill="#445">110</text><text x="500" y="154" font-size="8" text-anchor="middle" fill="#99a">12-29</text><rect x="522" y="125" width="36" height="15" rx="2" fill="#7c5cbf"><title>2026-12-30: 13commit</title></rect><text x="540" y="122" font-size="9" text-anchor="middle" fill="#445">13</text></svg></div>
+<div class="card"><b>イチゴ(Yanmar)側リポジトリのコミット(直近14日)</b><table><tr><th>リポジトリ</th><th>コミット数</th></tr><tr><td>ui_container</td><td style="text-align:right">0</td></tr><tr><td>common</td><td style="text-align:right">0</td></tr><tr><td>simulation_container</td><td style="text-align:right">0</td></tr><tr><td>robot_control_container</td><td style="text-align:right">0</td></tr><tr><td>core_container</td><td style="text-align:right">0</td></tr><tr><td>device_container</td><td style="text-align:right">0</td></tr></table>
+<div class="note">活動がゼロのメイトがいたら停止している — 部長が原因を調べて再起動する対象</div></div>
+
+<h2>⑥ 過去トラブル — 最新10件と再発防止策</h2>
+<div class="card"><table><tr><th>id</th><th>日付</th><th>カテゴリ</th><th>重さ</th><th>症状</th><th>再発防止策</th></tr><tr><td style="white-space:nowrap">id91</td><td style="white-space:nowrap">2026-12-30</td><td>stale-artifact/committed-bundle</td><td>3</td><td>夜間test-js CIのgateがf8e1c29で赤: コミット済み product/app/ui バンドルが product/core 3コミット分(paneltype/品番セ</td><td style="color:#2e7d4f">product/core または templates/stamps を変更するコミットの前に bundle_fresh/verify_stale/exe_fresh の3鮮度ゲート</td></tr><tr><td style="white-space:nowrap">id90</td><td style="white-space:nowrap">2026-12-29</td><td>verify-methodology</td><td>2</td><td>レビュー記録で「表題欄ラベルが実績と~170mmずれ(全シート共通)」と残課題化されたが、実測では全シート1mm以内で一致 — insert(group10)とalign_poin</td><td style="color:#2e7d4f">実績突合器は必ず描画位置正規化プリミティブ経由で作る。ワンオフ検証は変数参照バグで偽陰性(自己比較)も生むため恒常ツール化する。既知個体差はフィンガープリント登録で新規差のみ検出</td></tr><tr><td style="white-space:nowrap">id89</td><td style="white-space:nowrap">2026-12-29</td><td>verify-methodology</td><td>2</td><td>実績DXF突合で整列TEXTが「ずれ」と誤判定(8件偽陽性) — dxf.insert基準で比較したため</td><td style="color:#2e7d4f">DXFテキスト突合スクリプトを書く時は必ず「実アンカー解決(align_point fallback insert)」を両側に入れる。単発調査スクリプトでも省略しない — 調査の結</td></tr><tr><td style="white-space:nowrap">id88</td><td style="white-space:nowrap">2026-12-29</td><td>measurement</td><td>2</td><td>品番セル配置が仮説実装(収まればML左アンカー・溢れれば全セル中央寄せ)のままで、実納品規約(全件ゾーン中央揃えhal=4)と最大300mmずれ。品番値自体も実績と異なった</td><td style="color:#2e7d4f">焼込み/仮説配置ロジックは実納品入手後に必ず全件再突合する。テキスト位置規約はDXFのhalign/valign属性まで測定しないと真の規約(中央揃え vs 左アンカー)が判別でき</td></tr><tr><td style="white-space:nowrap">id87</td><td style="white-space:nowrap">2026-12-29</td><td>dashboard/misleading-metric</td><td>2</td><td>進捗ライブバーが『Rattleコンパイラ bootstrap 100%』と表示されたが実際はMIR工程だけが100%で、survey(不動点検証)・コード生成・Stage2-5が残</td><td style="color:#2e7d4f">ライブ進捗バーを実装するときは『%の分母は何か』をタイトルと同じスコープで定義し、部分工程の完了度を全体%として表示しない。単位(unit)に何の%か必ず明記する</td></tr><tr><td style="white-space:nowrap">id86</td><td style="white-space:nowrap">2026-12-29</td><td>defect-pattern</td><td>3</td><td>抽出元案件のケース依存テキストがスタンプ/静的シートJSONに焼込みのまま残り、逆型・別材・別色の案件で誤表記が出力される(実害例: N材w4400=100型なのに＜50パネル＞を</td><td style="color:#2e7d4f">生成DXFと実納品DXFのテキスト集合差分を定期実行し＜Nパネル＞のような条件依存表記を拾う。焼込みテキストは『案件パラメータで変わる値か』で棚卸しし、変わるものは全て書換経路を通</td></tr><tr><td style="white-space:nowrap">id85</td><td style="white-space:nowrap">2026-12-29</td><td>tooling/silent-skip</td><td>2</td><td>verify/{antt,rattle}のcheck*.shが依存バイナリ(antt)不在時にSKIPをstdoutへ出して exit 0 で終了 — macOS側クロス検証で「走</td><td style="color:#2e7d4f">検証スクリプトの『条件付きスキップ』は必ず専用の非ゼロexitコードかstderr明示で返す。exit 0は全項目実測合格のみ。新規検証スクリプト作成時はSKIP経路の終了コードを</td></tr><tr><td style="white-space:nowrap">id84</td><td style="white-space:nowrap">2026-12-29</td><td>verification/ordering</td><td>2</td><td>検証セット(out/accore・out/audit)が生成系より26分staleのまま6サイクル滞留 — verify_stale FAILは再生成→更にソース変更→同一コミット</td><td style="color:#2e7d4f">検証セットの再生成はそのサイクル内の生成系(product/**・stamps)への最終書込みの後に行う。コミット直前にnode tests/verify_stale.jsを再実行</td></tr><tr><td style="white-space:nowrap">id83</td><td style="white-space:nowrap">2026-12-29</td><td>proof-engineering/rattle</td><td>2</td><td>Invariants.antt の参照形2系統の実害: (1)所有ローカル Vec に now.idx.now と書くと .dev でフィールド不存在エラー(正形は now.idx</td><td style="color:#2e7d4f">不変条件を書く前に全変数を3分類する棚卸し: (a)&引数→x.now (b)&mut→x.old/x.new (c)所有/値→x。同名letのshadowingはinvarian</td></tr><tr><td style="white-space:nowrap">id82</td><td style="white-space:nowrap">2026-12-29</td><td>tooling/shell</td><td>2</td><td>wsl bash -lc "cat > /tmp/f <<'EOF' ... Tue Dec 29 13:57:19 JST 2026 ... EOF" のheredocクォートが</td><td style="color:#2e7d4f">wsl経由でファイルを書くときは常にstdin転送方式を使う。実行中の長期プロセスのスクリプトファイルは絶対に書き換えない。生成物のタイムスタンプは書き込み後に必ずcatで検証する</td></tr></table></div>
+
+<div class="note">このページは開発部長が管理。データは agentkit/troubles.db と各git履歴から実測生成 — 手入力の数値は無い。更新が止まっていたら部長の停止を意味する</div>
+</main></body></html>
