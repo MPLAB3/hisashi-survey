@@ -82,7 +82,7 @@
   .bd-total{width:30px; flex:none; font-size:11px; color:#5b6b7f}
   .bd-hint{font-size:11px; color:#5b6b7f; margin:2px 0 10px}
   /* rich tooltip (bdTip=ブレイクダウン, sumTip=サマリーカード) */
-  .rtip{position:fixed; z-index:99; display:none; max-width:430px; background:#fff; border:1px solid #c9d4e0;
+  .rtip{position:fixed; z-index:99; display:none; max-width:430px; max-height:70vh; overflow-y:auto; background:#fff; border:1px solid #c9d4e0;
          border-radius:10px; box-shadow:0 8px 28px rgba(20,40,80,.18); padding:10px 12px; font-size:12px; pointer-events:none}
   .rtip .tt-head{font-weight:800; font-size:12.5px; margin-bottom:5px; display:flex; align-items:center; gap:6px}
   .rtip .tt-dot{width:10px; height:10px; border-radius:2px; display:inline-block; flex:none}
@@ -281,10 +281,10 @@
 <div class="chartbox" id="burndown"></div>
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
-  <span><i style="background:repeating-linear-gradient(90deg,#9aa7b4 0 6px,transparent 6px 10px)"></i>理想線(毎日均等に進めた場合のペース)</span>
+
   <span><i style="background:#e8a13c"></i>スコープ増(タスク追加)</span>
 </div>
-<div class="note">monday.com式バーンダウン: 青の実績線がグレーの理想線より下なら予定より速い・上なら遅れ。理想線は「現在の全スコープを1月末(仮目標)までに均等に終わらせるペース」。オレンジの縦線はタスク追加(スコープ増)で線が跳ね上がる理由 — 12/21の増加は実納品図面の受領で見通しが正確になった証拠。</div>
+<div class="note">青い線は「まだ終わっていないタスクの数」の毎日の推移です。線が下に行くほど完成に近い状態です。オレンジの破線は新しいタスクが加わった日(数が増えて線が跳ね上がる理由) — 12/21頃の増加は、実際の納品図面を受領して「やるべきことの全体像」が正確に見えるようになったためです。グラフの丸い点にマウスを乗せると、その日に増えたタスク・減った(終わった)タスクの内訳が全部出ます。</div>
 
 <h2>カテゴリ別内訳(ブレイクダウン)</h2>
 <p style="font-size:12px;color:#5b6b7f;margin-bottom:6px">タスクを種類別に集計したもの。緑=完了・青=進行中・灰=未着手・橙=回答待ち・赤=ブロック。「DXF」は図面生成エンジン本体、「検証」は品質確認、「UI」は画面、「長尺」は分割対応、「Biz」は契約関連。緑が多いほど完成に近い状態です。</p>
@@ -346,22 +346,22 @@ const DATA = {
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
-    {title:"v2 M3: 配置ルールへの証明拡大(Rattle)",
-     step:"段階2/4: 配置ロジックの棚卸・証明対象の抽出設計",
-     cur:1, max:4, unit:"ワークストリーム完了",
-     next:"残り: 配置関数群のRattle実装+証明 → 全証明統合でbazel build exit 0",
+    {title:"v2 M3: 配置ルールへの証明拡大 — Phase V(最後の開発タスク)",
+     step:"段階2/4: 配置ルールの棚卸 — 証明すべき関数の洗い出し中",
+     cur:1, max:4, unit:"段階(全4段階)",
+     next:"この段階のあと: 配置関数をRattleで書いて証明 → 全部まとめて最終検査",
      updated:"2026-12-30 10:30",
      detail:{
        started:"12/30 10:30",
-       mem:"寸法カーネル(bolt/split/panel全21関数)は12/30早朝に実Rattleコンパイラで証明完走済み — 71証明goalを0 errorsで潰し切り、正式ビルド verdict も合格",
-       eta:"配置ロジック(views/composer約3,500行)が対象。棚卸後に関数単位で反復 — 数日規模の作業",
-       what:"『図面のどこに何を描くか』の配置ルール(寸法線・注記・スタンプの位置計算)を数学的に証明する作業。寸法カーネル(いくつ・どの長さか)は証明済みなので、残るは配置(どこに置くか)の正しさの保証。完了すれば図面生成ルール全体が機械保証される",
-       pctnote:"バーは4つのワークストリーム単位: ①寸法カーネル証明(完了) ②配置ロジック棚卸・抽出設計(現在) ③配置関数群の実装+証明 ④全証明統合",
+       mem:"12/30早朝に『長さ・本数・分割位置』のルール証明が全て合格済み(証明すべき71項目を全てクリア・本番形式の最終検査も合格)",
+       eta:"対象は画面描画コード約3,500行のうち位置計算の部分。棚卸のあと1関数ずつ証明を通す作業で、数日規模の見込み",
+       what:"これはタスク一覧にある『v2 M3』(Phase V=基盤強化の最後の残りタスク)の進捗です。内容: 図面の『どこに何を描くか』(寸法線・注記・詳細図の置き場所)の計算ルールを、数学の証明で『どんな入力でも正しい』と機械に保証させる作業。『いくつ・どの長さか』のルールは証明済みなので、残りは『どこに置くか』の保証です。終われば図面ルール全体が機械保証され、将来ルールを変えた時にミスを機械が自動で見つけます",
+       pctnote:"バーの%はこのタスク内の4段階の進み具合です(段階1つ終わるごとに25%進む)。下の段階一覧がその内訳です",
        stages:[
-         {name:"WS1: 寸法カーネルの証明(bolt/split/panel 21関数)", state:"done", note:"完了 12/30 — 71 goal・0 errors"},
-         {name:"WS2: 配置ロジックの棚卸・証明対象の抽出設計", state:"doing", note:"composer/views約3,500行から純粋な位置計算関数を特定"},
-         {name:"WS3: 配置関数群のRattle実装+契約証明", state:"todo", note:"関数単位で.dev反復"},
-         {name:"WS4: 全証明統合 — bazel build exit 0", state:"todo", note:"最終 verdict"},
+         {name:"段階1: 寸法ルール(長さ・本数・分割位置)の証明", state:"done", note:"完了 12/30 — 21関数の証明71件を全て合格"},
+         {name:"段階2: 配置ルールの棚卸 — 証明すべき関数の洗い出し", state:"doing", note:"画面描画のコード約3,500行から『位置を計算している部分』を特定中"},
+         {name:"段階3: 洗い出した配置関数を証明できる形に書いて検査", state:"todo", note:"1関数ずつ機械検査を通す反復作業"},
+         {name:"段階4: 全部まとめて最終検査", state:"todo", note:"全証明が通ればM3完了=開発タスク全完了"},
        ],
      }},
   ],
@@ -1011,8 +1011,8 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const parse = s => new Date(String(s).slice(0,10)+"T00:00:00");
   const start = parse(DATA.startDate);
   const today = parse(DATA.updated);
-  const TARGET = "2027-01-31"; // 仮目標: プロトタイプ完成=1月末(期限は未合意のため仮)
-  const target = parse(TARGET);
+  // X軸の終端: 今日+5日(残り2件の現状で1月末まで伸ばすと大半が空白になり実績線が潰れるため)
+  const target = new Date(today); target.setDate(target.getDate()+5);
   const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   // 全日列(開始〜目標)
   const days = [];
@@ -1032,7 +1032,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const cur = series[series.length-1];
   const totalNow = cur.total;
   const W=Math.max(560, days.length*16), H=240, PL=34, PB=30, PT=18, PR=16;
-  const maxV = Math.ceil(Math.max(...series.map(s=>s.rem), 5)*1.12); // 実績ピーク+12%の余白(理想線の起点はクリップされる)
+  const maxV = Math.ceil(Math.max(...series.map(s=>s.rem), 5)*1.12); // 実績ピーク+12%の余白
   const x = d => PL + (W-PL-PR) * ((d-start)/(target-start));
   const xi = i => x(days[i]);
   const y = v => PT + (H-PT-PB) * (1 - v/maxV);
@@ -1050,9 +1050,6 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   });
   // 今日より未来を薄く shading
   g += `<rect x="${x(today)}" y="${PT}" width="${x(target)-x(today)}" height="${y(0)-PT}" fill="#f7fafc"/>`;
-  // 理想線: (開始, 現在の総スコープ) → (目標日, 0) のグレー破線
-  g += `<line x1="${x(start)}" y1="${y(totalNow)}" x2="${x(target)}" y2="${y(0)}" stroke="#9aa7b4" stroke-width="1.5" stroke-dasharray="6,4"/>`;
-  g += `<text x="${x(target)-6}" y="${y(0)-8}" font-size="9" fill="#9aa7b4" text-anchor="end">理想線(1月末に0)</text>`;
   // 実績線(今日まで)
   const pts = series.map((s)=>`${x(parse(s.d))},${y(s.rem)}`).join(" ");
   const base = `${x(parse(cur.d))},${y(0)} ${x(start)},${y(0)}`;
@@ -1098,10 +1095,11 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
       const doneToday=DATA.tasks.filter(t=>(t.done||t.completed)===sd.d && t.status!=="out" && t.status!=="future" && t.status!=="biz");
       const strip=v=>String(v).replace(/<[^>]+>/g,"");
       const short=(v,n)=>{v=strip(v);return v.length>n?v.slice(0,n)+"…":v;};
+      const line=t=>`<div style="font-size:10.5px;line-height:1.45;font-weight:400;color:#31404f">・${escT(short(t.title,40))}</div>`;
       let rows="";
-      if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋追加${added.length}件:</div>`+added.slice(0,5).map(t=>`<div class="tt-title" style="font-weight:400">・${escT(short(t.title,46))}</div>`).join("")+(added.length>5?`<div class="tt-empty">…他${added.length-5}件</div>`:"");
-      if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓完了${doneToday.length}件:</div>`+doneToday.slice(0,5).map(t=>`<div class="tt-title" style="font-weight:400">・${escT(short(t.title,46))}</div>`).join("")+(doneToday.length>5?`<div class="tt-empty">…他${doneToday.length-5}件</div>`:"");
-      if(!rows) rows=`<div class="tt-empty">この日は増減なし(開発は進行中だがタスクの区切り増減はなかった日)</div>`;
+      if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋この日に増えたタスク(${added.length}件・全表示):</div>`+added.map(line).join("");
+      if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓この日に終わったタスク(${doneToday.length}件・全表示):</div>`+doneToday.map(line).join("");
+      if(!rows) rows=`<div class="tt-empty">この日はタスクの増減なし(作業は進んでいたが、タスクが増えも終わりもしなかった日)</div>`;
       const delta = prev? sd.rem-prev.rem : 0;
       tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2f7fd6"></span>${sd.d} — 残り${sd.rem}件${prev?` (前日比${delta>0?"+":""}${delta})`:""}</div>`
         +`<div class="tt-meta">タスク総数${sd.total}件 ／ 完了累積${sd.done}件</div>`+rows;
