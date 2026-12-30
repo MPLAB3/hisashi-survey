@@ -1095,10 +1095,12 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
       const doneToday=DATA.tasks.filter(t=>(t.done||t.completed)===sd.d && t.status!=="out" && t.status!=="future" && t.status!=="biz");
       const strip=v=>String(v).replace(/<[^>]+>/g,"");
       const short=(v,n)=>{v=strip(v);return v.length>n?v.slice(0,n)+"…":v;};
-      const line=t=>`<div style="font-size:10.5px;line-height:1.45;font-weight:400;color:#31404f">・${escT(short(t.title,40))}</div>`;
+      const doneSet=new Set(doneToday.map(t=>t.title));
+      const line=(t,mark)=>`<div style="font-size:10.5px;line-height:1.5;font-weight:400;color:#31404f;margin-bottom:2px">・${escT(strip(t.title))}${mark?` <span style="color:#1a7f37;font-size:9.5px;font-weight:700">[その日のうちに完了]</span>`:""}</div>`;
       let rows="";
-      if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋この日に増えたタスク(${added.length}件・全表示):</div>`+added.map(line).join("");
-      if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓この日に終わったタスク(${doneToday.length}件・全表示):</div>`+doneToday.map(line).join("");
+      if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋この日に増えたタスク(${added.length}件・全表示):</div>`+added.map(t=>line(t,doneSet.has(t.title))).join("");
+      if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓この日に終わったタスク(${doneToday.length}件・全表示):</div>`+doneToday.map(t=>line(t,false)).join("");
+      if(added.length&&doneToday.length) rows=`<div class="tt-meta" style="margin-top:4px;color:#7a8899">同じタスクが両方に出る場合: その日に追加されて、その日のうちに終わったタスクです(小さい粒の作業を即日片付けた記録)</div>`+rows;
       if(!rows) rows=`<div class="tt-empty">この日はタスクの増減なし(作業は進んでいたが、タスクが増えも終わりもしなかった日)</div>`;
       const delta = prev? sd.rem-prev.rem : 0;
       tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2f7fd6"></span>${sd.d} — 残り${sd.rem}件${prev?` (前日比${delta>0?"+":""}${delta})`:""}</div>`
