@@ -37,6 +37,10 @@ causes = [r[0] for r in c.execute("SELECT substr(root_cause,1,40) FROM troubles"
 repeats = sum(1 for k,v in Counter(causes).items() if v > 1)
 # 日別(直近14日を0埋め)
 days14 = [(datetime.now() - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(13,-1,-1)]
+# データのある最初の日から描画(空白の棒で幅を食わない)
+_first = next((i for i, d in enumerate(days14) if daily.get(d, 0) > 0), 0)
+if _first > 0 and len(days14) - _first >= 5:
+    days14 = days14[max(0, _first - 1):]
 daily_series = [daily.get(d, 0) for d in days14]
 db.close()
 
@@ -57,27 +61,29 @@ yan_repos = []
 if os.path.isdir(YANMAR_WS):
     for d in os.listdir(YANMAR_WS):
         if os.path.isdir(os.path.join(YANMAR_WS, d, ".git")):
-            n = sh(f'git log --since="14 days ago" --format="%h" 2>/dev/null | wc -l', cwd=os.path.join(YANMAR_WS, d)).strip()
+            n = sh(f'git log --all --since="14 days ago" --format="%h" 2>/dev/null | wc -l', cwd=os.path.join(YANMAR_WS, d)).strip()
             yan_repos.append((d, n))
             try: yan_commits += int(n)
             except: pass
 
 # ---- 証明の進捗(コミットメッセージから定理数・宣言数を抽出) ----
-log = sh('git log origin/main --format="%ad|%s" --date=format:"%Y-%m-%d" 2>/dev/null | head -300', cwd=AWNINGCAD)
+log = sh('git log origin/main --format="%ad|%s" --date=format:"%Y-%m-%d" 2>/dev/null | head -1500', cwd=AWNINGCAD)
 theorem_pts = {}
-for line in log.splitlines():
+log2 = sh('git log origin/main --format="%ad|%s" --date=format:"%Y-%m-%d" 2>/dev/null | head -500', cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for line in (log + "\n" + log2).splitlines():
     m = re.search(r'(\d{4}-\d{2}-\d{2})\|.*?(\d+)定理', line)
     if m:
         theorem_pts[m.group(1)] = max(theorem_pts.get(m.group(1), 0), int(m.group(2)))
 decl_max = 0
-m = re.search(r'(\d[\d,]*)宣言', log)
-if m: decl_max = int(m.group(1).replace(",", ""))
+for mm in re.finditer(r'(\d[\d,]*)\s*(?:宣言|decls)', log):
+    v = int(mm.group(1).replace(",", ""))
+    if v > decl_max: decl_max = v
 
 # ---- SVG生成ヘルパ ----
 def bars(series, labels, w=560, h=140, color="#2f7fd6", unit="件"):
     mx = max(series) if max(series) > 0 else 1
     bw = w / len(series)
-    out = [f'<svg viewBox="0 0 {w} {h+30}" style="width:100%;max-width:{w}px">']
+    out = [f'<svg viewBox="0 0 {w} {h+30}" style="width:100%;max-width:920px">']
     for i, v in enumerate(series):
         bh = (v / mx) * (h - 10)
         x, y = i * bw + 2, h - bh
@@ -94,7 +100,7 @@ def cumline(series, labels, w=560, h=140, color="#2e9e5b"):
     mx = max(cum) if cum and max(cum) > 0 else 1
     step = w / max(len(cum)-1, 1)
     pts = " ".join(f"{i*step:.0f},{h - (v/mx)*(h-10):.0f}" for i, v in enumerate(cum))
-    return f'<svg viewBox="0 0 {w} {h+8}" style="width:100%;max-width:{w}px"><polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5"/><text x="{w-4}" y="20" font-size="13" text-anchor="end" fill="{color}" font-weight="bold">累積 {cum[-1] if cum else 0}件</text></svg>'
+    return f'<svg viewBox="0 0 {w} {h+8}" style="width:100%;max-width:920px"><polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5"/><text x="6" y="16" font-size="13" text-anchor="start" fill="{color}" font-weight="bold">累積 {cum[-1] if cum else 0}件</text></svg>'
 
 # ---- コミット活動系列 ----
 authors = set()
@@ -155,8 +161,8 @@ h1{{font-size:16px}}}}
 <div class="card kpi"><div class="n" style="color:#2e9e5b">{rules_n}</div><div class="l">行動ルール化済み(件)</div></div>
 <div class="card kpi"><div class="n" style="color:#c2571a">{repeats}</div><div class="l">同じ原因で二度踏んだミス(種類) — これが減ると「賢くなった」証拠</div></div>
 </div>
-<div class="card"><b>日別の蓄積ペース(直近14日)</b><br>{bars(daily_series, days14)}
-<b>累積の育ち</b><br>{cumline(daily_series, days14)}</div>
+<div class="card"><div style="margin-bottom:14px"><b>日別の蓄積ペース(直近14日)</b><br>{bars(daily_series, days14)}</div>
+<div><b>累積の育ち</b><br>{cumline(daily_series, days14)}</div></div>
 <div class="card"><b>プロジェクト別の蓄積:</b> {proj_rows}<br>
 <span style="color:#c2571a;font-size:12px">※イチゴ(Yanmar)側のエントリがまだ無い/少ない場合、チームメイトの供給が止まっている証拠 — 部長が督促する対象</span></div>
 
@@ -166,7 +172,7 @@ h1{{font-size:16px}}}}
 
 <h2>③ 賢くなったか — 証明・検証の積み上げ</h2>
 <div class="grid2">
-<div class="card"><b>証明定理数の到達(コミット記録より)</b><table><tr><th>日付</th><th>到達</th></tr>{theorem_rows}</table>
+<div class="card"><b>証明のマイルストーン(コミット記録より・日付は到達日)</b><table><tr><th>日付</th><th>到達</th></tr>{theorem_rows}</table>
 <div class="note">Rattle/AnTTによる全称証明の積み上げ。「テストした例では正しい」から「全ての場合で正しい」へのカバー率が上がり続けている</div></div>
 <div class="card"><b>主な定量実績</b><table>
 <tr><td>AnTT検査の宣言数</td><td style="text-align:right"><b>{decl_max:,}</b> 件を0拒否で通過</td></tr>
@@ -189,7 +195,7 @@ h1{{font-size:16px}}}}
 <div class="note">活動がゼロのメイトがいたら停止している — 部長が原因を調べて再起動する対象</div></div>
 
 <h2>⑥ 過去トラブル — 最新10件と再発防止策</h2>
-<div class="card"><table><tr><th>id</th><th>日付</th><th>カテゴリ</th><th>重さ</th><th>症状</th><th>再発防止策</th></tr>{latest_rows}</table></div>
+<div class="card"><table><tr><th>id</th><th>日付</th><th>カテゴリ</th><th style="white-space:nowrap">重さ</th><th>症状</th><th>再発防止策</th></tr>{latest_rows}</table></div>
 
 <div class="note">このページは開発部長が管理。データは agentkit/troubles.db と各git履歴から実測生成 — 手入力の数値は無い。更新が止まっていたら部長の停止を意味する</div>
 </main></body></html>'''
