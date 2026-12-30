@@ -947,13 +947,34 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     + `<span>${cyc} — ${rel}</span>`
     + `<span>更新が止まるとこの行の色が橙→赤に変わります</span>`;
 
-  /* 直近で完了したタスク — 完了しても消えずに見える表示(2026-12-30 ユーザー指示) */
+  /* 完了した達成の表示 — マイルストーンは永続・絶対に消えない(2026-12-30 ユーザー指示「どこまで済んだか分からないのが問題」) */
   (function(){
+    /* マイルストーン: タイムラインの【マイルストーン】タグから自動抽出(手入力不要・サイクルがタグを付ければ自動で育つ) */
+    const seen = new Set();
+    const ms = (DATA.events||[]).filter(x=>/【マイルストー?ン】/.test(x.t)).map(x=>{
+      const m = x.t.match(/<b>【マイルストー?ン】([^<—(]+)/);
+      let title = (m ? m[1] : x.t.replace(/<[^>]+>/g,"")).trim();
+      /* タイトルは1行に収める — 本文の長いエントリは最初の文節で切る(2026-12-30 視覚検証で発見) */
+      title = short(title.split("—")[0].split("。")[0].replace(/^【[^】]*】/,""), 58);
+      return {d:String(x.d).slice(0,10), title};
+    }).filter(x=>{
+      const k = x.title.slice(0,20);
+      if(seen.has(k)) return false;
+      seen.add(k); return true;
+    });
+    let html = "";
+    if(ms.length){
+      html += '<div style="margin-bottom:6px"><b style="color:#1d7a3f">主な達成(消えません):</b><div style="margin-top:3px">' + ms.map(x=>
+        '<div style="padding:2px 0;border-bottom:1px dashed #d8e4d8"><span style="color:#1d7a3f;font-weight:700">✓</span> <b>'+esc(x.title)+'</b> <span style="color:#8a97a5;font-size:11px">'+x.d+'</span></div>'
+      ).join("") + '</div></div>';
+    }
     const recent = t.filter(x=>x.status==="done"&&x.done)
-      .sort((a,b)=>String(b.done).localeCompare(String(a.done))).slice(0,5);
-    $("#recentdone").innerHTML = '<b>直近で完了:</b> ' + recent.map(x=>
+      .sort((a,b)=>String(b.done).localeCompare(String(a.done))).slice(0,8);
+    html += '<b>直近で完了:</b> ' + recent.map(x=>
       '<span style="display:inline-block;background:#e8f5ec;border:1px solid #bfe3cd;border-radius:4px;padding:1px 7px;margin:1px 3px 1px 0"><span style="color:#1d7a3f;font-weight:600">✓</span> '+esc(short(x.title,42))+' <span style="color:#8a97a5">('+x.done+')</span></span>'
     ).join("");
+    html += '<div style="font-size:11px;color:#8a97a5;margin-top:2px">完了したタスクは下の「タスク一覧」にも全て残っています(状態フィルタで絞り込めます)</div>';
+    $("#recentdone").innerHTML = html;
   })();
 })();
 
