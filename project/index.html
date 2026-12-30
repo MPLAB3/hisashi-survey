@@ -326,12 +326,30 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-30 09:56",
+  updated: "2026-12-30 10:30",
   lastCycle: "2026-12-30 09:56",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
+    {title:"v2 M3: 配置ルールへの証明拡大(Rattle)",
+     step:"段階2/4: 配置ロジックの棚卸・証明対象の抽出設計",
+     cur:1, max:4, unit:"ワークストリーム完了",
+     next:"残り: 配置関数群のRattle実装+証明 → 全証明統合でbazel build exit 0",
+     updated:"2026-12-30 10:30",
+     detail:{
+       started:"12/30 10:30",
+       mem:"寸法カーネル(bolt/split/panel全21関数)は12/30早朝に実Rattleコンパイラで証明完走済み — 71証明goalを0 errorsで潰し切り、正式ビルド verdict も合格",
+       eta:"配置ロジック(views/composer約3,500行)が対象。棚卸後に関数単位で反復 — 数日規模の作業",
+       what:"『図面のどこに何を描くか』の配置ルール(寸法線・注記・スタンプの位置計算)を数学的に証明する作業。寸法カーネル(いくつ・どの長さか)は証明済みなので、残るは配置(どこに置くか)の正しさの保証。完了すれば図面生成ルール全体が機械保証される",
+       pctnote:"バーは4つのワークストリーム単位: ①寸法カーネル証明(完了) ②配置ロジック棚卸・抽出設計(現在) ③配置関数群の実装+証明 ④全証明統合",
+       stages:[
+         {name:"WS1: 寸法カーネルの証明(bolt/split/panel 21関数)", state:"done", note:"完了 12/30 — 71 goal・0 errors"},
+         {name:"WS2: 配置ロジックの棚卸・証明対象の抽出設計", state:"doing", note:"composer/views約3,500行から純粋な位置計算関数を特定"},
+         {name:"WS3: 配置関数群のRattle実装+契約証明", state:"todo", note:"関数単位で.dev反復"},
+         {name:"WS4: 全証明統合 — bazel build exit 0", state:"todo", note:"最終 verdict"},
+       ],
+     }},
   ],
 
   phases: [
@@ -533,7 +551,7 @@ const DATA = {
     {cat:"検証", title:"v2全構成スイープ検証を新設・実施 — Rust移植版が全4,946構成でJS版と全アイテム一致(v1修正の移植漏れ2件を発見・修復)", status:"done", phase:"V", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了(12/29) — 移植版(v2)の品質を「全部の構成」で保証する検査を新設し、初回実行で潜んでいた実欠陥2件を発見・修復</b>: runbookの予定工程「全スイープをv2に再実行」を実装 — 長さ・出幅・材質・排水の全掃引4,946構成それぞれについて、JS版の図面構成要素(線・円・文字・楕円…全部)とRust版の出力を1件ずつ突合する tests/v2_sweep_parity.js を新設。初回実行で322構成の差分を検出し、原因は2系統: <b>①Rust側のJSON解析ライブラリ(serde_json)が一部の小数を1ulp(最下位ビット1個分)違いで読んでいた</b> — 普段は無害だが、表示桁数丸めの境界上の値だけ出力DXFの文字が1桁変わる(例 2.6056↔2.6057) → ライブラリの高精度モード(arbitrary_precision)を有効化して根絶 ②<b>当日朝にJS版へ入った壁詳細図の配置修正(シート2で罫線を跨がないクランプ)がRust版へ未反映</b>で、壁詳細図が233mm右にずれていた — v1→v2の追従漏れを実害として初捕捉、移植済み。修正後は4,946構成・全アイテム・全警告フラグが厳密一致で完全緑。<b>再発防止</b>: CIテストに「Rust版をビルドして突合する」検査を追加(v1だけに修正が入るとCIが自動で赤くなる)。併せて移植手順書(runbook)の進捗表記の陳腐化を修復。レビュー: docs/review_v2_sweep_parity.md"},
     {cat:"検証", title:"v2 M3: 証明対象の拡大 — カーネル2関数以外(端部パネル・分割探索の残部・配置ルール)へ全称証明を拡張", status:"doing", phase:"V", created:"2026-12-29",
-      note:"M2でboltGrid/splitSpecの証明が完備した残り — 実装済みだが証明未対象のルール群(端部パネル選択・分割探索の打ち切り条件・スタンプ/注記の配置ロジック等)をAnTT theoremへ順次拡張。全ルールが証明対象になれば『ルール変更時に機械が正しさを保証』する開発体制が完成"},
+      note:"進行中(12/30): 寸法カーネルは実Rattleコンパイラで証明完走済み(21関数・71goal・0 errors・bazel build verdict合格)。残りはスタンプ/注記の配置ロジック(views/composer約3,500行)の形式化 — 純粋関数の棚卸・証明対象抽出から着手。全ルールが証明対象になれば『ルール変更時に機械が正しさを保証』する開発体制が完成"},
     {cat:"検証", title:"CIゲート赤連鎖の根治 — 衝突2系統解消+鮮度ガード3件修復", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
       note:"<b>完了 — test-js連続FAIL(~33s)の根本原因を全解消し全ゲート緑</b>: ①壁種スタンプの縮尺セル「S=1:5」がシート2列罫線(x7054/7084)を跨ぐ217件族 → 配置を実幅右端クランプ(ox=max(4320,min(4800,7054-40-smax)))に変更 ②n30帯マップの帯境界誤配属によるtext-text 4件 → reband機構で'Ｄ'→断面帯・'5'→側面帯(元N20上下順序を復元・m2212042実績と一致) ③鮮度系3件(out/accore+audit再生成・exe再ビルド・バンドル再生成)。併せてreview_comb_latent_23.mdのコミット済み破損(1035行diff混入)修復・stale rebase残骸回収。検証: replay_fails 0/322(旧217族全消)・text-text=0維持・golden288/regression65/split377他全緑。レビュー: docs/review_ci_gate_repair.md"},
     {cat:"検証", title:"実納品13案件の直接突合で実欠陥を捕捉・修復(第25波) — 図面のパネル型ラベル＜Nパネル＞が抽出元案件の型で固定のまま残り、逆型案件で誤表記", status:"done", phase:"A", created:"2026-12-29", done:"2026-12-29",
@@ -770,7 +788,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   const t=DATA.tasks.filter(x=>x.status!=="out"&&x.status!=="future"&&x.status!=="biz");
   const dn=t.filter(x=>x.status==="done").length, tt=t.length;
   const opct=Math.round(dn/tt*100);
-  let h=`<div class="livecard loverall"><div class="ltitle"><span>全体完成度</span><b style="color:#2e9e5b">${opct}%</b><span style="font-weight:400;color:#5b6b7f;font-size:12px">(${dn}/${tt}タスク)</span></div>`
+  let h=`<div class="livecard loverall" data-overall="1" style="cursor:help"><div class="ltitle"><span>全体完成度</span><b style="color:#2e9e5b">${opct}%</b><span style="font-weight:400;color:#5b6b7f;font-size:12px">(${dn}/${tt}タスク)</span></div>`
     +`<div class="lbar"><i style="width:${opct}%;background:linear-gradient(90deg,#2e9e5b,#5cc98a)"></i></div></div>`;
   (DATA.live||[]).forEach(L=>{
     const pct=L.max?Math.round(L.cur/L.max*100):0;
@@ -811,6 +829,37 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
     });
     el.addEventListener("mouseleave",hide);
   });
+
+  /* 全体完成度カードのhover — 分母の定義・内訳・100%までの残りを表示 */
+  const ov=box.querySelector(".livecard[data-overall]");
+  if(ov){
+    ov.addEventListener("mouseenter",()=>{
+      const inc=DATA.tasks.filter(x=>x.status!=="out"&&x.status!=="future"&&x.status!=="biz");
+      const fut=DATA.tasks.filter(x=>x.status==="future").length;
+      const biz=DATA.tasks.filter(x=>x.status==="biz").length;
+      const counts={done:0,doing:0,todo:0,waiting:0,blocked:0};
+      inc.forEach(x=>{counts[x.status]=(counts[x.status]||0)+1;});
+      const rest=inc.filter(x=>x.status!=="done");
+      const escT=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+      const stripT=v=>String(v).replace(/<[^>]+>/g,"");
+      const stc={doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252"};
+      const stn={doing:"進行中",todo:"未着手",waiting:"回答待ち(外部)",blocked:"ブロック"};
+      const rows=rest.map(t=>`<div class="tt-task" style="padding:4px 6px"><div class="tt-title"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${stc[t.status]||"#999"};margin-right:5px"></span>${escT(stripT(t.title).slice(0,64))}</div><div class="tt-note">${stn[t.status]||t.status}${t.status==="waiting"?" — 外部の回答を待っている状態。開発側の未完了ではない":""}${t.status==="doing"?` — ${escT(stripT(t.note||"").slice(0,90))}`:""}</div></div>`).join("");
+      tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2e9e5b"></span>全体完成度 ${opct}% — この数字の意味</div>`
+        +`<div style="font-size:11.5px;color:#31404f;line-height:1.55;margin-bottom:6px">開発タスクのうち完了した割合。<b>分母(${tt}件)には「将来ステップ(第2〜4段階・${fut}件)」と「ビジネスアクション(契約交渉等・${biz}件)」を含めません</b> — これらは今の開発で作れるものではないため、入れると永遠に100%にならないからです</div>`
+        +`<div class="tt-meta">完了 ${counts.done}件 ／ 残り ${rest.length}件(進行中${counts.doing||0}・未着手${counts.todo||0}・回答待ち${counts.waiting||0})</div>`
+        +`<div class="tt-meta" style="margin-bottom:4px">100%になる条件: 下記の残りタスクが全て完了・解決すること</div>`
+        +(rows||`<div class="tt-empty">残りなし — 全て完了しています</div>`);
+      const r=ov.getBoundingClientRect();
+      tip.style.display="block";
+      const tw=tip.offsetWidth, th=tip.offsetHeight;
+      let x=Math.min(r.left, window.innerWidth-tw-12); x=Math.max(8,x);
+      let y=r.bottom+8;
+      if(y+th>window.innerHeight-8) y=r.top-th-8;
+      tip.style.left=x+"px"; tip.style.top=y+"px";
+    });
+    ov.addEventListener("mouseleave",hide);
+  }
 })();
 
 /* summary — インタラクティブカード: hoverで内訳ツールチップ・clickで一覧を状態絞込 */
