@@ -282,7 +282,7 @@
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
 
-  <span><i style="background:#e8a13c"></i>スコープ増(タスク追加)</span>
+  <span><i style="background:#e8a13c"></i>タスクが増えた日</span>
 </div>
 <div class="note">青い線は「まだ終わっていないタスクの数」の毎日の推移です。線が下に行くほど完成に近い状態です。オレンジの破線は新しいタスクが加わった日(数が増えて線が跳ね上がる理由) — 12/21頃の増加は、実際の納品図面を受領して「やるべきことの全体像」が正確に見えるようになったためです。グラフの丸い点にマウスを乗せると、その日に増えたタスク・減った(終わった)タスクの内訳が全部出ます。</div>
 
@@ -347,9 +347,9 @@ const DATA = {
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
     {title:"v2 M3: 配置ルールへの証明拡大 — Phase V(最後の開発タスク)",
-     step:"段階2/4: 配置ルールの棚卸 — 証明すべき関数の洗い出し中",
-     cur:1, max:4, unit:"段階(全4段階)",
-     next:"この段階のあと: 配置関数をRattleで書いて証明 → 全部まとめて最終検査",
+     step:"段階3/4: 配置関数の証明を1本ずつ通す作業 — 最初の3関数(用紙選択・文字幅・表題欄)の仕様記述が完了",
+     cur:2, max:4, unit:"段階完了(全4段階)",
+     next:"この段階のあと: 残りの配置関数を順次証明 → 全部まとめて最終検査",
      updated:"2026-12-30 10:35",
      detail:{
        started:"12/30 10:30",
@@ -359,8 +359,8 @@ const DATA = {
        pctnote:"バーの%はこのタスク内の4段階の進み具合です(段階1つ終わるごとに25%進む)。下の段階一覧がその内訳です",
        stages:[
          {name:"段階1: 寸法ルール(長さ・本数・分割位置)の証明", state:"done", note:"完了 12/30 — 21関数の証明71件を全て合格"},
-         {name:"段階2: 配置ルールの棚卸 — 証明すべき関数の洗い出し", state:"doing", note:"画面描画のコード約3,500行から『位置を計算している部分』を特定中"},
-         {name:"段階3: 洗い出した配置関数を証明できる形に書いて検査", state:"todo", note:"1関数ずつ機械検査を通す反復作業"},
+         {name:"段階2: 配置ルールの棚卸 — 証明すべき関数の洗い出し", state:"done", note:"完了 12/30 — 全関数を4分類し証明対象を特定・最初の3関数の仕様記述と正当性データ(1,040サイズ分)を作成"},
+         {name:"段階3: 洗い出した配置関数を証明できる形に書いて検査", state:"doing", note:"用紙選択・文字幅・表題欄の3関数から順次進行中"},
          {name:"段階4: 全部まとめて最終検査", state:"todo", note:"全証明が通ればM3完了=開発タスク全完了"},
        ],
      }},
@@ -858,7 +858,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
       const stripT=v=>String(v).replace(/<[^>]+>/g,"");
       const stc={doing:"#2f7fd6",todo:"#9aa7b5",waiting:"#e8a13c",blocked:"#e05252"};
       const stn={doing:"進行中",todo:"未着手",waiting:"回答待ち(外部)",blocked:"ブロック"};
-      const rows=rest.map(t=>`<div class="tt-task" style="padding:4px 6px"><div class="tt-title"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${stc[t.status]||"#999"};margin-right:5px"></span>${escT(stripT(t.title).slice(0,64))}</div><div class="tt-note">${stn[t.status]||t.status}${t.status==="waiting"?" — 外部の回答を待っている状態。開発側の未完了ではない":""}${t.status==="doing"?` — ${escT(stripT(t.note||"").slice(0,90))}`:""}</div></div>`).join("");
+      const rows=rest.map(t=>`<div class="tt-task" style="padding:4px 6px"><div class="tt-title"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${stc[t.status]||"#999"};margin-right:5px"></span>${escT(stripT(t.title).slice(0,64))}</div><div class="tt-note">${stn[t.status]||t.status}${t.status==="waiting"?" — 外部の回答を待っている状態。開発側の未完了ではない":""}${t.status==="doing"?(note=>note?` — ${escT(note)}`:"")(stripT(t.note||"").replace(/^進行中[(0-9)/: 】]*[:：]?\s*/,"").slice(0,90)):""}</div></div>`).join("");
       tip.innerHTML=`<div class="tt-head"><span class="tt-dot" style="background:#2e9e5b"></span>全体完成度 ${opct}% — この数字の意味</div>`
         +`<div style="font-size:11.5px;color:#31404f;line-height:1.55;margin-bottom:6px">開発タスクのうち完了した割合。<b>分母(${tt}件)には「将来ステップ(第2〜4段階・${fut}件)」と「ビジネスアクション(契約交渉等・${biz}件)」を含めません</b> — これらは今の開発で作れるものではないため、入れると永遠に100%にならないからです</div>`
         +`<div class="tt-meta">完了 ${counts.done}件 ／ 残り ${rest.length}件(進行中${counts.doing||0}・未着手${counts.todo||0}・回答待ち${counts.waiting||0})</div>`
@@ -1006,7 +1006,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   }).join("");
 })();
 
-/* burndown: monday.com式 — 実績線(青) + 理想線(グレー破線・開始時スコープ→目標日に0) */
+/* burndown: 実績線(青)+タスク増の注記 — X軸は今日+5日まで */
 (function(){
   const parse = s => new Date(String(s).slice(0,10)+"T00:00:00");
   const start = parse(DATA.startDate);
@@ -1086,6 +1086,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
   /* 日別リッチツールチップ */
   const tip=document.createElement("div");
   tip.className="rtip";
+  tip.style.maxWidth="560px";
   document.body.appendChild(tip);
   const escT = v => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   document.querySelectorAll("#burndown .bdpt").forEach(el=>{
@@ -1096,7 +1097,7 @@ document.getElementById("upd").textContent = "最終更新: " + DATA.updated + "
       const strip=v=>String(v).replace(/<[^>]+>/g,"");
       const short=(v,n)=>{v=strip(v);return v.length>n?v.slice(0,n)+"…":v;};
       const doneSet=new Set(doneToday.map(t=>t.title));
-      const line=(t,mark)=>`<div style="font-size:10.5px;line-height:1.5;font-weight:400;color:#31404f;margin-bottom:2px">・${escT(strip(t.title))}${mark?` <span style="color:#1a7f37;font-size:9.5px;font-weight:700">[その日のうちに完了]</span>`:""}</div>`;
+      const line=(t,mark)=>`<div style="font-size:10.5px;line-height:1.35;font-weight:400;color:#31404f;margin-bottom:1px">・${escT(strip(t.title))}${mark?` <span style="color:#1a7f37;font-size:9.5px;font-weight:700">[その日のうちに完了]</span>`:""}</div>`;
       let rows="";
       if(added.length) rows+=`<div class="tt-meta" style="color:#b06f1a;margin-top:4px">＋この日に増えたタスク(${added.length}件・全表示):</div>`+added.map(t=>line(t,doneSet.has(t.title))).join("");
       if(doneToday.length) rows+=`<div class="tt-meta" style="color:#1a7f37;margin-top:4px">✓この日に終わったタスク(${doneToday.length}件・全表示):</div>`+doneToday.map(t=>line(t,false)).join("");
