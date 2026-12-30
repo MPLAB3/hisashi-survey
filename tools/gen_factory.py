@@ -35,6 +35,8 @@ latest = c.execute("SELECT id, occurred_at, category, severity, substr(symptom,1
 # 再発分析: 同じroot_causeの語頭が複数回 = 繰り返し踏んだミス
 causes = [r[0] for r in c.execute("SELECT substr(root_cause,1,40) FROM troubles").fetchall()]
 repeats = sum(1 for k,v in Counter(causes).items() if v > 1)
+reuse_total = c.execute("SELECT COALESCE(SUM(reuse_count),0) FROM troubles").fetchone()[0]
+reuse_used = c.execute("SELECT COUNT(*) FROM troubles WHERE reuse_count > 0").fetchone()[0]
 # 日別(直近14日を0埋め)
 days14 = [(datetime.now() - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(13,-1,-1)]
 # データのある最初の日から描画(空白の棒で幅を食わない)
@@ -165,6 +167,26 @@ h1{{font-size:16px}}}}
 <div><b>累積の育ち</b><br>{cumline(daily_series, days14)}</div></div>
 <div class="card"><b>プロジェクト別の蓄積:</b> {proj_rows}<br>
 <span style="color:#c2571a;font-size:12px">※イチゴ(Yanmar)側のエントリがまだ無い/少ない場合、チームメイトの供給が止まっている証拠 — 部長が督促する対象</span></div>
+
+<h2>①.5 知識パイプライン — 教訓をどうAIに食わせるか(2026-12-30 ユーザー問への設計回答)</h2>
+<div class="card">
+<b>核心の判断: 私たちのAIは「重みを更新できないLLMエージェント」— だから食わせ方はファインチューンではなく実行時注入(RAG)</b>
+<div style="font-size:12.5px;line-height:1.8;margin-top:6px">
+教師データの食わせ方は3つしかない: ①ファインチューニング(× Devin/Claudeの重みはベンダー管理で更新不能・知識は日々増えるのに焼き付けは陳腐化) ②<b>実行時の文脈注入 — 作業ごとに関連する過去教訓を検索してプロンプトへ入れる。これが本体</b> ③ルールへの蒸留(頻出・致命はAGENTS.mdや検査スクリプトに昇格し検索不要の機械強制に)。つまり「ベクトルDBかBigQueryか」の前に必要だったのは<b>検索→注入→効果測定の循環</b>で、DBの種類は枝葉。
+</div>
+<div style="background:#f6f9fc;border-radius:6px;padding:10px 14px;margin-top:8px;font-size:12.5px;line-height:2">
+<b>採否の記録:</b> SQLite+FTS5 trigram=<b>採用(v0実装済)</b> 追加依存ゼロ・日本語対応・gitで全マシンへ配布 ／ ベクトル埋め込み=<b>v1で強化</b>(字面の違う意味一致用・まずv0の失敗を計測してから投資) ／ 専用ベクトルDB=不採用(今は) この件数では効果より運用が重い ／ <b>BigQuery=不採用</b> あれは分析基盤であって実行時にミリ秒で引く道具ではない ／ グラフDB=不採用 教訓同士の関係は浅くSQLで足りる
+</div>
+<table style="margin-top:8px"><tr><th>循環の段階</th><th>内容</th><th>状態</th></tr>
+<tr><td>1. 構造化蓄積</td><td>troubles.dbに症状/原因/対処/予防を必須登録</td><td style="color:#2e9e5b"><b>完了</b>(101件+)</td></tr>
+<tr><td>2. 取出し口v0</td><td>recall.py — 作業開始時・エラー時に関連教訓を意味検索して注入</td><td style="color:#2e9e5b"><b>実装済 12/30</b></td></tr>
+<tr><td>3. 循環の測定</td><td>reuse_count(教訓が実際に再発を防いだ回数)を動かす</td><td style="color:#c2571a"><b>開始 — 現在 {reuse_total}回/{reuse_used}件が使用済</b></td></tr>
+<tr><td>4. v1意味検索</td><td>埋め込み(multilingual-e5)で字面の違う一致を捕捉 — v0の失敗計測に基づき投資判断</td><td>計測後</td></tr>
+<tr><td>5. 蒸留の自動化</td><td>週次で原因クラスタを分析しルール昇格候補を提示</td><td>次々</td></tr>
+<tr><td>6. 訓練データexport</td><td>万一ファインチューン可能な運用が来た時のJSONL出力</td><td>保留(優先度低)</td></tr>
+</table>
+<div class="note">設計の全文は agentkit/docs/knowledge_pipeline.md。要点: <b>登録は回っていたが取出し口が無かった</b>(reuse_count全件ゼロが証拠)。貯金箱に入れてもATMがない状態だった — recall.pyがそのATM。効果はreuse_countと再発ミス件数で継続計測する</div>
+</div>
 
 <h2>② ミスは減っているか — カテゴリ別の故障分析</h2>
 <div class="card"><table><tr><th>カテゴリ</th><th>件数</th><th></th></tr>{cat_rows}</table>
