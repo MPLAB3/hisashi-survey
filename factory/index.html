@@ -24,7 +24,7 @@ td,th{padding:3px 4px;overflow-wrap:anywhere}
 h1{font-size:16px}}
 </style></head><body>
 <header><h1>自動開発ファクトリー — 開発部長ダッシュボード<small>チーム全体の成長を見張るページ(開発部長=Mac側エージェント専有・他サイクルは編集しない)</small></h1>
-<div class="upd">生成: 2026-12-30 13:24 JST — tools/gen_factory.py による自動再生成</div></header>
+<div class="upd">生成: 2026-12-30 13:33 JST — tools/gen_factory.py による自動再生成</div></header>
 <main>
 
 <h2>チームメイト(自動開発に関わる全エージェント)</h2>
@@ -48,24 +48,37 @@ h1{font-size:16px}}
 <div class="card"><b>プロジェクト別の蓄積:</b> awningcad: 99件・agentkit: 2件・global: 2件<br>
 <span style="color:#c2571a;font-size:12px">※イチゴ(Yanmar)側のエントリがまだ無い/少ない場合、チームメイトの供給が止まっている証拠 — 部長が督促する対象</span></div>
 
-<h2>①.5 知識パイプライン — 教訓をどうAIに食わせるか(2026-12-30 ユーザー問への設計回答)</h2>
+<h2>①.5 知識パイプライン — 教訓をどうAIに食わせるか(2026-12-30 v2・20視点レビューで誤り修正済)</h2>
 <div class="card">
-<b>核心の判断: 私たちのAIは「重みを更新できないLLMエージェント」— だから食わせ方はファインチューンではなく実行時注入(RAG)</b>
-<div style="font-size:12.5px;line-height:1.8;margin-top:6px">
-教師データの食わせ方は3つしかない: ①ファインチューニング(× Devin/Claudeの重みはベンダー管理で更新不能・知識は日々増えるのに焼き付けは陳腐化) ②<b>実行時の文脈注入 — 作業ごとに関連する過去教訓を検索してプロンプトへ入れる。これが本体</b> ③ルールへの蒸留(頻出・致命はAGENTS.mdや検査スクリプトに昇格し検索不要の機械強制に)。つまり「ベクトルDBかBigQueryか」の前に必要だったのは<b>検索→注入→効果測定の循環</b>で、DBの種類は枝葉。
+<div style="background:#fdf3e7;border-left:4px solid #c2571a;padding:8px 12px;border-radius:4px;font-size:12.5px;line-height:1.8;margin-bottom:10px">
+<b>v1の誤りと訂正(ユーザー指摘が正しかった):</b> 初版は「ファインチューニングは不可能」と調べずに断言していた。<b>実際は経路が3つある:</b> ①Devin CLIはDeepSeek/Kimi/GLM等のオープンモデルに換装可能で、オープン重みモデルは自分でFTできる ②partner buildは任意のOpenAI互換エンドポイント=自前FTモデルに接続可能(ただし承認制で現状は使えない正直な制約) ③MLX-LMでMacローカルのLoRA学習は実用段階(日本語モデル可)。不可なのは「現行主力(Claude)そのもののFT」だけ — Claude APIにFT機能は存在せず、Bedrock経路も2026-09閉鎖(複数ソースで確認済)
 </div>
-<div style="background:#f6f9fc;border-radius:6px;padding:10px 14px;margin-top:8px;font-size:12.5px;line-height:2">
-<b>採否の記録:</b> SQLite+FTS5 trigram=<b>採用(v0実装済)</b> 追加依存ゼロ・日本語対応・gitで全マシンへ配布 ／ ベクトル埋め込み=<b>v1で強化</b>(字面の違う意味一致用・まずv0の失敗を計測してから投資) ／ 専用ベクトルDB=不採用(今は) この件数では効果より運用が重い ／ <b>BigQuery=不採用</b> あれは分析基盤であって実行時にミリ秒で引く道具ではない ／ グラフDB=不採用 教訓同士の関係は浅くSQLで足りる
+<b>設計の土台(学術・実務の知見):</b>
+<div style="font-size:12.5px;line-height:1.9;margin:6px 0">
+・<b>RAGとFTは直交し組合せが最良</b>(Tencentコード補完研究: BM25 RAGはFT単独を上回り併用でさらに改善)<br>
+・<b>適材適所:</b> 知識(何が起きた・直し方)は検索で引くのが正しい — FTは陳腐化し取り出せない。一方「手続き遵守の染み付け」(作業前に必ず検索しろ等)はFTの適域<br>
+・troubles.dbの4点セット構造は学術の「経験カード」と同型で方向は正しい(MemGovern: SWE-bench解決率+4.65%の実証)<br>
+・<b>Agentic search>素朴注入:</b> 候補を広く出しエージェントが選択的に使う方式が無差別注入より優れる — recall.pyはこの型。無関係な候補を捨てるのもエージェントの仕事
 </div>
-<table style="margin-top:8px"><tr><th>循環の段階</th><th>内容</th><th>状態</th></tr>
-<tr><td>1. 構造化蓄積</td><td>troubles.dbに症状/原因/対処/予防を必須登録</td><td style="color:#2e9e5b"><b>完了</b>(101件+)</td></tr>
-<tr><td>2. 取出し口v0</td><td>recall.py — 作業開始時・エラー時に関連教訓を意味検索して注入</td><td style="color:#2e9e5b"><b>実装済 12/30</b></td></tr>
-<tr><td>3. 循環の測定</td><td>reuse_count(教訓が実際に再発を防いだ回数)を動かす</td><td style="color:#c2571a"><b>開始 — 現在 2回/2件が使用済</b></td></tr>
-<tr><td>4. v1意味検索</td><td>埋め込み(multilingual-e5)で字面の違う一致を捕捉 — v0の失敗計測に基づき投資判断</td><td>計測後</td></tr>
-<tr><td>5. 蒸留の自動化</td><td>週次で原因クラスタを分析しルール昇格候補を提示</td><td>次々</td></tr>
-<tr><td>6. 訓練データexport</td><td>万一ファインチューン可能な運用が来た時のJSONL出力</td><td>保留(優先度低)</td></tr>
+<b>方針 — 教訓の3段格付け(v2新設):</b>
+<table style="margin-top:4px"><tr><th>級</th><th>内容</th><th>強さ</th></tr>
+<tr><td><b>A級=機械検査化</b></td><td>検査スクリプト/CIに落とし違反を自動検出(例: spec無承認書換検出)</td><td>最強 — 人の記憶に依存しない</td></tr>
+<tr><td><b>B級=ルール化</b></td><td>AGENTS.md/スキルに昇格し常時文脈に載る</td><td>強</td></tr>
+<tr><td><b>C級=検索頼み</b></td><td>recall.pyで引くのみ — 全教訓の最低ライン</td><td>弱 — 検索精度に依存</td></tr>
 </table>
-<div class="note">設計の全文は agentkit/docs/knowledge_pipeline.md。要点: <b>登録は回っていたが取出し口が無かった</b>(reuse_count全件ゼロが証拠)。貯金箱に入れてもATMがない状態だった — recall.pyがそのATM。効果はreuse_countと再発ミス件数で継続計測する</div>
+<div style="background:#f6f9fc;border-radius:6px;padding:10px 14px;margin-top:8px;font-size:12.5px;line-height:2">
+<b>採否の記録:</b> SQLite+FTS5 trigram=<b>採用(v0実装済)</b> ／ ローカル埋め込み(e5)=<b>v1で強化</b> 表記揺れの意味一致用。<b>ローカル優先の理由: 教訓DBに社外秘が混ざり得るので外部APIに流せない</b> ／ 専用ベクトルDB=保留(1万件超で再検討) ／ BigQuery=不採用(分析基盤であって実行時検索の道具ではない) ／ グラフDB=不採用(関係が浅い) ／ <b>FT(MLX-LM)=将来の選択肢として保持</b> — 手続き遵守の染み付け用途。オープンモデル換装か補助ワーカーが対象
+</div>
+<table style="margin-top:8px"><tr><th>段階</th><th>内容</th><th>状態</th></tr>
+<tr><td>1. 構造化蓄積</td><td>troubles.dbに症状/原因/対処/予防を必須登録</td><td style="color:#2e9e5b"><b>完了</b>(103件)</td></tr>
+<tr><td>2. 取出し口v0</td><td>recall.py(FTS5 trigram) — 作業開始時・エラー時に関連教訓を検索注入</td><td style="color:#2e9e5b"><b>実装済 12/30</b></td></tr>
+<tr><td>3. 循環の測定と自動化</td><td>reuse_count運用+「セッション終了時に使った教訓を聞く」忘れ対策</td><td style="color:#c2571a"><b>開始 — 現在 2回/2件が使用済</b></td></tr>
+<tr><td>4. 検索品質の固定テスト</td><td>クエリ→期待教訓の回帰セットでtop-k命中率を計測</td><td>次</td></tr>
+<tr><td>5. 格付け運用</td><td>A級機械検査化の件数をこのページで計測</td><td>次</td></tr>
+<tr><td>6. v1意味検索</td><td>ローカル埋め込み — v0の失敗計測に基づき投資判断</td><td>計測後</td></tr>
+<tr><td>7. FT実証</td><td>オープンモデル換装の前提が整ったらMLX-LMで手続き遵守FTを検証</td><td>保留(条件つき)</td></tr>
+</table>
+<div class="note">設計全文: agentkit/docs/knowledge_pipeline.md v2 ／ 20視点レビュー記録: docs/review_knowledge_pipeline.md — 要点: 登録は回っていたが取出し口が無かった(reuse_count全件ゼロが証拠)。貯金箱にATMがない状態だった。recall.pyがそのATM。効果はreuse_countと再発ミス件数で継続計測</div>
 </div>
 
 <h2>② ミスは減っているか — カテゴリ別の故障分析</h2>
