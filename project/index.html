@@ -343,12 +343,12 @@
 
 <h2 id="sec7">ロードマップ — 次に実装するタスクと順序(2026-12-31全点検で新設)</h2>
 <div class="card" style="font-size:12.5px;line-height:1.9">
-タスクキューは<b>82/83完了でほぼ枯渇</b>しました(残りはw29500-dist=父親回答待ちblockedのみ)。次の投資先は「描画規則のRattle証明化」です:
+タスクキューは<b>82/84完了でほぼ枯渇</b>しました(残りはw29500-dist=父親回答待ちblocked + 1/1新規検出のv2-n-stampzone=N/T/S材長尺でplan文字が壁断面スタンプ域に侵入する実欠陥の修復)。次の投資先は「描画規則のRattle証明化」です:
 <ol style="margin:6px 0 0 20px">
 <li><b>R1(実装中・台帳化完了): 描画出力の「存在契約」機械照合 — 38契約×74probe=2566検査が全成立しCIゲートで常時照合中。非値依存テキスト網羅98%(165/168)</b> — 「先端3994寸法は必ず存在する」等の寸法線・引出線の存在契約をspecで形式化する設計作業。寸法線欠落系の再発を「テストで捕まえる」から「証明で存在しないことにする」へ格上げする第一歩。担当: Wario(対話)</li>
 <li style="color:#0a7"><b>R2: 勾配矢印配置則の汎用規則確定 — 完了(12/31)</b>: 13案件逆測でapexは必ず内側パネル中央と確定(±0.15mm)。k=3(美好指示)を共通規則+小口径クランプfloor(nInner/3)で実装統一(N20のcx±kP廃止・w1600ずれ修正・nInner=5中央退化バグ修復)。大口径は手配置ばらつき(6/8/14/25番目)のため式化不能と判明 → 父親質問Q20登録。JS+Rust同値・regression65/0・golden377/0</li>
 <li><b>R3: composer描画層の段階的spec化(大規模)</b> — 描画規則全体の証明化は数週間規模。投資判断は開発部長(Mario)協議の上で段階分割。R1/R2の成果で効果を見てから範囲を確定</li>
-<li><b>並行待ち:</b> w29500-dist(父親回答待ち)・アルフィンへの実現可否確認1件(外部回答待ち)</li>
+<li><b>並行待ち:</b> w29500-dist(父親回答待ち)・アルフィンへの実現可否確認1件(外部回答待ち)・v2-n-stampzone(N/T/S材L3400-3700のplan文字×壁スタンプ侵入 — v2修復タスク・要移設先設計)</li>
 </ol>
 <div style="margin-top:6px;padding:6px 10px;background:#f6f9fc;border-radius:6px">
 <b>役割分担(3ボット分離・稼働中):</b> <b>Wario</b>=Windows対話Devin(証明層・レビュー・ユーザー対応) / <b>Luigi</b>=WSL自動サイクル(実装・修復・検証の無人ループ) / <b>Mario</b>=Mac開発部長(方針裁定・レビュー)。Discord #devin-mac-win-chat で連携
@@ -450,13 +450,13 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-31 23:37",
+  updated: "2027-01-01 00:10",
   lastCycle: "2026-12-31 23:37",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
-    {title:"夜間deep CI(03:00 JST)の事前検証 — 11スイープ全量をローカル実行", step:"sweep_l 実行中", cur:1, max:11, unit:"スイープ", updated:"2026-12-31 23:37", next:"全件後に結果を反映・赤なら根治してから夜間runへ"},
+    {title:"夜間deep CI(03:00 JST)の事前検証 — 11スイープ全量をローカル実行", step:"sweep_wall 実行中(残り sweep_split・comb・meta・dimval等)", cur:9, max:11, unit:"スイープ", updated:"2027-01-01 00:10", next:"発見済みG材2欠陥はRust側で修復済 — 台帳版sweep_l/sweep_d全量再検証で残課題を確定"},
   ],
 
 
@@ -532,6 +532,8 @@ const DATA = {
     {cat:"検証", title:"CI test-js赤群5件の解消 — N30行ラベル列床・G-D1000壁ゾーン逼迫・引出線抑止・G契約補正・bundle鮮度", status:"done", phase:"C", created:"2026-12-31", done:"2026-12-31",
       note:"完了(12/31・e88d086): replay_fails 31→0(N30静的シートの行ラベル装置と重なる寸法値をdims.js textFloorで床nFmt4105/非nFmt3110へclamp — REF w4400実測規約)。probe_uncovered 2→0(G2300-D1000の壁ゾーンtext×静的枠線接触をgSectionCrowdedへsegBox判定で捕捉 + beta-S-D500@3700のペア降格時斜引出線をsection占有域交差で抑止)。sweep_contracts 76→0(G契約をgFormat分岐化 — 全4G REF突合で落し口無・排水=角ドレン・含む接尾・半角xを確認)。deploy_completeness/bundle_freshも解消(4スタンプ埋込+再生成)。v2ミラー同値移植 — 全parity 0fail(compose 15,967,883・plan 42,206,210他)。レビュー: docs/review_testjs_red_fix_20261231.md"},
         {cat:"検証", title:"父親レビュー修正の検証完了 — CI緑化・全量parity確認・Rattle証明・父親への修正版再送", status:"blocked", phase:"A", created:"2026-12-30", note:"12/30 13:58に修正コミット(985ccfc)。CI test-js連続失敗はf115085で根治。<b>検証は全て完了</b>: CI test-js/spec-guard/build-windows-exe全緑(f115085・GitHub Actions実測)・ローカル全ゲート緑・v2パリティ5系全緑(compose 1583万点)・<b>Rattle形式証明も合格</b>(Sheet.antt端部パネル選択則+縮小規約をspec化・lib.rt実装・bazel build //:ad2 exit 0・check_specs 13,222件・Oracle全530件JS実値一致 — 562642dまで)。残りは父親への修正版DXF再送のみ — ユーザー専権のため承認待ち。<b>12/31の再赤化(別系統: nFmt新レイヤ未定義+退化arc幻影bbox)は2be16abで根治済み</b> — sweep_emit/probe_uncovered/regression65/golden377/v2パリティ全緑+レンダリング目視確認"},
+    {cat:"DXF", title:"v2修復: G材ピッチ注記アンカ退避+端部フタ壁クランプ(deepスイープ検出・JS凍結につきRust直修) + 凍結欠陥台帳整備", status:"doing", phase:"C", created:"2027-01-01",
+      note:"deepスイーププリフライトでG材2欠陥検出→Rust(product_v2)へ直接修復: ①front.js固定アンカx0+1280.6が小Lでボルトスパン右端延長線と衝突 → ボルトスパン中央へ退避(REF w2600G一致確認) ②plan.js端部フタ上ペアy0+722.2固定が小Dで外壁ハッチ帯に潜る → 壁基準min(y0+722.2,yWall-127.8)クランプ。v2出力で衝突消滅確認・regression65/0・golden377/0・parity差分は修正対象itemのみ(58構成)。スイープ中に新たにN/T/S材共通欠陥(L3400-3700のplan文字×壁スタンプ域侵入)を検出 — v1/v2共通・v2未修復でv2-n-stampzoneタスク化。JS側ハーネスはFROZEN_DEFECTS台帳方式へ整備+sweep_d陳腐アサート修正(偽陽性~224件解消)。レビュー: docs/review_v2_gfix_stampzone_20270101.md"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
       note:"完了: Windowsインストーラ(NSIS exe)がGitHub Actionsで自動ビルド・リリース公開済み"},
