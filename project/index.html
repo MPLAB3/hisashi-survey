@@ -193,17 +193,17 @@
 <h2>ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
-累積エントリ: <b>125件</b>(うち行動ルール化 7件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
+累積エントリ: <b>128件</b>(うち行動ルール化 7件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
 <div style="margin:6px 0;padding:6px 10px;background:#f6f9fc;border-radius:6px">
-<b>直近7日の蓄積ペース:</b> 12/31: 4件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件・12/25: 9件<br>
+<b>直近7日の蓄積ペース:</b> 12/31: 7件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件・12/25: 9件<br>
 <b>最新の教訓:</b><br>
+・id128 レイヤ定義3点ドリフト — 生成側が新レイヤへ出力する時はscaffold LAYER定義+生成器LAYER_COLORS+v1/v2両面の同時更新が必須(sweep_emitの未定義レイヤ検査が検出器)<br>
+・id127 退化arcの全の全円bbox罠 — 巨大半径×微小spanの断片arcを円bboxで扱うと幻影障害物がシート全域を覆い配置スキャンが全滅。arcのbboxは必ずセグメント実bbox(両端+位相点)<br>
+・id126 ローカル全緑≠CI緑 — ローカルcollision_scanを緑と誤判定してコミットしCI fastgateが生成側衝突を検出。「全緑」はCI緑を確認した時だけ言える<br>
 ・id125 移植時点の古い条件式の残存 — JS→Rust移植では完了時点のJS最新と条件式・警告文言を全件再突合する。parity(stderr/dxf-bytes含む)を移植直後に必ず実行<br>
 ・id124 /tmpのroot所有残骸でEACCES — 過去にrootで実行したテスト出力がスティッキー/tmpに残り削除不可能。TMPDIRを書込み可能な場所へ差替えて実行する<br>
 ・id123 emit順検出不可能性 — コールアウト配置時のscene障害物スキャンでは後続emit要素(水勾配矢印等)が見えず回避則がすり抜ける。後続要素との衝突は決定的配置則(退避固定)で解く<br>
 ・id122 環境依存の日付混在 — JSはnew Date()ローカルTZ・RustはJST固定でUTCランナー上の特定時間帯だけdxf-bytes全件不一致。環境依存parityはTZ=UTCで検証。CIログ不可視時はジョブ分割+repo自己レポートで失敗箇所を特定する<br>
-・id121 陳腐バイナリ罠 — parityハーネスのバイナリ探索がtarget/debug最優先で、--releaseのみビルドするとJS(新)vs Rust(旧)の比較になって大量fail。実行前はdebug+release両方ビルド必須<br>
-・id120 SPEC-CHANGEマーカー漏れ(2回目) — verify/rattle/specs配下の変更を無マーカーでpushしspec-guard FAIL。spec系変更前はnode tests/spec_guard.js事前実行を徹底<br>
-・id119 生成器と本番のdesync — AUTO-GENERATEDファイルを手修正したら生成器も同コミットで更新。放置すると修正が巻き戻る地雷になる<br>
 </div>
 <span style="color:#5b6b7f">この数値はサイクルごとに更新すること(ユーザー直々の指示)。更新が止まっていたら蓄積が止まっている証拠なので、まずここを疑え</span>
 </div>
@@ -344,8 +344,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2026-12-31 12:30",
-  lastCycle: "2026-12-31 07:30",
+  updated: "2026-12-31 11:05",
+  lastCycle: "2026-12-31 11:05",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -419,7 +419,7 @@ const DATA = {
     {cat:"DXF", title:"父親レビュー反映(1/3): 平面図の寸法・注記7項目 — 3994mm寸法追加・出幅1000寸法の縦線削除+位置移動・勾配矢印を3/17番パネル中央へ・端部フタ引出線+横線追加・外壁線追記+斜線集約", status:"done", phase:"A", created:"2026-12-30", done:"2026-12-30", note:"完了(12/30): plan.js+composer.js+annotations.jsへ実装 — 下端先端部材寸法行新設・焼込みD寸法線/旧引出線/ハッチ帯除去・rot90寸法テキストをview基準cx0-285へ(N30のみ)・シェブロンを3番目区画中央ルール化・端部フタ引出線+下線追加・ｶﾊﾞｰ3層外壁線x0-415〜x1+415+view基準ハッチ生成。衝突スキャン生成側0を確認"},
     {cat:"DXF", title:"父親レビュー反映(2/3): 端部パネル100化 — 正面図の両端50→100変更・縦ボルトを200パネル中央へ・下部詳細図を100端部パネル詳細に差替", status:"done", phase:"A", created:"2026-12-30", done:"2026-12-30", note:"完了(12/30): front.jsのinset=50固定を廃止し区切りをボルト中心-99.85で生成(端部幅は実測divs[1]-x0)。詳細図はw4400実納品から抽出したpanelpitch_100_n30スタンプ(+3266.8,-1100.6)へ100型時差替。重複『左端部』ラベルも右端部へ書換え"},
     {cat:"要件", title:"端部パネル幅選択則のspec突合(3/3): 2000/2400/4000→100型・900/1300/3900→50型", status:"done", phase:"A", created:"2026-12-30", done:"2026-12-30", note:"完了(12/30): 実納品13案件の正面図左端区画をezdxf実測で全件検証 — 50型案件(6500/29500/2300/3500/1300/12500)は49.9-50.0・100型案件(2600/9000/18000/4400/16200/1200/1600)は99.8-99.9で全件規則一致。右端は実納品の非対称描画(区切り非描画)のため左端を主指標とした(troubles id106)"},
-        {cat:"検証", title:"父親レビュー修正の検証完了 — CI緑化・全量parity確認・Rattle証明・父親への修正版再送", status:"blocked", phase:"A", created:"2026-12-30", note:"12/30 13:58に修正コミット(985ccfc)。CI test-js連続失敗はf115085で根治。<b>検証は全て完了</b>: CI test-js/spec-guard/build-windows-exe全緑(f115085・GitHub Actions実測)・ローカル全ゲート緑・v2パリティ5系全緑(compose 1583万点)・<b>Rattle形式証明も合格</b>(Sheet.antt端部パネル選択則+縮小規約をspec化・lib.rt実装・bazel build //:ad2 exit 0・check_specs 13,222件・Oracle全530件JS実値一致 — 562642dまで)。残りは父親への修正版DXF再送のみ — ユーザー専権のため承認待ち"},
+        {cat:"検証", title:"父親レビュー修正の検証完了 — CI緑化・全量parity確認・Rattle証明・父親への修正版再送", status:"blocked", phase:"A", created:"2026-12-30", note:"12/30 13:58に修正コミット(985ccfc)。CI test-js連続失敗はf115085で根治。<b>検証は全て完了</b>: CI test-js/spec-guard/build-windows-exe全緑(f115085・GitHub Actions実測)・ローカル全ゲート緑・v2パリティ5系全緑(compose 1583万点)・<b>Rattle形式証明も合格</b>(Sheet.antt端部パネル選択則+縮小規約をspec化・lib.rt実装・bazel build //:ad2 exit 0・check_specs 13,222件・Oracle全530件JS実値一致 — 562642dまで)。残りは父親への修正版DXF再送のみ — ユーザー専権のため承認待ち。<b>12/31の再赤化(別系統: nFmt新レイヤ未定義+退化arc幻影bbox)は2be16abで根治済み</b> — sweep_emit/probe_uncovered/regression65/golden377/v2パリティ全緑+レンダリング目視確認"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
       note:"完了: Windowsインストーラ(NSIS exe)がGitHub Actionsで自動ビルド・リリース公開済み"},
