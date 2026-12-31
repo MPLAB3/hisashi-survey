@@ -209,10 +209,11 @@
 <h2 id="sec2">ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
-累積エントリ: <b>162件</b>(うち行動ルール化 11件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
+累積エントリ: <b>163件</b>(うち行動ルール化 11件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
 <div style="margin:6px 0;padding:6px 10px;background:#f6f9fc;border-radius:6px">
 <b>直近7日の蓄積ペース:</b> 01/01: 24件・12/31: 17件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
 <b>最新の教訓:</b><br>
+・id163 方針指示は永続層(cycle prompt/progress.json/troubles.db)へ転記するまでが作業 — 使い捨てサイクルは記憶ゼロ起動でファイル上の指示のみが行動を決める。口頭/会話の指示は次サイクルに届かない<br>
 ・id162 parity台帳v2Only除去は「JSに無い」証明ではない — v2識別タグ付きitemがJS双子を持つと除去でlen差分化。JS側に同機構がある時は無タグでindex一致させ、タグはv2独自障害物由来の追加だけに<br>
 ・id161 修正済み報告の複製分散資産への未伝播 — 報告文を真偽検証せず信じて伝播すると虚偽が連鎖。修正実測は全コピーgrepで確認義務<br>
 ・id160 macOS BSD awkはcp932 DXFで多バイト変換失敗 — BSD系awkでcp932/バイナリ混在を処理せずバイト安全なツール(LC_ALL=C awk/perl/python)を使え<br>
@@ -355,12 +356,12 @@
 
 <h2 id="sec7">ロードマップ — 次に実装するタスクと順序(2026-12-31全点検で新設)</h2>
 <div class="card" style="font-size:12.5px;line-height:1.9">
-タスクキューは<b>84/84完了で枯渇</b>しました(残りはw29500-dist=父親回答待ちblockedのみ — 1/1新規検出のv2-n-stampzoneはv2修復完了: N/T/S材長尺でplan文字が壁断面スタンプ域に侵入する実欠陥)。次の投資先は「描画規則のRattle証明化」です:
+タスクキューは<b>Marioが新規9件を補充</b>(Rattle世界への移行系)。凍結ゴールデンオラクル生成・v2-n-stampzone完了の2件は1/1に完了済み。残り: デプロイ配線(exe子プロセス化・ユーザー最優先) → R3系(Rattle移植の本丸) → 検証ハーネスPython再実装:
 <ol style="margin:6px 0 0 20px">
 <li><b>R1(実装中・台帳化完了): 描画出力の「存在契約」機械照合 — 38契約×74probe=2566検査が全成立しCIゲートで常時照合中。非値依存テキスト網羅98%(165/168)</b> — 「先端3994寸法は必ず存在する」等の寸法線・引出線の存在契約をspecで形式化する設計作業。寸法線欠落系の再発を「テストで捕まえる」から「証明で存在しないことにする」へ格上げする第一歩。担当: Wario(対話)</li>
 <li style="color:#0a7"><b>R2: 勾配矢印配置則の汎用規則確定 — 完了(12/31)</b>: 13案件逆測でapexは必ず内側パネル中央と確定(±0.15mm)。k=3(美好指示)を共通規則+小口径クランプfloor(nInner/3)で実装統一(N20のcx±kP廃止・w1600ずれ修正・nInner=5中央退化バグ修復)。大口径は手配置ばらつき(6/8/14/25番目)のため式化不能と判明 → 父親質問Q20登録。JS+Rust同値・regression65/0・golden377/0</li>
 <li><b>R3: composer描画層の段階的spec化(大規模)</b> — 描画規則全体の証明化は数週間規模。投資判断は開発部長(Mario)協議の上で段階分割。R1/R2の成果で効果を見てから範囲を確定</li>
-<li><b>並行待ち:</b> w29500-dist(父親回答待ち)・アルフィンへの実現可否確認1件(外部回答待ち)・v2-n-stampzoneは1/1に修復完了(下記タスク一覧)</li>
+<li><b>並行待ち:</b> w29500-dist(父親回答待ち)・アルフィンへの実現可否確認1件(外部回答待ち)</li>
 </ol>
 <div style="margin-top:6px;padding:6px 10px;background:#f6f9fc;border-radius:6px">
 <b>役割分担(3ボット分離・稼働中):</b> <b>Wario</b>=Windows対話Devin(証明層・レビュー・ユーザー対応) / <b>Luigi</b>=WSL自動サイクル(実装・修復・検証の無人ループ) / <b>Mario</b>=Mac開発部長(方針裁定・レビュー)。Discord #devin-mac-win-chat で連携
@@ -462,7 +463,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 07:45",
+  updated: "2027-01-01 08:55",
   lastCycle: "2027-01-01 04:20",
   startDate: "2026-12-17",
 
@@ -548,8 +549,21 @@ const DATA = {
       note:"残件全てハーネス陳腐アサート(実害ゼロ): ①sweep_sanity G版タイトル帯を枠外誤判定136件 → REF w2600G同座標確認でinGTitleBand白名追加(912構成0) ②sweep_xref G材drain3則+N材N30色欄(57→0) ③sweep_meta CNP最終則(448/448) ④sweep_wallに台帳+nFmt則導入+timeout延長で再実行中 ⑤sweep_comb最終CNP則+新欠陥n-color-overflow(長色名の枠貫通・v2-n-color-overflowタスク化)台帳化で再実行中。<b>CI赤根治</b>: 4ed57ab/3d9636fのtest-js失敗(compose_parity 10fail)はv2修復と凍結JSの正しい差分 — KNOWN_DIVERGENCE台帳をcompose_parityへ導入+両parityの台帳検索をitem毎全エントリ走査へ修正(8c8ba47)。<b>残件</b>: comb/wall全量再検証の0 issues確認 + CI緑確認待ち"},
         {cat:"DXF", title:"v2修復: N/T/S材L3400-3700でplan注記・線分が断面スタンプ域に侵入(v2-n-stampzone)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"deepスイープ検出のv1/v2共通実欠陥をv2(Rust)側へ3機構で修復: ①終端線切断をPass-A(JS composer:2317完全互換・static:障害物・無タグ尾部)+Pass-B(stamp:/gen:section障害物・rot90/270箱正規化・linecutタグ尾部・固定スキャン境界)の2パス化 ②nFmt N20の端部フタペア(（左右共）/端部フタ/引出線)がL≳3080でsection_n_wall/tipスタンプ域へ侵入 → 近接空き帯へ垂直移設(stamp_zones計算+placed_pairs連鎖・dir固定8反復収束・引出線plan側的端はアンカ不変) ③S/T上部ペアのドロップ窓を'0.4'rot90帯へ拡大(5443→5362)。REF w3500実績(注記列はplan右外でスタンプ域外に浮遊)に整合。副次根治: JS側も同一座標の無タグ尾部をemitする『JS双子』をv2Only台帳が誤除去する設計欠陥(troubles id162)・callout_cutのsplit無し発火を台帳自己絞り化・while動的スキャン化(JSのi<len再評価と同等化)。検証: compose_parity 15,967,412点0 fail・regression 65/65・発火帯11構成probeで実衝突0(残件は全てstamp内部焼込み由来)。レビュー: docs/review_v2_n_stampzone.md"},
-{cat:"DXF", title:"v2修復: G材ピッチ注記アンカ退避+端部フタ壁クランプ(deepスイープ検出・JS凍結につきRust直修) + 凍結欠陥台帳整備", status:"doing", phase:"C", created:"2027-01-01",
+{cat:"DXF", title:"v2修復: G材ピッチ注記アンカ退避+端部フタ壁クランプ(deepスイープ検出・JS凍結につきRust直修) + 凍結欠陥台帳整備", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"deepスイーププリフライトでG材2欠陥検出→Rust(product_v2)へ直接修復: ①front.js固定アンカx0+1280.6が小Lでボルトスパン右端延長線と衝突 → ボルトスパン中央へ退避(REF w2600G一致確認) ②plan.js端部フタ上ペアy0+722.2固定が小Dで外壁ハッチ帯に潜る → 壁基準min(y0+722.2,yWall-127.8)クランプ。v2出力で衝突消滅確認・レンダリング目視3点・regression65/0・golden377/0・parity差分は修正対象itemのみ(58構成)・台帳版sweep_l全量1676構成0issues。スイープ中に新欠陥2系統検出 — N/T/S材共通(L3400-3700のplan文字×壁スタンプ域侵入)=v2-n-stampzone、spec=[2,6,2]@L2000の3衝突=v2-split-collisions、いずれもv1/v2共通・v2未修復でタスク化。JS側ハーネスはFROZEN_DEFECTS台帳方式へ整備+sweep_d陳腐アサート修正(偽陽性~224件解消)。副次発見: g_speczone_n20スタンプのレイヤ名escape化欠陥。レビュー: docs/review_v2_gfix_stampzone_20270101.md"},
+{cat:"検証", title:"凍結ゴールデンオラクル生成 — 現行v2出力を全検証ケースでDXF凍結(freeze-golden-oracle)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
+      note:"<b>完了(commit 6df7c84)</b>: sweep_contracts 74probes+v2_compose_parity 135cases=209specで--export-dxf本番経路のDXFを golden_v2/*.dxf.gz として凍結。UI範囲外specのexport_fail 13件はmanifestに理由記録(tile/wall_none/bogus/未知tip/未知drain/split不成立)。date=2026.01.09ピンで決定的 — 同spec再生成でbyte一致確認・sha256往復196/196一致。以後の回帰検証はこの凍結ファイルとの突合(Rattle harnessはspec再生→byte parity(cp932層)/意味一致(幾何)の2経路)。レビュー: docs/review_freeze_golden_oracle.md"},
+{cat:"デプロイ", title:"デプロイ配線 — Tauriシェルをawning-gen.exe CLI子プロセス呼出しに(deploy-shell-wiring)", status:"doing", phase:"C", created:"2027-01-01",
+      note:"Mario決裁: in-processリンク禁止。生成ボタン=子プロセス起動+DXF出力+プレビューはcompose-jsonモード取得(実測0.153秒)。インストーラビルドまで。ユーザー最優先「直したものをWindowsにデプロイ」"},
+{cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"future", phase:"C", created:"2027-01-01"},
+{cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"future", phase:"C", created:"2027-01-01",
+      note:"Warioのrtport実験資産(convert_data.py・113,149プリミティブ変換済み実例)を雛形に製品化"},
+{cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
+{cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
+      note:"JSは死んだので検証工具も移行"},
+{cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"future", phase:"C", created:"2027-01-01",
+      note:"存在契約38件のRattle側出力への適用と13案件突合を各stepで"},
+{cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
       note:"完了: Windowsインストーラ(NSIS exe)がGitHub Actionsで自動ビルド・リリース公開済み"},
@@ -750,6 +764,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 08:50", t:"<b>凍結ゴールデンオラクル生成完了 — 現行v2出力を196構成でDXF凍結、Rattle移植の回帰基盤確立(6df7c84)</b>: sweep_contracts 74probes+v2_compose_parity 135cases=209specを--export-dxf本番経路で凍結(golden_v2/*.dxf.gz+manifest)。UI範囲外13件はexport検証則による正しい拒否としてmanifest記録。date=2026.01.09ピンで決定的・同spec再生成byte一致・sha256往復0bad。これはJS検証ではなく一度だけの出力保存 — 以後のRattle検証は凍結ファイルとの突合。同時にv2-gfixタスクをdone更新"},
     {d:"2027-01-01 07:30", t:"<b>v2-n-stampzone完了 — 最後の修復pendingタスクを解消し実欠陥修復queueは完全枯渇</b>: N/T/S材L3400-3700でplan注記・線分が断面スタンプ域に侵入するv1/v2共通欠陥をv2(Rust)側へ3機構で修復(終端切断2パス化・N20ペア垂直移設・S/Tドロップ窓拡大)。<b>副次で重要な設計欠陥を根治</b>: parity台帳のv2Only除去が『v2にだけ存在する』証明ではなく、JS側も同アイテムをemitする『JS双子』を誤除去してlen差分(-12)を起こす問題 — 切断をJS互換Pass-A(無タグ)+v2独自Pass-B(linecutタグ)に分離し真の追加分のみ除去する構造に是正(troubles id162・次サイクルの行動ルール化候補)。検証: compose_parity 15,967,412点 0 fail・regression 65/65・発火帯probe実衝突0・20×20レビュー収束(docs/review_v2_n_stampzone.md)。残blockedはw29500-dist(父親回答待ち)のみ"},
     {d:"2027-01-01 06:30", t:"<b>Rattle開発方式の設計を20×20レビューで検証・確定 — Luigiへ根拠付きで指示発信(docs/arch_rattle_world.md v1)</b>: 前田指示「JS時代の開発方式をRattle最適化せよ」を受け、全レイヤー(データ/型/検証/アプリ構造/依存/方法論/配布)の設計書を作成し20視点×20ループで検証。<b>実測根拠つきの確定事項</b>: ①HashMap/ファイル出力/バイナリ書込みがRattleで全て動作 ②cp932変換はmaracaのencoding_rsパッケージが第一候補(現行製品が既にその意味論でgolden通過済み=正しさ実証済み) ③プレビューはCLI境界のまま0.153秒で成立(compose-json実測) ④<b>「Rattleが死んでもRustで生き残れる」保険には穴</b> — 証明構文はRustでは永遠にコンパイルできないため証明層と製品層の分離規約を策定 ⑤一致基準の層別化(DXF当面バイト/cp932恒久バイト/中間層意味一致) ⑥証明時間爆発時の縮退設計。レビュー記録: docs/review_rattle_architecture.md(be24dc8)"},
     {d:"2027-01-01 06:00", t:"<b>開発環境の構造的欠陥を根治 — Luigiのビルドが遅かった根本原因(WSL/Windowsのtarget dir共有によるキャッシュ相互破壊+drvfsペナルティ)</b>: WSL(Luigi)とWindows(Wario)が同じcargo target dirを共有しており、プラットフォームが切り替わるたびに全依存をゼロから再ビルドしていた。876MBの成果物が毎回ほぼ無駄に。WSL側cargoの設定をLinuxネイティブ領域に変更して修正 — 次回ビルドから高速化するはず(効果は実測予定)"},
