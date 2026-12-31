@@ -20,6 +20,19 @@
   h1 small{display:block; font-size:12px; color:var(--sub); font-weight:normal; margin-top:4px}
   .updated{font-size:11px; color:var(--sub); text-align:right}
   #toc a{color:#2563eb;text-decoration:none} #toc a:hover{text-decoration:underline}
+  #toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 6px}
+  #toc .toctitle{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+  #toc .tocgrid{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:560px){#toc .tocgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:860px){#toc .tocgrid{grid-template-columns:repeat(4,1fr)}}
+  #toc .tocgroup{background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  #toc .tocgroup .glabel{font-size:11px;font-weight:700;color:#2563eb;margin-bottom:3px;letter-spacing:.02em}
+  #toc .tocitem{display:flex;align-items:baseline;gap:5px;font-size:12px;line-height:1.55;padding:1.5px 0;flex-wrap:wrap}
+  #toc .tocitem .tx{flex:1;min-width:0}
+  #toc .tochint{display:block;color:var(--sub);font-size:10px;line-height:1.3;margin-top:0}
+  #toc .tocnum{flex:none;font-size:10px;color:#fff;background:#5b7490;border-radius:4px;min-width:15px;height:15px;line-height:15px;text-align:center;font-weight:700}
+  #toc .tocitem a{color:#1d4ed8;text-decoration:none}
+  #toc .tocitem a:hover{color:#2563eb;text-decoration:underline}
   h2{font-size:15px; margin:22px 0 8px; padding-left:8px; border-left:4px solid var(--doing)}
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; overflow-wrap:break-word; word-break:break-word}
   /* summary cards */
@@ -184,7 +197,7 @@
   <div class="updated" id="upd"></div>
 </header>
 
-<nav id="toc" style="margin:10px 0 4px;padding:8px 12px;background:#f4f7fb;border-radius:8px;font-size:12px;line-height:2.0"><b>目次:</b> <a href="#sec1">サマリー</a> ・ <a href="#sec2">ノウハウ蓄積</a> ・ <a href="#sec3">全体の見通し</a> ・ <a href="#sec4">最終ゴールの定義 — Rattleで全部書き直すのか?</a> ・ <a href="#sec5">Rattle証明カバレッジ</a> ・ <a href="#sec6">美好レビュー12項目(12/30)の対応表</a> ・ <a href="#sec7">ロードマップ</a> ・ <a href="#sec8">v1(JS) vs v2(Rust) 性能…</a> ・ <a href="#sec9">フェーズ進捗(クリックで各フェーズのタスク…</a> ・ <a href="#sec10">バーンダウン(残タスク数の推移)</a> ・ <a href="#sec11">カテゴリ別内訳(ブレイクダウン)</a> ・ <a href="#sec12">タスク一覧</a> ・ <a href="#sec13">ビジネス側のタスク(開発対象外</a> ・ <a href="#sec14">確認事項の状況(T1-T7は回答済み・T8…</a> ・ <a href="#sec15">確定済み仕様(抜粋)</a> ・ <a href="#sec16">活動ログ</a> ・ <a href="#sec17">正解データ(実納品図面 13案件)</a> ・ <a href="#sec18">リンク</a></nav>
+<nav id="toc"><div class="toctitle">目次 — 知りたいこと別に4グループ</div><div class="tocgrid"><div class="tocgroup"><div class="glabel">今の状態・これから</div><div class="tocitem"><span class="tocnum">1</span><span class="tx"><a href="#sec1">サマリー</a><span class=tochint>全体の結論</span></span></div><div class="tocitem"><span class="tocnum">3</span><span class="tx"><a href="#sec3">全体の見通し</a><span class=tochint>完成まであと何か</span></span></div><div class="tocitem"><span class="tocnum">7</span><span class="tx"><a href="#sec7">ロードマップ</a><span class=tochint>次に実装するタスク</span></span></div></div><div class="tocgroup"><div class="glabel">品質と証明</div><div class="tocitem"><span class="tocnum">4</span><span class="tx"><a href="#sec4">最終ゴールの定義</a><span class=tochint>Rattleで全部?</span></span></div><div class="tocitem"><span class="tocnum">5</span><span class="tx"><a href="#sec5">証明カバレッジ</a><span class=tochint>何が証明済みか</span></span></div><div class="tocitem"><span class="tocnum">6</span><span class="tx"><a href="#sec6">美好レビュー対応表</a><span class=tochint>12項目の状態</span></span></div><div class="tocitem"><span class="tocnum">8</span><span class="tx"><a href="#sec8">性能比較</a><span class=tochint>v1 vs v2</span></span></div></div><div class="tocgroup"><div class="glabel">進捗データ</div><div class="tocitem"><span class="tocnum">2</span><span class="tx"><a href="#sec2">ノウハウ蓄積</a><span class=tochint>自動開発の学習</span></span></div><div class="tocitem"><span class="tocnum">9</span><span class="tx"><a href="#sec9">フェーズ進捗</a></span></div><div class="tocitem"><span class="tocnum">10</span><span class="tx"><a href="#sec10">バーンダウン</a><span class=tochint>残タスク推移</span></span></div><div class="tocitem"><span class="tocnum">12</span><span class="tx"><a href="#sec12">タスク一覧</a></span></div><div class="tocitem"><span class="tocnum">16</span><span class="tx"><a href="#sec16">活動ログ</a></span></div></div><div class="tocgroup"><div class="glabel">参考情報</div><div class="tocitem"><span class="tocnum">11</span><span class="tx"><a href="#sec11">カテゴリ別内訳</a></span></div><div class="tocitem"><span class="tocnum">13</span><span class="tx"><a href="#sec13">ビジネス側タスク</a><span class=tochint>前田の担当</span></span></div><div class="tocitem"><span class="tocnum">14</span><span class="tx"><a href="#sec14">確認事項の状況</a></span></div><div class="tocitem"><span class="tocnum">15</span><span class="tx"><a href="#sec15">確定済み仕様</a></span></div><div class="tocitem"><span class="tocnum">17</span><span class="tx"><a href="#sec17">正解データ</a><span class=tochint>実納品13案件</span></span></div><div class="tocitem"><span class="tocnum">18</span><span class="tx"><a href="#sec18">リンク</a></span></div></div></div></nav>
 
 <div id="live"></div>
 
@@ -228,7 +241,7 @@
   <li><b>【成功】Rattleコンパイラのビルド実測 — 12/29完走</b><br>
   　将来の証明基盤になりうる新言語のコンパイラをこのPCで実際に組み立てることに成功。2回連続で自分自身をコンパイルした結果がバイト完全一致(不動点検証パス)し、作成者公開の正規ハッシュとも一致 — 「正しいコンパイラ」が組み上がったことが独立に証明されました。現在この実コンパイラで図面ルールの全契約証明(71 goals)を完走させ、完全ビルド検査も合格しています(12/30)</li>
   <li><b>【修正完了 12/30】父親のレビュー — 12項目の修正指摘を全て反映</b><br>
-  　12/29送信図面への指摘12項目(平面図の寸法・注記7項目+端部パネル幅関連5項目)を同日中に全て修正。JS版とRust版エンジンの両方に適用済みで、全テスト・実納品13案件との数値突合も緑。修正版図面の父親への再送はユーザー専権のため待機中です</li>
+  　12/29送信図面への指摘12項目(平面図の寸法・注記7項目+端部パネル幅関連5項目)を同日中に全て修正。JS版とRust版エンジンの両方に適用済みで、全テスト・実納品13案件との数値突合も緑。修正版図面は12/31に父親へメール送信済み(スレッド返信・修正反映を実測検証後に送付)</li>
   <li><b>【回答待ち】アルフィンへの実現可否回答</b><br>
   　「自動作図できます」の回答内容は父親へLINE送信済み。父親側でアルフィンと進めてもらう段階です</li>
 </ol>
@@ -272,8 +285,9 @@
 <tr style="background:#eef3f8"><th style="text-align:left;padding:4px 6px">検証強度</th><th style="text-align:left;padding:4px 6px">対象ロジック</th><th style="text-align:left;padding:4px 6px">意味</th></tr>
 <tr><td style="padding:4px 6px;color:#0a7"><b>証明済み</b><br>(Rattle verdict合格)</td><td>ボルト配置・分割計算・用紙選択・文字幅estW20/estW10・タイトル縮小fitH10/shrinkH10・品番セル表・品番縮小fitProdH10(計8+2関数)</td><td>全入力で数学的に正しいことが保証される。実装がこの仕様から外れるとビルドが失敗する</td></tr>
 <tr style="background:#f7fafc"><td style="padding:4px 6px;color:#07a"><b>oracle検証済み</b><br>(spec↔JS一致をkernel照合)</td><td>上記全部+<b>端部パネル選択則(L%200==100→50型・他→100型 — 美好レビュー指摘の規則そのもの)</b></td><td>1000以上のサンプル点で仕様と実装の一致を機械照合。ずれるとcheck_specsが失敗する</td></tr>
-<tr><td style="padding:4px 6px;color:#a70"><b>テストのみ</b><br>(証明なし)</td><td>描画レイアウト全般 — 寸法線位置・引出線・矢印配置・外壁線・斜線・注記配置・衝突回避ロジック・DXF出力</td><td>衝突スキャン+golden377件+実納品13案件数値突合+v1↔v2パリティ1583万点で検証。バグを「テストで捕まえる」領域で「存在しないことを証明する」領域ではない</td></tr>
-<tr style="background:#f7fafc"><td style="padding:4px 6px;color:#c00"><b>未モデル</b></td><td>composer描画層の仕様化</td><td>美好レビューの幾何配置系指摘(寸法位置・矢印・引出線等)をRattleで証明するには、この層の仕様化が必要 — ロードマップR1〜R3</td></tr>
+<tr><td style="padding:4px 6px;color:#07a"><b>存在契約で機械照合</b><br>(12/31 R1パイロット稼働)</td><td>排水注記の方向別条件・端部パネル型(N材例外含む)・平面図の存在・寸法記録の存在 — <b>9契約×50構成=287検査</b></td><td>「必ず存在すべき要素」が欠落するとCIが赤になる網。tests/sweep_contracts.jsがpushごとに全構成照合 — この領域は「テストのみ」から格上げ済み(ただし証明ではなく全構成照合)</td></tr>
+<tr style="background:#f7fafc"><td style="padding:4px 6px;color:#a70"><b>テストのみ</b><br>(証明なし)</td><td>描画レイアウトの位置規則全般 — 寸法線位置・引出線・矢印配置・外壁線・斜線・注記配置・衝突回避ロジック・DXF出力</td><td>衝突スキャン+golden377件+実納品13案件数値突合+v1↔v2パリティ1583万点で検証。要素の「存在」は上の行で網に入り始めたが、「位置の正しさ」は依然テスト領域 — R1台帳化で存在契約を拡大中</td></tr>
+<tr style="background:#f7fafc"><td style="padding:4px 6px;color:#c00"><b>未モデル</b></td><td>composer描画層の完全な仕様化</td><td>存在契約は9件で稼働開始済み(R1段階2/4)。残る位置規則・矢印配置則の全面spec化がR1台帳化〜R2/R3の範囲 — ロードマップ参照</td></tr>
 </table>
 <div style="color:#5b6b7f;font-size:11.5px">プログラム本体の作り直しはRust(v2)で実施済み(全バイト一致を検証)。Rattleは図面を1枚も生成しない証明専用の層で、核心ロジックの正しさを数学的に保証するために存在します</div>
 </div>
