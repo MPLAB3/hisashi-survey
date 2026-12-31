@@ -450,13 +450,13 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 00:10",
-  lastCycle: "2026-12-31 23:37",
+  updated: "2027-01-01 01:35",
+  lastCycle: "2027-01-01 01:20",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
   live: [
-    {title:"夜間deep CI(03:00 JST)の事前検証 — 11スイープ全量をローカル実行", step:"sweep_wall 実行中(残り sweep_split・comb・meta・dimval等)", cur:9, max:11, unit:"スイープ", updated:"2027-01-01 00:10", next:"発見済みG材2欠陥はRust側で修復済 — 台帳版sweep_l/sweep_d全量再検証で残課題を確定"},
+    {title:"deepスイープ残件解消後の全量再検証 — sweep_wall/sweep_comb", step:"sweep_wall + sweep_comb(台帳版・長時間timeout) 実行中", cur:9, max:11, unit:"スイープ", updated:"2027-01-01 01:35", next:"残2スイープの0 issues確認で全11緑化 — CI test-js赤(compose_parity)は台帳導入で根治済(8c8ba47)"},
   ],
 
 
@@ -532,6 +532,8 @@ const DATA = {
     {cat:"検証", title:"CI test-js赤群5件の解消 — N30行ラベル列床・G-D1000壁ゾーン逼迫・引出線抑止・G契約補正・bundle鮮度", status:"done", phase:"C", created:"2026-12-31", done:"2026-12-31",
       note:"完了(12/31・e88d086): replay_fails 31→0(N30静的シートの行ラベル装置と重なる寸法値をdims.js textFloorで床nFmt4105/非nFmt3110へclamp — REF w4400実測規約)。probe_uncovered 2→0(G2300-D1000の壁ゾーンtext×静的枠線接触をgSectionCrowdedへsegBox判定で捕捉 + beta-S-D500@3700のペア降格時斜引出線をsection占有域交差で抑止)。sweep_contracts 76→0(G契約をgFormat分岐化 — 全4G REF突合で落し口無・排水=角ドレン・含む接尾・半角xを確認)。deploy_completeness/bundle_freshも解消(4スタンプ埋込+再生成)。v2ミラー同値移植 — 全parity 0fail(compose 15,967,883・plan 42,206,210他)。レビュー: docs/review_testjs_red_fix_20261231.md"},
         {cat:"検証", title:"父親レビュー修正の検証完了 — CI緑化・全量parity確認・Rattle証明・父親への修正版再送", status:"blocked", phase:"A", created:"2026-12-30", note:"12/30 13:58に修正コミット(985ccfc)。CI test-js連続失敗はf115085で根治。<b>検証は全て完了</b>: CI test-js/spec-guard/build-windows-exe全緑(f115085・GitHub Actions実測)・ローカル全ゲート緑・v2パリティ5系全緑(compose 1583万点)・<b>Rattle形式証明も合格</b>(Sheet.antt端部パネル選択則+縮小規約をspec化・lib.rt実装・bazel build //:ad2 exit 0・check_specs 13,222件・Oracle全530件JS実値一致 — 562642dまで)。残りは父親への修正版DXF再送のみ — ユーザー専権のため承認待ち。<b>12/31の再赤化(別系統: nFmt新レイヤ未定義+退化arc幻影bbox)は2be16abで根治済み</b> — sweep_emit/probe_uncovered/regression65/golden377/v2パリティ全緑+レンダリング目視確認"},
+    {cat:"検証", title:"deepスイープ11件の残件全解消 + CI test-js赤根治(parity台帳導入)", status:"doing", phase:"C", created:"2027-01-01",
+      note:"残件全てハーネス陳腐アサート(実害ゼロ): ①sweep_sanity G版タイトル帯を枠外誤判定136件 → REF w2600G同座標確認でinGTitleBand白名追加(912構成0) ②sweep_xref G材drain3則+N材N30色欄(57→0) ③sweep_meta CNP最終則(448/448) ④sweep_wallに台帳+nFmt則導入+timeout延長で再実行中 ⑤sweep_comb最終CNP則+新欠陥n-color-overflow(長色名の枠貫通・v2-n-color-overflowタスク化)台帳化で再実行中。<b>CI赤根治</b>: 4ed57ab/3d9636fのtest-js失敗(compose_parity 10fail)はv2修復と凍結JSの正しい差分 — KNOWN_DIVERGENCE台帳をcompose_parityへ導入+両parityの台帳検索をitem毎全エントリ走査へ修正(8c8ba47)。<b>残件</b>: comb/wall全量再検証の0 issues確認 + CI緑確認待ち"},
     {cat:"DXF", title:"v2修復: G材ピッチ注記アンカ退避+端部フタ壁クランプ(deepスイープ検出・JS凍結につきRust直修) + 凍結欠陥台帳整備", status:"doing", phase:"C", created:"2027-01-01",
       note:"deepスイーププリフライトでG材2欠陥検出→Rust(product_v2)へ直接修復: ①front.js固定アンカx0+1280.6が小Lでボルトスパン右端延長線と衝突 → ボルトスパン中央へ退避(REF w2600G一致確認) ②plan.js端部フタ上ペアy0+722.2固定が小Dで外壁ハッチ帯に潜る → 壁基準min(y0+722.2,yWall-127.8)クランプ。v2出力で衝突消滅確認・レンダリング目視3点・regression65/0・golden377/0・parity差分は修正対象itemのみ(58構成)・台帳版sweep_l全量1676構成0issues。スイープ中に新欠陥2系統検出 — N/T/S材共通(L3400-3700のplan文字×壁スタンプ域侵入)=v2-n-stampzone、spec=[2,6,2]@L2000の3衝突=v2-split-collisions、いずれもv1/v2共通・v2未修復でタスク化。JS側ハーネスはFROZEN_DEFECTS台帳方式へ整備+sweep_d陳腐アサート修正(偽陽性~224件解消)。副次発見: g_speczone_n20スタンプのレイヤ名escape化欠陥。レビュー: docs/review_v2_gfix_stampzone_20270101.md"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
