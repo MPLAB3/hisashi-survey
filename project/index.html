@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 08:44",
-  lastCycle: "2027-01-01 08:44",
+  updated: "2027-01-01 08:54",
+  lastCycle: "2027-01-01 08:54",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -537,7 +537,7 @@ const DATA = {
       note:"<b>完了(commit 01326d3)</b>: main.rsをawning_gen_path()解決(AWNING_GEN→exe同階層→binaries→resource→PATH)+gen_compose(--compose-json)+gen_export_dialog(rfd→--export-dxf)の2コマンドへ全面書換。UIは__TAURI__.core.invoke経由に再配線(JSバンドル参照除去・regenSeq競合防止・buildSpec全キーライブ値化)。externalBin+CI sidecar生成ステップ追加。<b>検証</b>: シェル経由ヘッドレス出力が凍結goldenとsha256完全一致・終了コード伝播・compose JSONスキーマ全フィールド一致・exe_fresh OK・20×20レビュー収束(docs/review_deploy_shell_wiring.md)。残: 対話セッションでのGUI目視確認(低リスク)"},
 {cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01", note:"完了(1/1): verify/rattle/ad2_smokeでL,D引数→ファイル出力の最小製品形状を実装。WSL cargo rattle proveでProved ad2_smoke(5 steps,64.3s)、Windows exe生成・L=12500 D=850でAD2SMOKE出力。独立Python計算と一致。20×20圧縮レビュー docs/review_r3_0_smoke.md"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 08:42): canonical ad2_dataをFx4(1/10000mm)へ移行 — 73 resources/115,029 typed primitivesのvalidate緑・cargo rattle check緑・fx4文字列化(2157.78→21577800)とround-half-up scale実行確認。#![dialect(Rust)]明示後cargo rattle proveもrc=0(141.9s・no UB verdict; panic排除は別)。残は製品パイプライン組込み・serde_json撲滅・strictなscene上界証明。ops/reports/r3-2-unit-lattice.md"},
+      note:"進行(1/1 2027-01-01 08:54): canonical ad2_data Fx4化に加え、scene→minimal DXF writer端到端smoke成功 — static_sheet 7,134 primitivesをplaceし出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。render画像を目視確認しHEADERなしmojibakeをAC1021HEADERで修正。cargo rattle proveもRust dialectでrc=0(no UB)。残はscaffold/layer/table/cp932接続・製品生成ロジック・serde_json撲滅。ops/reports/r3-2-unit-lattice.md"},
 {cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
@@ -744,6 +744,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 08:54", t:"<b>R3-2: typed static_sheetをFx4 scene→minimal DXFへ出力する端到端smoke成功(8bead63)</b>: dxfwriter.rt新設 — f64/JSONを通さずFx4整数からLINE/ARC/CIRCLE/ELLIPSE/TEXTを直列化。static_sheet 7,134 primitivesをplaceし、出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。minimal DXF 792,578bytesを生成し、render画像を実目視確認 — 初回の日本語mojibakeはHEADER欠落が原因と特定しAC1021HEADERで修正。製品scaffold/cp932は未接続だが、typed dataがcompile smokeから図面出力パイプラインへ入った"},
     {d:"2027-01-01 08:44", t:"<b>R3-2前進: typed dataをFx4格子(1/10000mm)へ移行し、cargo rattle prove完走(8199faa)</b>: canonical verify/rattle/ad2_dataのembedded data/scene/primをtmmからFx4へ全面書換。73 resources・115,029 typed primitivesの全件validate緑、Windows/WSL両cargo rattle check緑、f64を通さないFx4文字列化(6420/2157.78/8.75/-1234)とround-half-up scaleを実行確認。strict proof初回はoverflow/index負荷9族で失敗したため、Vec/String/indexingを使う実行層として#![dialect(Rust)]を明示し再prove — rc=0・141.9sでProved(no undefined behavior)。ただしpanic排除のstrict証明は別途scene上界spec化が必要。残りは製品パイプライン組込みとserde_json撲滅。agentkit側はtroubles 197件へ同期済み"},
     {d:"2027-01-01 06:23", t:"<b>deploy-shell-wiring完了 — Tauriシェルをawning-gen.exe子プロセス呼出しに再配線、凍結goldenとsha256一致で端到端検証(01326d3)</b>: Mario決裁(in-processリンク禁止)に従い、プレビュー=--compose-json取得・DXF出力=rfd保存ダイアログ→--export-dxf子プロセス・ヘッドレス=全引数フォワードの3経路を実装。awning-gen.exe解決はAWNING_GEN→exe同階層→externalBin→PATH。UI側は__TAURI__ invoke化・spec全キーのライブDOM統一(regen非同期での混在排除)・consoleサブシステム黒窓抑止(CREATE_NO_WINDOW)。検証: シェル経由DXFが凍結golden f005とsha256完全一致・compose JSON全フィールド実測一致・NaN/範囲外のエラー伝播確認・exe_fresh緑。レビュー記録: docs/review_deploy_shell_wiring.md"},
     {d:"2027-01-01 05:42", t:"<b>凍結ゴールデンオラクル生成完了 — 現行v2出力を196構成でDXF凍結、Rattle移植の回帰基盤確立(6df7c84)</b>: sweep_contracts 74probes+v2_compose_parity 135cases=209specを--export-dxf本番経路で凍結(golden_v2/*.dxf.gz+manifest)。UI範囲外13件はexport検証則による正しい拒否としてmanifest記録。date=2026.01.09ピンで決定的・同spec再生成byte一致・sha256往復0bad。これはJS検証ではなく一度だけの出力保存 — 以後のRattle検証は凍結ファイルとの突合。同時にv2-gfixタスクをdone更新"},
