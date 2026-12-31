@@ -209,10 +209,13 @@
 <h2 id="sec2">ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
-累積エントリ: <b>163件</b>(うち行動ルール化 11件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
+累積エントリ: <b>175件</b>(うち行動ルール化 15件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
 <div style="margin:6px 0;padding:6px 10px;background:#f6f9fc;border-radius:6px">
 <b>直近7日の蓄積ペース:</b> 01/01: 24件・12/31: 17件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
 <b>最新の教訓:</b><br>
+・id175 自動エージェントのコストは「起動回数」でなく実消耗時間×並列数 — 6時間超セッションの重複起動が課金プールを二重消費。セッションに時間キャップと重複検出を<br>
+・id174 troubles.db等のIDを報告文に書く時は直前に実測確認してから引用 — 「id171登録済」通知の実体はid172だった(ID参照の記憶引用禁止)<br>
+・id173 有効値リストは単一ソース化 — export_fail13件の精査でusage/core/UIの受理値が不整合(wall_noneがcore実在なのにusage未記載)。新壁種追加はusage/UI/exportの3点同時更新<br>
 ・id163 方針指示は永続層(cycle prompt/progress.json/troubles.db)へ転記するまでが作業 — 使い捨てサイクルは記憶ゼロ起動でファイル上の指示のみが行動を決める。口頭/会話の指示は次サイクルに届かない<br>
 ・id162 parity台帳v2Only除去は「JSに無い」証明ではない — v2識別タグ付きitemがJS双子を持つと除去でlen差分化。JS側に同機構がある時は無タグでindex一致させ、タグはv2独自障害物由来の追加だけに<br>
 ・id161 修正済み報告の複製分散資産への未伝播 — 報告文を真偽検証せず信じて伝播すると虚偽が連鎖。修正実測は全コピーgrepで確認義務<br>
@@ -463,7 +466,7 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 08:55",
+  updated: "2027-01-01 10:10",
   lastCycle: "2027-01-01 04:20",
   startDate: "2026-12-17",
 
@@ -553,8 +556,8 @@ const DATA = {
       note:"deepスイーププリフライトでG材2欠陥検出→Rust(product_v2)へ直接修復: ①front.js固定アンカx0+1280.6が小Lでボルトスパン右端延長線と衝突 → ボルトスパン中央へ退避(REF w2600G一致確認) ②plan.js端部フタ上ペアy0+722.2固定が小Dで外壁ハッチ帯に潜る → 壁基準min(y0+722.2,yWall-127.8)クランプ。v2出力で衝突消滅確認・レンダリング目視3点・regression65/0・golden377/0・parity差分は修正対象itemのみ(58構成)・台帳版sweep_l全量1676構成0issues。スイープ中に新欠陥2系統検出 — N/T/S材共通(L3400-3700のplan文字×壁スタンプ域侵入)=v2-n-stampzone、spec=[2,6,2]@L2000の3衝突=v2-split-collisions、いずれもv1/v2共通・v2未修復でタスク化。JS側ハーネスはFROZEN_DEFECTS台帳方式へ整備+sweep_d陳腐アサート修正(偽陽性~224件解消)。副次発見: g_speczone_n20スタンプのレイヤ名escape化欠陥。レビュー: docs/review_v2_gfix_stampzone_20270101.md"},
 {cat:"検証", title:"凍結ゴールデンオラクル生成 — 現行v2出力を全検証ケースでDXF凍結(freeze-golden-oracle)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"<b>完了(commit 6df7c84)</b>: sweep_contracts 74probes+v2_compose_parity 135cases=209specで--export-dxf本番経路のDXFを golden_v2/*.dxf.gz として凍結。UI範囲外specのexport_fail 13件はmanifestに理由記録(tile/wall_none/bogus/未知tip/未知drain/split不成立)。date=2026.01.09ピンで決定的 — 同spec再生成でbyte一致確認・sha256往復196/196一致。以後の回帰検証はこの凍結ファイルとの突合(Rattle harnessはspec再生→byte parity(cp932層)/意味一致(幾何)の2経路)。レビュー: docs/review_freeze_golden_oracle.md"},
-{cat:"デプロイ", title:"デプロイ配線 — Tauriシェルをawning-gen.exe CLI子プロセス呼出しに(deploy-shell-wiring)", status:"doing", phase:"C", created:"2027-01-01",
-      note:"Mario決裁: in-processリンク禁止。生成ボタン=子プロセス起動+DXF出力+プレビューはcompose-jsonモード取得(実測0.153秒)。インストーラビルドまで。ユーザー最優先「直したものをWindowsにデプロイ」"},
+{cat:"デプロイ", title:"デプロイ配線 — Tauriシェルをawning-gen.exe CLI子プロセス呼出しに(deploy-shell-wiring)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
+      note:"<b>完了(commit 01326d3)</b>: main.rsをawning_gen_path()解決(AWNING_GEN→exe同階層→binaries→resource→PATH)+gen_compose(--compose-json)+gen_export_dialog(rfd→--export-dxf)の2コマンドへ全面書換。UIは__TAURI__.core.invoke経由に再配線(JSバンドル参照除去・regenSeq競合防止・buildSpec全キーライブ値化)。externalBin+CI sidecar生成ステップ追加。<b>検証</b>: シェル経由ヘッドレス出力が凍結goldenとsha256完全一致・終了コード伝播・compose JSONスキーマ全フィールド一致・exe_fresh OK・20×20レビュー収束(docs/review_deploy_shell_wiring.md)。残: 対話セッションでのGUI目視確認(低リスク)"},
 {cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"future", phase:"C", created:"2027-01-01",
       note:"Warioのrtport実験資産(convert_data.py・113,149プリミティブ変換済み実例)を雛形に製品化"},
@@ -764,6 +767,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 10:05", t:"<b>deploy-shell-wiring完了 — Tauriシェルをawning-gen.exe子プロセス呼出しに再配線、凍結goldenとsha256一致で端到端検証(01326d3)</b>: Mario決裁(in-processリンク禁止)に従い、プレビュー=--compose-json取得・DXF出力=rfd保存ダイアログ→--export-dxf子プロセス・ヘッドレス=全引数フォワードの3経路を実装。awning-gen.exe解決はAWNING_GEN→exe同階層→externalBin→PATH。UI側は__TAURI__ invoke化・spec全キーのライブDOM統一(regen非同期での混在排除)・consoleサブシステム黒窓抑止(CREATE_NO_WINDOW)。検証: シェル経由DXFが凍結golden f005とsha256完全一致・compose JSON全フィールド実測一致・NaN/範囲外のエラー伝播確認・exe_fresh緑。レビュー記録: docs/review_deploy_shell_wiring.md"},
     {d:"2027-01-01 08:50", t:"<b>凍結ゴールデンオラクル生成完了 — 現行v2出力を196構成でDXF凍結、Rattle移植の回帰基盤確立(6df7c84)</b>: sweep_contracts 74probes+v2_compose_parity 135cases=209specを--export-dxf本番経路で凍結(golden_v2/*.dxf.gz+manifest)。UI範囲外13件はexport検証則による正しい拒否としてmanifest記録。date=2026.01.09ピンで決定的・同spec再生成byte一致・sha256往復0bad。これはJS検証ではなく一度だけの出力保存 — 以後のRattle検証は凍結ファイルとの突合。同時にv2-gfixタスクをdone更新"},
     {d:"2027-01-01 07:30", t:"<b>v2-n-stampzone完了 — 最後の修復pendingタスクを解消し実欠陥修復queueは完全枯渇</b>: N/T/S材L3400-3700でplan注記・線分が断面スタンプ域に侵入するv1/v2共通欠陥をv2(Rust)側へ3機構で修復(終端切断2パス化・N20ペア垂直移設・S/Tドロップ窓拡大)。<b>副次で重要な設計欠陥を根治</b>: parity台帳のv2Only除去が『v2にだけ存在する』証明ではなく、JS側も同アイテムをemitする『JS双子』を誤除去してlen差分(-12)を起こす問題 — 切断をJS互換Pass-A(無タグ)+v2独自Pass-B(linecutタグ)に分離し真の追加分のみ除去する構造に是正(troubles id162・次サイクルの行動ルール化候補)。検証: compose_parity 15,967,412点 0 fail・regression 65/65・発火帯probe実衝突0・20×20レビュー収束(docs/review_v2_n_stampzone.md)。残blockedはw29500-dist(父親回答待ち)のみ"},
     {d:"2027-01-01 06:30", t:"<b>Rattle開発方式の設計を20×20レビューで検証・確定 — Luigiへ根拠付きで指示発信(docs/arch_rattle_world.md v1)</b>: 前田指示「JS時代の開発方式をRattle最適化せよ」を受け、全レイヤー(データ/型/検証/アプリ構造/依存/方法論/配布)の設計書を作成し20視点×20ループで検証。<b>実測根拠つきの確定事項</b>: ①HashMap/ファイル出力/バイナリ書込みがRattleで全て動作 ②cp932変換はmaracaのencoding_rsパッケージが第一候補(現行製品が既にその意味論でgolden通過済み=正しさ実証済み) ③プレビューはCLI境界のまま0.153秒で成立(compose-json実測) ④<b>「Rattleが死んでもRustで生き残れる」保険には穴</b> — 証明構文はRustでは永遠にコンパイルできないため証明層と製品層の分離規約を策定 ⑤一致基準の層別化(DXF当面バイト/cp932恒久バイト/中間層意味一致) ⑥証明時間爆発時の縮退設計。レビュー記録: docs/review_rattle_architecture.md(be24dc8)"},
