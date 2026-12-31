@@ -19,6 +19,7 @@
   h1{font-size:20px; line-height:1.4}
   h1 small{display:block; font-size:12px; color:var(--sub); font-weight:normal; margin-top:4px}
   .updated{font-size:11px; color:var(--sub); text-align:right}
+  #toc a{color:#2563eb;text-decoration:none} #toc a:hover{text-decoration:underline}
   h2{font-size:15px; margin:22px 0 8px; padding-left:8px; border-left:4px solid var(--doing)}
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; overflow-wrap:break-word; word-break:break-word}
   /* summary cards */
@@ -183,14 +184,16 @@
   <div class="updated" id="upd"></div>
 </header>
 
+<nav id="toc" style="margin:10px 0 4px;padding:8px 12px;background:#f4f7fb;border-radius:8px;font-size:12px;line-height:2.0"><b>目次:</b> <a href="#sec1">サマリー</a> ・ <a href="#sec2">ノウハウ蓄積</a> ・ <a href="#sec3">全体の見通し</a> ・ <a href="#sec4">v2移行(Rust+形式証明+Rattle)</a> ・ <a href="#sec5">Rattle証明カバレッジ</a> ・ <a href="#sec6">美好レビュー12項目(12/30)の対応表</a> ・ <a href="#sec7">ロードマップ</a> ・ <a href="#sec8">v1(JS) vs v2(Rust) 性能…</a> ・ <a href="#sec9">フェーズ進捗(クリックで各フェーズのタスク…</a> ・ <a href="#sec10">バーンダウン(残タスク数の推移)</a> ・ <a href="#sec11">カテゴリ別内訳(ブレイクダウン)</a> ・ <a href="#sec12">タスク一覧</a> ・ <a href="#sec13">ビジネス側のタスク(開発対象外</a> ・ <a href="#sec14">確認事項の状況(T1-T7は回答済み・T8…</a> ・ <a href="#sec15">確定済み仕様(抜粋)</a> ・ <a href="#sec16">活動ログ</a> ・ <a href="#sec17">正解データ(実納品図面 13案件)</a> ・ <a href="#sec18">リンク</a></nav>
+
 <div id="live"></div>
 
-<h2>サマリー</h2>
+<h2 id="sec1">サマリー</h2>
 <div class="sumgrid" id="summary"></div>
 <div class="fresh" id="fresh"></div>
 <div id="recentdone" style="margin:6px 0 2px;font-size:12px;color:#445;line-height:1.7"></div>
 
-<h2>ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
+<h2 id="sec2">ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
 累積エントリ: <b>128件</b>(うち行動ルール化 7件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
@@ -208,7 +211,7 @@
 <span style="color:#5b6b7f">この数値はサイクルごとに更新すること(ユーザー直々の指示)。更新が止まっていたら蓄積が止まっている証拠なので、まずここを疑え</span>
 </div>
 
-<h2>全体の見通し — あと何をすれば完成か</h2>
+<h2 id="sec3">全体の見通し — あと何をすれば完成か</h2>
 <div class="card" style="font-size:13px;line-height:1.8">
 
 <b>結論: 図面を自動生成する技術は完成しています(v1.0.0リリース済み)。</b><br>
@@ -233,7 +236,7 @@
 なお第2〜4段階の拡張(サポートポール・LED)は「将来ステップ」として完成度の計算から外して管理しています(実績図面が存在せず今は作れないため)。</div>
 </div>
 
-<h2>v2移行(Rust+形式証明+Rattle) — 何を目指しているか</h2>
+<h2 id="sec4">v2移行(Rust+形式証明+Rattle) — 何を目指しているか</h2>
 <div class="card" style="font-size:13px;line-height:1.8">
 <b>図面自体は完成済みです。では何故まだ作り続けているのか</b> — 目的は「これから先も壊れない・速い・数学的に正しいと保証できる土台」に乗り換えることです。3本立てで進めています:<br><br>
 
@@ -249,7 +252,55 @@
 <div style="color:#5b6b7f;font-size:12px">方向性のまとめ: 図面が出る(完成済) → 速く壊れにくく(①) → 正しさを数学で保証(②) → さらに強い証明基盤の探索(③)。①②が本線で、③はオプションです。</div>
 </div>
 
-<h2>v1(JS) vs v2(Rust) 性能比較 — 実測データ</h2>
+<h2 id="sec5">Rattle証明カバレッジ — 何が数学的に証明済みで、何がまだか(2026-12-31全点検で新設)</h2>
+<div class="card" style="font-size:12.5px;line-height:1.8">
+「プログラム全体をRattleで再構築した」わけではありません。構造は3層で、証明が効いている範囲は下表の通りです:
+<table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0">
+<tr style="background:#eef3f8"><th style="text-align:left;padding:4px 6px">検証強度</th><th style="text-align:left;padding:4px 6px">対象ロジック</th><th style="text-align:left;padding:4px 6px">意味</th></tr>
+<tr><td style="padding:4px 6px;color:#0a7"><b>証明済み</b><br>(Rattle verdict合格)</td><td>ボルト配置・分割計算・用紙選択・文字幅estW20/estW10・タイトル縮小fitH10/shrinkH10・品番セル表・品番縮小fitProdH10(計8+2関数)</td><td>全入力で数学的に正しいことが保証される。実装がこの仕様から外れるとビルドが失敗する</td></tr>
+<tr style="background:#f7fafc"><td style="padding:4px 6px;color:#07a"><b>oracle検証済み</b><br>(spec↔JS一致をkernel照合)</td><td>上記全部+<b>端部パネル選択則(L%200==100→50型・他→100型 — 美好レビュー指摘の規則そのもの)</b></td><td>1000以上のサンプル点で仕様と実装の一致を機械照合。ずれるとcheck_specsが失敗する</td></tr>
+<tr><td style="padding:4px 6px;color:#a70"><b>テストのみ</b><br>(証明なし)</td><td>描画レイアウト全般 — 寸法線位置・引出線・矢印配置・外壁線・斜線・注記配置・衝突回避ロジック・DXF出力</td><td>衝突スキャン+golden377件+実納品13案件数値突合+v1↔v2パリティ1583万点で検証。バグを「テストで捕まえる」領域で「存在しないことを証明する」領域ではない</td></tr>
+<tr style="background:#f7fafc"><td style="padding:4px 6px;color:#c00"><b>未モデル</b></td><td>composer描画層の仕様化</td><td>美好レビューの幾何配置系指摘(寸法位置・矢印・引出線等)をRattleで証明するには、この層の仕様化が必要 — ロードマップR1〜R3</td></tr>
+</table>
+<div style="color:#5b6b7f;font-size:11.5px">プログラム本体の作り直しはRust(v2)で実施済み(全バイト一致を検証)。Rattleは図面を1枚も生成しない証明専用の層で、核心ロジックの正しさを数学的に保証するために存在します</div>
+</div>
+
+<h2 id="sec6">美好レビュー12項目(12/30)の対応表 — 実装状況と検証方法(新設)</h2>
+<div class="card" style="font-size:12.5px;line-height:1.8">
+全項目実装済みで、修正版DXFは12/31に送信済みです。<b>ただし検証方法は項目ごとに異なります</b> — 「証明済み」はパネル規則のみで、幾何配置系はテスト検証です(上表の通り描画層は未モデル):
+<table style="width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0">
+<tr style="background:#eef3f8"><th style="text-align:left;padding:3px 5px">指摘</th><th style="text-align:left;padding:3px 5px">対応</th><th style="text-align:left;padding:3px 5px">検証</th></tr>
+<tr><td style="padding:3px 5px">①先端3994mm寸法の欠落</td><td>寸法追加(実装済み)</td><td>テスト(描画層)</td></tr>
+<tr style="background:#f7fafc"><td style="padding:3px 5px">②出幅1000寸法位置の縦線削除</td><td>削除済み</td><td>テスト(描画層)</td></tr>
+<tr><td style="padding:3px 5px">③出幅1000寸法位置の移動</td><td>移動済み</td><td>テスト(描画層)</td></tr>
+<tr><td style="padding:3px 5px">④勾配矢印を3番・17番パネル中央へ</td><td>移動済み — <b>汎用規則はロードマップR2で証明化予定</b></td><td>テスト(描画層)</td></tr>
+<tr style="background:#f7fafc"><td style="padding:3px 5px">⑤端部フタ引出線・横線の追加</td><td>追加済み</td><td>テスト(描画層)</td></tr>
+<tr><td style="padding:3px 5px">⑥庇外側への外壁線追記</td><td>追記済み</td><td>テスト(描画層)</td></tr>
+<tr style="background:#f7fafc"><td style="padding:3px 5px">⑦斜線を外壁横線の上側へ集約</td><td>集約済み</td><td>テスト(描画層)</td></tr>
+<tr><td style="padding:3px 5px">⑧両端パネルを100幅に変更</td><td>変更済み</td><td style="color:#0a7"><b>証明+oracle(L%200規則)</b></td></tr>
+<tr style="background:#f7fafc"><td style="padding:3px 5px">⑨縦ボルトが200パネル中央に来る</td><td>⑧の帰結として成立</td><td style="color:#0a7"><b>証明(ボルト配置)</b></td></tr>
+<tr><td style="padding:3px 5px">⑩詳細図の端部パネルを100の詳細に</td><td>変更済み</td><td>テスト+規則自体は証明カバー</td></tr>
+<tr style="background:#f7fafc"><td style="padding:3px 5px">⑪長さ2000/2400/4000等→端部100の規則</td><td>規則通り実装</td><td style="color:#0a7"><b>証明+oracle</b></td></tr>
+<tr><td style="padding:3px 5px">⑫長さ900/1300/3900等→端部50の規則</td><td>規則通り実装</td><td style="color:#0a7"><b>証明+oracle</b></td></tr>
+</table>
+<div style="color:#5b6b7f;font-size:11.5px">重要な事実: 12/30の図面で端部パネルが間違っていたのは実装側のバグで、<b>spec(仕様)のルールは最初から美好さんの指摘と一致していました</b>。実装がspecに追いついた形で修正済みです</div>
+</div>
+
+<h2 id="sec7">ロードマップ — 次に実装するタスクと順序(2026-12-31全点検で新設)</h2>
+<div class="card" style="font-size:12.5px;line-height:1.9">
+タスクキューは<b>82/83完了でほぼ枯渇</b>しました(残りはw29500-dist=父親回答待ちblockedのみ)。次の投資先は「描画規則のRattle証明化」です:
+<ol style="margin:6px 0 0 20px">
+<li><b>R1(今から実装): 描画出力の「存在契約」spec化の設計</b> — 「先端3994寸法は必ず存在する」等の寸法線・引出線の存在契約をspecで形式化する設計作業。寸法線欠落系の再発を「テストで捕まえる」から「証明で存在しないことにする」へ格上げする第一歩。担当: Wario(対話)</li>
+<li><b>R2: 勾配矢印配置則の汎用規則確定</b> — 実納品13案件で矢印位置を逆測し、パネル構成から導ける汎用規則としてspecに組込+証明。担当: サイクル(Luigi)に割当予定</li>
+<li><b>R3: composer描画層の段階的spec化(大規模)</b> — 描画規則全体の証明化は数週間規模。投資判断は開発部長(Mario)協議の上で段階分割。R1/R2の成果で効果を見てから範囲を確定</li>
+<li><b>並行待ち:</b> w29500-dist(父親回答待ち)・アルフィンへの実現可否確認1件(外部回答待ち)</li>
+</ol>
+<div style="margin-top:6px;padding:6px 10px;background:#f6f9fc;border-radius:6px">
+<b>役割分担(3ボット分離・稼働中):</b> <b>Wario</b>=Windows対話Devin(証明層・レビュー・ユーザー対応) / <b>Luigi</b>=WSL自動サイクル(実装・修復・検証の無人ループ) / <b>Mario</b>=Mac開発部長(方針裁定・レビュー)。Discord #devin-mac-win-chat で連携
+</div>
+</div>
+
+<h2 id="sec8">v1(JS) vs v2(Rust) 性能比較 — 実測データ</h2>
 <div class="card" style="font-size:13px;line-height:1.7">
   <b>測定条件</b>: 同一マシン(WSL2)・同一パラメータ(D1000・先端S材・排水なし)・各5回計測の中央値(12/29実施)。計測はコマンド実行の所要時間全体(起動〜生成〜ファイル書出まで)です。<br><br>
   <table style="border-collapse:collapse;width:100%;font-size:12.5px">
@@ -277,11 +328,11 @@
   <div style="margin-top:8px;color:#5b6b7f;font-size:12px">正直な評価: お客様が受け取る図面は今日時点で何も変わりません(それが『同じ図面を出す』移植の証明です)。効果はすべて開発・検証の基盤側 — 壊れにくい・速い・数学的証明と実装が一致する土台への乗り換えです。</div>
 </div>
 
-<h2>フェーズ進捗(クリックで各フェーズのタスク内訳が開きます)</h2>
+<h2 id="sec9">フェーズ進捗(クリックで各フェーズのタスク内訳が開きます)</h2>
 <div class="card"><div class="phases" id="phases"></div>
 <div class="note">各行をクリックすると「完了したタスク・残っているタスク・止まっている理由・次やること」が展開されます。Phase Eは契約と無関係に開発継続中。</div></div>
 
-<h2>バーンダウン(残タスク数の推移)</h2>
+<h2 id="sec10">バーンダウン(残タスク数の推移)</h2>
 <div class="chartbox" id="burndown"></div>
 <div class="legend">
   <span><i style="background:#2f7fd6"></i>残タスク数(実績)</span>
@@ -290,7 +341,7 @@
 </div>
 <div class="note">青い線は「まだ終わっていないタスクの数」の毎日の推移です。線が下に行くほど完成に近い状態です。オレンジの破線は新しいタスクが加わった日(数が増えて線が跳ね上がる理由) — 12/21頃の増加は、実際の納品図面を受領して「やるべきことの全体像」が正確に見えるようになったためです。グラフの丸い点にマウスを乗せると、その日に増えたタスク・減った(終わった)タスクの内訳が全部出ます。</div>
 
-<h2>カテゴリ別内訳(ブレイクダウン)</h2>
+<h2 id="sec11">カテゴリ別内訳(ブレイクダウン)</h2>
 <p style="font-size:12px;color:#5b6b7f;margin-bottom:6px">タスクを種類別に集計したもの。緑=完了・青=進行中・灰=未着手・橙=回答待ち・赤=ブロック。「DXF」は図面生成エンジン本体、「検証」は品質確認、「UI」は画面、「長尺」は分割対応、「Biz」は契約関連。緑が多いほど完成に近い状態です。</p>
 <div class="chartbox" id="breakdown"></div>
 <div class="legend">
@@ -303,7 +354,7 @@
   <span><i style="background:#3f7a52"></i>ビジネス(開発対象外)</span>
 </div>
 
-<h2>タスク一覧</h2>
+<h2 id="sec12">タスク一覧</h2>
 <div class="card">
   <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="font-size:11px;color:#5b6b7f;white-space:nowrap">状態:</span><div class="filterbar" id="stfilters" style="margin-bottom:0"></div></div>
   <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><span style="font-size:11px;color:#5b6b7f;white-space:nowrap">種類:</span><div class="filterbar" id="filters" style="margin-bottom:0"></div></div>
@@ -313,27 +364,27 @@
   </table></div>
 </div>
 
-<h2>ビジネス側のタスク(開発対象外 — 前田のアクション)</h2>
+<h2 id="sec13">ビジネス側のタスク(開発対象外 — 前田のアクション)</h2>
 <div class="card" style="font-size:13px;line-height:1.8">
 開発の完成度計算には含めない別枠です。開発が一段落したら、ビジネスサイドで進めるステップ:
 <div id="biztasks" style="margin-top:6px"></div>
 <div style="margin-top:8px;color:#5b6b7f;font-size:12px">想定の流れ: 開発一段落 → アルフィンの社長と面談 → デモ提示 → 契約・価格交渉。これらはソフト開発ではなく人間の商談アクションなので、開発ダッシュボードの完成度には影響しません。</div>
 </div>
 
-<h2>確認事項の状況(T1-T7は回答済み・T8/T9は実装済みのため確認用)</h2>
+<h2 id="sec14">確認事項の状況(T1-T7は回答済み・T8/T9は実装済みのため確認用)</h2>
 <div id="questions"></div>
 
-<h2>確定済み仕様(抜粋)</h2>
+<h2 id="sec15">確定済み仕様(抜粋)</h2>
 <div class="card" id="specs" style="font-size:12px"></div>
 
-<h2>活動ログ</h2>
+<h2 id="sec16">活動ログ</h2>
 <div class="card"><div class="tl" id="timeline"></div></div>
 
-<h2>正解データ(実納品図面 13案件)</h2>
+<h2 id="sec17">正解データ(実納品図面 13案件)</h2>
 <p style="font-size:12px;color:#5b6b7f">父親(前田美好)が提供してくれた<b>アルフィンの実際の納品図面13案件</b> — これが自動生成システムの「正解」。生成した図面がこれらと寸法・構成で一致するかを全検証の基準にしている。W=庇の長さ(mm)・D=出幅(mm)・用紙倍率=図面がA3の何倍で描かれているか(印刷すると1/Nになる)。画像は父親がAutoCADで印刷した公式PDFから生成した高解像度版。<b>画像クリックで拡大・「原本PDF」リンクで原本そのものが開けます</b>(f2601084のみ特別オーダ品のため検証母集団から除外・実質12案件で突合)</p>
 <div id="inventory" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
 
-<h2>リンク</h2>
+<h2 id="sec18">リンク</h2>
 <div class="links">
   <a href="../demo/">対話式デモ — 長さ・出幅を変えると図面が自動生成される<small>https://mplab3.github.io/hisashi-survey/demo/</small></a>
   <a href="../">父親向け質問サイト(第1弾:回答済みプリフィル/第2弾:T1-T7)<small>https://mplab3.github.io/hisashi-survey/</small></a>
