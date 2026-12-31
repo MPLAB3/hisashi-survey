@@ -1,0 +1,11 @@
+const fs = require('fs');
+const s = fs.readFileSync('project/index.html', 'utf8');
+const i = s.indexOf('const DATA');
+const j = s.indexOf('\n};\n', i);
+const code = s.slice(i, j + 4).replace('const DATA =', 'globalThis.D =');
+eval(code);
+const d = globalThis.D;
+const st = {};
+for (const t of d.tasks) st[t.status] = (st[t.status] || 0) + 1;
+console.log('updated:', d.updated, '| tasks:', d.tasks.length, '|', JSON.stringify(st));
+console.log('live:', JSON.stringify(d.live));
