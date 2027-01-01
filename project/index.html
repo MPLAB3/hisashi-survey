@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 17:17",
-  lastCycle: "2027-01-01 17:17",
+  updated: "2027-01-01 17:25",
+  lastCycle: "2027-01-01 17:25",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -548,7 +548,7 @@ const DATA = {
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 17:17): raildim/front/annotationsに続きplanビュー本体の移植が開始。外枠・端部フタstamp・パネル区切り・ジョイント金具・排水コールアウト・パネル番号・外壁ハッチ・下端寸法チェーン・縦D寸法・単純注記までFx4整数Rattle化し、L2300/D700/S/排水なしでは生成7406 entitiesがRust scaffold oracleと件数/種別/TEXT長/座標で一致(±0.05mm内・既知0.1mm tieはf64丸めartifact)。ezdxf audit errors=0。残は分割時下行・N/G/T条件分岐・排水時先端寸法行・composer。prove再実行中"},
+      note:"進行(1/1 2027-01-01 17:17): raildim/front/annotationsに続きplanビュー本体の移植が開始。外枠・端部フタstamp・パネル区切り・ジョイント金具・排水コールアウト・パネル番号・外壁ハッチ・下端寸法チェーン・縦D寸法・単純注記までFx4整数Rattle化し、L2300/D700/S/排水なしでは生成7406 entitiesがRust scaffold oracleと件数/種別/TEXT長/座標で一致(±0.05mm内・既知0.1mm tieはf64丸めartifact)。ezdxf audit errors=0。残は分割時下行・N/G/T条件分岐・排水時先端寸法行・composer。cargo rattle prove --no-cache exit0(21steps/192.4s)"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
