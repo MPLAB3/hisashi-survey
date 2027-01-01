@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 16:37",
-  lastCycle: "2027-01-01 16:37",
+  updated: "2027-01-01 17:17",
+  lastCycle: "2027-01-01 17:17",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -548,7 +548,7 @@ const DATA = {
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 16:37): raildim/front/annotationsをRattleへ移植。frontはRust scaffold semantic sweep 13ケースでcount/type/text一致・凍結oracle13/13・AutoCAD13/13・prove exit0。annotationsはN20/N30+drain-rightで座標max 0.0mm一致、N50/N60/N80 tail一致(差分はraildim実測strip bottom補正0.1315/0.2878/-0.3622mmのみ)、凍結oracle9/9・ezdxf12/12・AutoCAD6/6・prove exit0(21steps/206.9s)。w6500/w12500実納品の同領域視覚突合済み。proveはRust dialect no-UBで意味契約/panic freedomではない。plan/composer本体は未移植なのでdoing継続。レビュー docs/review_r3_front_port_20270101.md / docs/review_r3_annotations_port_20270101.md"},
+      note:"進行(1/1 2027-01-01 17:17): raildim/front/annotationsに続きplanビュー本体の移植が開始。外枠・端部フタstamp・パネル区切り・ジョイント金具・排水コールアウト・パネル番号・外壁ハッチ・下端寸法チェーン・縦D寸法・単純注記までFx4整数Rattle化し、L2300/D700/S/排水なしでは生成7406 entitiesがRust scaffold oracleと件数/種別/TEXT長/座標で一致(±0.05mm内・既知0.1mm tieはf64丸めartifact)。ezdxf audit errors=0。残は分割時下行・N/G/T条件分岐・排水時先端寸法行・composer。prove再実行中"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
@@ -750,6 +750,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 17:17", t:"<b>planビュー単純N20図がRattleで端到端一致 — views最大質量の移植へ突破</b>: draw_plan_viewの外枠/端部フタstamp/パネル区切り/ジョイント金具/排水コールアウト/パネル番号/外壁ハッチ/下端寸法チェーン/縦D寸法/単純注記をFx4整数Rattleへ移植。L2300/D700/S/排水なしで7406 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致(±0.05mm内、0.1mm tieは既知f64 artifact)。ezdxf audit errors=0・render目視済み(commit bdc6f49)。残りは分割時下行・N/G/T分岐・排水時先端寸法行・composer"},
     {d:"2027-01-01 16:37", t:"<b>annotationsビューがRattle移植・検証完走 — 注釈群もtyped Fx4整数経路へ</b>: ラベル列・中心C/Lマーク・外観ボックス・端部フタ引出線・水勾配シェブロン・N50+焼込み構造追随を移植。N20/N30の6ケースとdrain-rightはRust scaffold oracleと件数/種別/TEXT列/座標が完全一致(max 0.0mm)、N50/N60/N80は注釈tail一致で差分はraildim実測strip bottom補正のみ。proved binaryで9ケース凍結oracle化し9/9 PASS・ezdxf audit 12/12・AutoCAD実機6/6・cargo rattle prove exit0(21 steps,206.9s)。w6500/w12500実納品と同領域レンダリングで目視突合済み。20×20レビュー収束(docs/review_r3_annotations_port_20270101.md)。証明はno-UBで意味契約は残務。r3-3残りはplan/composer"},
     {d:"2027-01-01 16:37", t:"<b>front/front_largeビュー移植完了をダッシュボードへ反映 — 13ケースoracleと実納品視覚突合済み</b>: 正面図N20/N30実寸系・分割寸法チェーン・大判N50+模式図をtyped Fx4整数Rattleで生成。Rust scaffold semantic sweep 13ケースでcount/type/text一致(bad>.12=0)、凍結oracle13/13・ezdxf13/13・AutoCAD実機13/13・cargo rattle prove exit0(21 steps,159.8s)。レビューで発見したピッチ注記の全半角差(実納品は半角@×/x)は修正済み。分割配分とL12500大判数値はkernel/spec側の既知差として分離し、front描画の退行ではないことを明記(docs/review_r3_front_port_20270101.md)"},
     {d:"2027-01-01 14:39", t:"<b>raildimが証明済みkernel計算へ接続 — hard-coded分割データを排除し3縮尺oracle一致</b>: ad2_kernelをcargo package化し、bolt_layout/split_layout/panel/sheet関数をad2_logicからpath dependencyで利用。raildim harnessはhard-coded joints/segmentsを捨てkernel出力をFx4へ変換して描く。L=12500/18000/29500で出力sha256/bytesが従来oracleと一致し、AutoCAD実機4/4・ezdxf audit 4/4・cargo rattle prove(21 steps,165.6s)緑。数値LのN30空図バグは入力domain拒否で修正。証明はRust dialect no-UBで、view関数42件の意味契約は未完 — r3-3はplan/front/annotations/composerへ継続"},
