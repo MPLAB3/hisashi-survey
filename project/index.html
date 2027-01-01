@@ -16,7 +16,7 @@
   .phbody, .card, .q, li{word-break:auto-phrase}
   .wrap{max-width:960px; margin:0 auto}
   header{padding:14px 4px 10px}
-  h1{font-size:20px; line-height:1.4}
+  h1{font-size:20px; line-height:1.4; overflow-wrap:anywhere}
   h1 small{display:block; font-size:12px; color:var(--sub); font-weight:normal; margin-top:4px}
   .updated{font-size:11px; color:var(--sub); text-align:right}
   #toc a{color:#2563eb;text-decoration:none} #toc a:hover{text-decoration:underline}
@@ -183,6 +183,7 @@
   .lmeta b{color:#2f7fd6}
   .loverall{margin-bottom:14px}
   @media(max-width:600px){
+    h1{font-size:16px; word-break:break-all;}
     table{font-size:10px !important;}
     th,td{padding:2px 3px !important; overflow-wrap:anywhere; white-space:normal !important;}
   }
@@ -209,13 +210,13 @@
 <h2 id="sec2">ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
-累積エントリ: <b>205件</b>(うち行動ルール化 15件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
+累積エントリ: <b>209件</b>(うち行動ルール化 15件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
 <div style="margin:6px 0;padding:6px 10px;background:#f6f9fc;border-radius:6px">
-<b>直近7日の蓄積ペース:</b> 1/1: 66件・12/31: 18件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
+<b>直近7日の蓄積ペース:</b> 1/1: 70件・12/31: 18件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
 <b>最新の教訓:</b><br>
-・id205 build-windows-exeがcargo build成功後にCopy-Itemでawning-gen.exeを見つけられず失敗した — マシン固有のcargo target設定をrepoに入れる時はCI挙動を確認し、workflow側で必要な環境変数を明示する<br>
-・id204 cargo rattle runのバッチ生成中に同じannotations.rtを編集し、L18000だけedited during the stepで欠損した — バッチ生成中は対象crateのソースを編集しない。編集が必要ならバッチを止めてから修正し、成果物mtimeが最終ソースより新しいことを確認する<br>
-・id203 front分割寸法チェーンのピッチ注記が実納品では半角@×なのに、Rust/Rattle両方の移植出力が全角＠ｘのままだった — oracle一致を「実納品一致」と呼ばない。形式別テキストは実納品DXFのunicode escapeで直接突合する<br>
+・id209 実納品G2600との視覚比較でdrain条件を合わせず、角ドレン欠損を一瞬虚偽差分と誤読した — tip/L/Dだけでなくdrain/wall/split/縮尺の全条件軸を生成コマンドに明記してから比較する<br>
+・id208 「Windows側はtokenを持たないのでdegraded」という限界記述が未着手の美化だった — 限界と書く前に除去コスト1時間以内の作業かを自問し、除去不能の物理的証拠を必須化する<br>
+・id207 Mac側でcargo共有targetの絶対パスが失敗した — マシン固有target-dirをrepo configに固定せず、CI/Windows/Macの3環境でcargo metadata/runを検証する<br>
 ・id197 shell-svg-direct実装済みだったがrelease exeが古く--svgが通常DXF生成へ落ちた — CLI機能の完了判定は必ず実実行バイナリで行い、sidecar/targetの生成物ハッシュ一致を確認する。報告前に無効フラグや新規モードを実exeへ叩く最小smokeを入れる<br>
 ・id196 Discord MCPがmcp_list_toolsとmcp_call_toolの両方でconnect failedになり投稿できなかった — MCP接続失敗時は、まずlist/callを1回ずつ再試行し、だめならサーバーパッケージのREADME/distでschemaを確認する。Discord投稿だけが目的ならUser-Agen…<br>
 ・id195 Mario応答セッションでgit pull --rebaseが、回答対象外の並行作業によるunstaged changesで失敗した — 使い捨て応答セッションではpull失敗時に他者の未コミット変更を勝手にstashしない。まずfetchとstatus/logでremote進行を確認し、remoteが更新されていなければ最…<br>
@@ -445,8 +446,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 17:38",
-  lastCycle: "2027-01-01 17:38",
+  updated: "2027-01-01 18:54",
+  lastCycle: "2027-01-01 18:54",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -548,7 +549,7 @@ const DATA = {
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 17:17): raildim/front/annotationsに続きplanビュー本体の移植が開始。外枠・端部フタstamp・パネル区切り・ジョイント金具・排水コールアウト・パネル番号・外壁ハッチ・下端寸法チェーン・縦D寸法・単純注記までFx4整数Rattle化し、L2300/D700/S/排水なしでは生成7406 entitiesがRust scaffold oracleと件数/種別/TEXT長/座標で一致(±0.05mm内・既知0.1mm tieはf64丸めartifact)。ezdxf audit errors=0。残は分割時下行・N/G/T条件分岐・排水時先端寸法行・composer。cargo rattle prove --no-cache exit0(21steps/192.4s)"},
+      note:"進行(1/1 2027-01-01 18:54): planビュー本体がS/T/N/G・drain none/left/right/both・分割/非分割30構成matrixでRust scaffold oracleとstrict一致。counts全一致・>0.1mm/型/TEXT/layer/align/rot/valign/color mismatchは全構成0。cargo rattle prove exit0(21steps/239.4s)・ezdxf audit errors=0。G2600実納品はdrain=right条件で同領域視覚突合済み。勾配矢印欠損はplan移植差分ではなくcomposer/annotations側欠陥としてdefect-gradient-arrow-shapeへ分離。残はcomposer本体と実納品忠実度欠陥。20×20レビューdocs/review_r3-3-plan-matrix_20270101.md収束(commit a85f2de)"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
@@ -750,6 +751,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 18:54", t:"<b>planビュー移植が30構成matrixで緑化 — semantic属性まで厳格検証済み</b>: S/T/N/G・drain none/left/right/both・分割/非分割30構成でRattle planとRust scaffold oracleのcountsが全一致。>0.1mm・型・TEXT・layer・align/rot/valign・color mismatchは全構成0。cargo rattle prove exit0(21steps/239.4s)。G2600実納品はdrain=rightで同領域視覚突合し、角ドレン45/200寸法/端部フタ/寸法値を確認。勾配矢印欠損はcomposer/annotations側欠陥として分離・progress登録。レビューdocs/review_r3-3-plan-matrix_20270101.md収束・troubles id209登録(commit a85f2de)。r3-3残りはcomposer本体"},
     {d:"2027-01-01 17:33", t:"<b>plan排水図もRattleで端到端一致 — S材3代表系統がoracle一致</b>: 排水時先端材寸法行をFx4整数Rattleへ移植。L2300/D1000/rightで7447 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致。これで単純L2300=7406・分割L6500=7986・排水L2300=7447の3系統がPASS。ezdxf errors=0・render目視済み(commit a446823)。drain込みprove exit0(21steps/194.8s)"},
     {d:"2027-01-01 17:27", t:"<b>plan分割S材図もRattleで端到端一致 — L6500の7986 entitiesがoracle一致</b>: 分割時の下行寸法チェーン(スパン行+全長行)をFx4整数Rattleへ移植。L6500/D700/S/排水なしで7986 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致(±0.05mm内、0.1mm tieは既知f64 artifact)。ezdxf audit errors=0・render目視済み(commit c704af8)。prove再実行中"},
     {d:"2027-01-01 17:17", t:"<b>planビュー単純N20図がRattleで端到端一致 — views最大質量の移植へ突破</b>: draw_plan_viewの外枠/端部フタstamp/パネル区切り/ジョイント金具/排水コールアウト/パネル番号/外壁ハッチ/下端寸法チェーン/縦D寸法/単純注記をFx4整数Rattleへ移植。L2300/D700/S/排水なしで7406 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致(±0.05mm内、0.1mm tieは既知f64 artifact)。ezdxf audit errors=0・render目視済み(commit bdc6f49)。残りは分割時下行・N/G/T分岐・排水時先端寸法行・composer"},
