@@ -209,13 +209,13 @@
 <h2 id="sec2">ノウハウ蓄積 — 自動開発の「教師データ」(忘れないための常設表示)</h2>
 <div class="card" id="knowhow" style="font-size:12.5px;line-height:1.8">
 <b>troubles.db(agentkit) — 過去トラブルと再発防止策のデータベース</b> — <a href="../factory/" style="font-weight:700">詳細は部長ダッシュボード(factory)へ: 推移グラフ・ミス減少指標・速度比較・チーム活動量</a><br>
-累積エントリ: <b>200件</b>(うち行動ルール化 15件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
+累積エントリ: <b>205件</b>(うち行動ルール化 15件) — 全件に「症状・根本原因・修正・再発防止」が構造化記録。自動開発サイクルが失敗するたびに登録され、次のサイクルが読んで同じ失敗を避ける仕組み<br>
 <div style="margin:6px 0;padding:6px 10px;background:#f6f9fc;border-radius:6px">
-<b>直近7日の蓄積ペース:</b> 1/1: 61件・12/31: 18件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
+<b>直近7日の蓄積ペース:</b> 1/1: 66件・12/31: 18件・12/30: 21件・12/29: 20件・12/28: 23件・12/27: 21件・12/26: 17件<br>
 <b>最新の教訓:</b><br>
-・id200 accore_verifyが小さい正常DXFをFAIL判定した(regen=1 layers=2 errs=0) — ビューポート最適化に依存する間接挙動を合格条件にしない。開通検証では明示REGENコマンドを実行し、errs/layersと合わせて判定する<br>
-・id199 視覚突合が最新生成DXFではなく5時間以上古いout/accore検証セットを描画し、欠陥有無の根拠が陳腐化していた — 視覚突合では入力DXFのmtimeと生成コマンドを記録し、ソースより古いDXFを使わない。レンダリング前に必ず現行generatorで再生成する<br>
-・id198 Windows git bashでTZ=Asia/Tokyo dateがJSTにならずprogress.jsonへUTC時刻02:44を書いた — Windows側でタイムスタンプを取る時はTZ=Asia/Tokyoを付けず素のdateを使う。WSL側ではTZ=Asia/Tokyo date。書いた値はgit commit時刻・date出力と突合する<br>
+・id205 build-windows-exeがcargo build成功後にCopy-Itemでawning-gen.exeを見つけられず失敗した — マシン固有のcargo target設定をrepoに入れる時はCI挙動を確認し、workflow側で必要な環境変数を明示する<br>
+・id204 cargo rattle runのバッチ生成中に同じannotations.rtを編集し、L18000だけedited during the stepで欠損した — バッチ生成中は対象crateのソースを編集しない。編集が必要ならバッチを止めてから修正し、成果物mtimeが最終ソースより新しいことを確認する<br>
+・id203 front分割寸法チェーンのピッチ注記が実納品では半角@×なのに、Rust/Rattle両方の移植出力が全角＠ｘのままだった — oracle一致を「実納品一致」と呼ばない。形式別テキストは実納品DXFのunicode escapeで直接突合する<br>
 ・id197 shell-svg-direct実装済みだったがrelease exeが古く--svgが通常DXF生成へ落ちた — CLI機能の完了判定は必ず実実行バイナリで行い、sidecar/targetの生成物ハッシュ一致を確認する。報告前に無効フラグや新規モードを実exeへ叩く最小smokeを入れる<br>
 ・id196 Discord MCPがmcp_list_toolsとmcp_call_toolの両方でconnect failedになり投稿できなかった — MCP接続失敗時は、まずlist/callを1回ずつ再試行し、だめならサーバーパッケージのREADME/distでschemaを確認する。Discord投稿だけが目的ならUser-Agen…<br>
 ・id195 Mario応答セッションでgit pull --rebaseが、回答対象外の並行作業によるunstaged changesで失敗した — 使い捨て応答セッションではpull失敗時に他者の未コミット変更を勝手にstashしない。まずfetchとstatus/logでremote進行を確認し、remoteが更新されていなければ最…<br>
@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 14:39",
-  lastCycle: "2027-01-01 14:39",
+  updated: "2027-01-01 16:37",
+  lastCycle: "2027-01-01 16:37",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -475,7 +475,7 @@ const DATA = {
      blocker:"壁種類の図面内配置位置は仮説実装(実績裏付けは木造後付実績のみ) — 父親確認待ち。サポートポール/LEDの実績図面がゼロ件。",
      next:"壁種詳細図の配置位置を父親に確認。サポートポール/LEDは実績入手待ち"},
     {key:"V", name:"Phase V: v2基盤移行(Rust+形式証明)", desc:"図面エンジンをJavaScriptからRustへ作り替え、寸法ルールを数学的に証明する基盤", active:true,
-     plain:"v1(JS版)の図面は完成済みですが、最終決定は『製品ロジックを全部Rattleで実装する』ことです。Rust製品コアは暫定足場で、これ以上機能拡張しません。現在はR3移植フェーズ:<br><b>・R3-0 基盤smoke(完了)</b>: Rattleコンパイラbootstrap・prove・Windows exe生成を端到端で実測<br><b>・カーネル証明(完了)</b>: ボルト配置・レール分割・用紙/文字幅など8関数をRattle実装+証明<br><b>・R3-2 typed data(進行中)</b>: JSONを実行時に読まない型付きデータとFx4整数scene/DXF writerを構築。static sheet 7,134 entitiesのcp932 DXF出力まで実証済み<br><b>・契約対応表(完了)</b>: 移植対象136関数全てのrequires/ensuresと根拠を事前確定<br><b>・leaf移植(完了)</b>: dims/placeをad2_logicクレートへFx4整数で移植。全プリミティブ種・配置API・丸め境界・blank label・dim_cutsの凍結oracleとAutoCAD実機検証に合格<br><b>・raildimビュー(初のviews本体・実納品断面へ修復)</b>: 吊元レール寸法図を3縮尺でRattle生成し、実物レール断面・ボルト詳細・本体パネル帯・全角表記を実装。3縮尺oracle・AutoCAD実機・prove・20×20レビューに合格。次はplan/front/annotations→composerです。",
+     plain:"v1(JS版)の図面は完成済みですが、最終決定は『製品ロジックを全部Rattleで実装する』ことです。Rust製品コアは暫定足場で、これ以上機能拡張しません。現在はR3移植フェーズ:<br><b>・R3-0 基盤smoke(完了)</b>: Rattleコンパイラbootstrap・prove・Windows exe生成を端到端で実測<br><b>・カーネル証明(完了)</b>: ボルト配置・レール分割・用紙/文字幅など8関数をRattle実装+証明<br><b>・R3-2 typed data(進行中)</b>: JSONを実行時に読まない型付きデータとFx4整数scene/DXF writerを構築。static sheet 7,134 entitiesのcp932 DXF出力まで実証済み<br><b>・契約対応表(完了)</b>: 移植対象136関数全てのrequires/ensuresと根拠を事前確定<br><b>・leaf移植(完了)</b>: dims/placeをad2_logicクレートへFx4整数で移植し凍結oracleとAutoCAD実機検証に合格<br><b>・raildim/front/annotations(完了)</b>: 吊元レール寸法図・正面図(非分割/分割/大判)・注釈群をRattle生成。frontは13ケースoracle・AutoCAD13/13、annotationsはN20/N30完全一致+N50+ tail一致・凍結oracle9/9・AutoCAD6/6に合格。残りはplan/composer本体です。",
      blocker:"なし — Rattle bootstrap/proveは実測済み。残りは製品生成ロジック本体の移植量",
      next:"views群→composer(最大の塊)へ進む"},
     {key:"F", name:"ビジネストラック", desc:"アルフィンとの契約に向けた動き",
@@ -548,7 +548,7 @@ const DATA = {
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 14:39): raildimビューはkernel-computed bolt/split layoutへ接続済み。hard-coded joints/segmentsを排除し、l12500/l18000/l29500の出力hash/bytesは従来oracleと一致。数値L入力はN50+のみ(9000<L<=60000)へ制限しN30空図バグを修正。accore 4/4・ezdxf audit 4/4・cargo rattle prove緑(21steps,165.6s)。ただしproveはRust dialect no-UBであり、raildim/dims/place等42関数はno-contract — 意味契約はr3-3残務。plan/front/annotations/composer本体は未移植。w29500分割配分は父親回答待ちQ1。20×20レビューdocs/review_r3_kernel_wire.md収束"},
+      note:"進行(1/1 2027-01-01 16:37): raildim/front/annotationsをRattleへ移植。frontはRust scaffold semantic sweep 13ケースでcount/type/text一致・凍結oracle13/13・AutoCAD13/13・prove exit0。annotationsはN20/N30+drain-rightで座標max 0.0mm一致、N50/N60/N80 tail一致(差分はraildim実測strip bottom補正0.1315/0.2878/-0.3622mmのみ)、凍結oracle9/9・ezdxf12/12・AutoCAD6/6・prove exit0(21steps/206.9s)。w6500/w12500実納品の同領域視覚突合済み。proveはRust dialect no-UBで意味契約/panic freedomではない。plan/composer本体は未移植なのでdoing継続。レビュー docs/review_r3_front_port_20270101.md / docs/review_r3_annotations_port_20270101.md"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
@@ -750,6 +750,8 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 16:37", t:"<b>annotationsビューがRattle移植・検証完走 — 注釈群もtyped Fx4整数経路へ</b>: ラベル列・中心C/Lマーク・外観ボックス・端部フタ引出線・水勾配シェブロン・N50+焼込み構造追随を移植。N20/N30の6ケースとdrain-rightはRust scaffold oracleと件数/種別/TEXT列/座標が完全一致(max 0.0mm)、N50/N60/N80は注釈tail一致で差分はraildim実測strip bottom補正のみ。proved binaryで9ケース凍結oracle化し9/9 PASS・ezdxf audit 12/12・AutoCAD実機6/6・cargo rattle prove exit0(21 steps,206.9s)。w6500/w12500実納品と同領域レンダリングで目視突合済み。20×20レビュー収束(docs/review_r3_annotations_port_20270101.md)。証明はno-UBで意味契約は残務。r3-3残りはplan/composer"},
+    {d:"2027-01-01 16:37", t:"<b>front/front_largeビュー移植完了をダッシュボードへ反映 — 13ケースoracleと実納品視覚突合済み</b>: 正面図N20/N30実寸系・分割寸法チェーン・大判N50+模式図をtyped Fx4整数Rattleで生成。Rust scaffold semantic sweep 13ケースでcount/type/text一致(bad>.12=0)、凍結oracle13/13・ezdxf13/13・AutoCAD実機13/13・cargo rattle prove exit0(21 steps,159.8s)。レビューで発見したピッチ注記の全半角差(実納品は半角@×/x)は修正済み。分割配分とL12500大判数値はkernel/spec側の既知差として分離し、front描画の退行ではないことを明記(docs/review_r3_front_port_20270101.md)"},
     {d:"2027-01-01 14:39", t:"<b>raildimが証明済みkernel計算へ接続 — hard-coded分割データを排除し3縮尺oracle一致</b>: ad2_kernelをcargo package化し、bolt_layout/split_layout/panel/sheet関数をad2_logicからpath dependencyで利用。raildim harnessはhard-coded joints/segmentsを捨てkernel出力をFx4へ変換して描く。L=12500/18000/29500で出力sha256/bytesが従来oracleと一致し、AutoCAD実機4/4・ezdxf audit 4/4・cargo rattle prove(21 steps,165.6s)緑。数値LのN30空図バグは入力domain拒否で修正。証明はRust dialect no-UBで、view関数42件の意味契約は未完 — r3-3はplan/front/annotations/composerへ継続"},
     {d:"2027-01-01 13:55", t:"<b>raildimビューがRattleで実納品断面精度へ到達 — 初のviews本体移植を3縮尺・実機・証明で検証</b>: 吊元レール寸法図に実物レール断面(0/10.4/45.4/49.4/72.9mmの5線)・typedボルト詳細・DEFPOINTS中心十字・本体パネル帯・端部フタ矩形を実装。＜Ｌn＞を全角数字・ピッチ注記を実納品の（@199.7×n）へ修正。L=12500/18000/29500で凍結oracle合格・AutoCAD実機4/4 PASS・WSL cargo rattle prove(16 steps,104.7s)緑。20×20レビュー収束(commit 0074804)。r3-3はplan/front/annotations/composerが残るため進行中"},
     {d:"2027-01-01 12:46", t:"<b>r3-3へ着手 — views用の文字幅・衝突leafをFx4整数Rattleへ前倒し移植</b>: plan.rs txt_w/utf16_len相当のtext_metricsとannotations.rs box_clear相当のcollisionを追加。MC揃え半幅の接触(114.3000mm)は非衝突・0.0001mm内側(114.2999mm)は衝突という境界を丸めなし整数で固定し、utf16 surrogate pairも実測。smoke oracleは21 entitiesで合格・cargo rattle check/run緑・AutoCAD実機PASS(commits 1a8d5e4/a6544f6)。views本体とcomposerは未移植"},
