@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 11:21",
-  lastCycle: "2027-01-01 11:21",
+  updated: "2027-01-01 11:52",
+  lastCycle: "2027-01-01 11:52",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -475,9 +475,9 @@ const DATA = {
      blocker:"壁種類の図面内配置位置は仮説実装(実績裏付けは木造後付実績のみ) — 父親確認待ち。サポートポール/LEDの実績図面がゼロ件。",
      next:"壁種詳細図の配置位置を父親に確認。サポートポール/LEDは実績入手待ち"},
     {key:"V", name:"Phase V: v2基盤移行(Rust+形式証明)", desc:"図面エンジンをJavaScriptからRustへ作り替え、寸法ルールを数学的に証明する基盤", active:true,
-     plain:"v1(JS版)の図面は完成済みですが、エンジンを『速く・壊れにくく・数学的に正しさが保証できる』作りに替える移行プロジェクト。図面の中身自体は一切変わりません。3段階で進行:<br><b>・M1=Rust移植(完了)</b>: エンジン全コードをRust言語へ書き換え、旧版と出力がバイト一致することを全構成で検証済み<br><b>・M2=寸法ルールの数学的証明(完了)</b>: ボルト間隔・分割計算が『どんなサイズでも正しい』ことを証明チェッカーAnTTで機械証明(55定理・拒否ゼロ)。途中で全テストをすり抜けていた実バグ2件を発見・根絶<br><b>・M3=証明範囲の拡大(完了 12/30)</b>: 残りの純粋ルール(用紙選択の単調性・文字幅モデル・品番セルの縮小契約)を22定理追加で証明 — spec層12,752宣言全緑・JS実装との機械突合60件も一致<br>並行して『Rattle』(証明機能内蔵の次期言語)のコンパイラ本体をこのPCで実際にビルドする実測実験は<b>成功</b>(12/29完走・自己再現検証パス・公開ハッシュ一致)し、<b>その実コンパイラで図面ルール実装(lib.rt)の証明も完走</b> — 12/30にボルト配置+レール分割(カーネル・71 goals)に続き、<b>用紙選択・文字幅・品番セル縮小などの配置ルール8関数もRattle実装+証明が合格</b>(全証明込みビルド exit 0)。これにより「仕様の記述↔Rattle実装↔現行JSエンジン」の3層が機械的に一致保証され、v2移行の実装は全て完了しました。",
-     blocker:"なし — Rattle bootstrap成功済み(12/29)・lib.rt全契約証明も完走(12/30)",
-     next:"M3: 証明対象をカーネル2関数以外(端部パネル・分割探索の残部)へ拡大"},
+     plain:"v1(JS版)の図面は完成済みですが、最終決定は『製品ロジックを全部Rattleで実装する』ことです。Rust製品コアは暫定足場で、これ以上機能拡張しません。現在はR3移植フェーズ:<br><b>・R3-0 基盤smoke(完了)</b>: Rattleコンパイラbootstrap・prove・Windows exe生成を端到端で実測<br><b>・カーネル証明(完了)</b>: ボルト配置・レール分割・用紙/文字幅など8関数をRattle実装+証明<br><b>・R3-2 typed data(進行中)</b>: JSONを実行時に読まない型付きデータとFx4整数scene/DXF writerを構築。static sheet 7,134 entitiesのcp932 DXF出力まで実証済み<br><b>・契約対応表(完了)</b>: 移植対象136関数全てのrequires/ensuresと根拠を事前確定<br><b>・leaf移植(進行中)</b>: dims/placeをad2_logicクレートへFx4整数で移植し、cargo rattle checkとsmoke実行済み。次はviews群→composerです。",
+     blocker:"なし — Rattle bootstrap/proveは実測済み。残りは製品生成ロジック本体の移植量",
+     next:"葉からの移植を完走し、views群→composer(最大の塊)へ進む"},
     {key:"F", name:"ビジネストラック", desc:"アルフィンとの契約に向けた動き",
      plain:"技術開発ではなく契約の話。今の流れ: (1)アルフィンに「作れます」と回答 → (2)デモを見せる → (3)価格・契約交渉。",
      blocker:"回答内容は12/25に父親(前田美好)へLINE送信済み。現在は父親側でアルフィンとやり取りする段階 — こちらでできる行動は残っていない。",
@@ -538,10 +538,10 @@ const DATA = {
 {cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01", note:"完了(1/1): verify/rattle/ad2_smokeでL,D引数→ファイル出力の最小製品形状を実装。WSL cargo rattle proveでProved ad2_smoke(5 steps,64.3s)、Windows exe生成・L=12500 D=850でAD2SMOKE出力。独立Python計算と一致。20×20圧縮レビュー docs/review_r3_0_smoke.md"},
 {cat:"R3", title:"R3-port変換器の建造 — Rust→Rattle機械変換スクリプト(convert_port.py)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"完了(1/1): convert_port.py建造。scan 17files/136functions/pub57・leaf dims+place変換・#[total]注入・serde_json等hard finding台帳・stale出力検出。unit 15/15・mincrate/method crate cargo rattle check緑。20×20レビュー docs/review_r3_port_converter_20270101.md完走"},
-{cat:"R3", title:"契約対応表の作成 — 全対象関数→requires/ensuresを1枚に事前確定", status:"future", phase:"C", created:"2027-01-01",
-      note:"docs/contract_table.md。移植サイクルが契約判断で止まるコストを消す"},
-{cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"future", phase:"C", created:"2027-01-01",
-      note:"依存順でコンパイル赤を踏まない。ad2_data凍結とロジッククレート分離で再checkコストを殺す。完了後はviews群→composer"},
+{cat:"R3", title:"契約対応表の作成 — 全対象関数→requires/ensuresを1枚に事前確定", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
+      note:"完了(commit e9aa77b): docs/contract_table.md + 生成器gen_contract_table.py。manifest全136関数をunique/exact網羅し、requires/ensures/根拠/class/port actionを事前確定。SPECIFIC stale 0・badcells 0・再生成deterministic・spec-guard CI success。20×20レビュー docs/review_r3_contract_table_20270101.md収束"},
+{cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"doing", phase:"C", created:"2027-01-01",
+      note:"進行(1/1 11:52): ad2_logicクレートをad2_data依存で分離配線(fde08ed)。dimsをFx4整数で移植しcargo rattle check緑(fd47e65)、typed place APIを追加(76cf577)、dims+place smokeでitems=10/dim_rec=2/tagged=2を実行確認(77217f0)。残: 契約付与・prove・実寸法ケース突合"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"doing", phase:"C", created:"2027-01-01",
       note:"進行(1/1 2027-01-01 10:23・commit 131466b): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesの切断面を実装。7,134 entities(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)を生成し、validate 115,029 rows・cargo rattle prove rc=0(64.7s/Rust dialect no-UB)・構造checker(HANDSEED/handle連番/CRLF/bare LF 0)・writer selftest(multiline/半角カナescape)を全緑化。typed dataのtransport escapeを意味Unicodeへ正規化し、出力sha256 9ed3e56f…b41507はnormalize前後で不変。TEXT 71/71・幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームPNGを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。残は製品生成ロジック(place/dims/views)・serde_json budget 0・proofの意味契約/panic freedom。cp932は現行corpus 412 codepointsでencoding_rs divergence 0だが全Unicode一致はr3-4で確定。"},
 {cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
@@ -750,6 +750,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 11:52", t:"<b>R3契約対応表が完成しleaf移植へ突入 — dims/placeのRattle実装がcompile+smoke通過</b>: 移植対象136関数全てのrequires/ensures/根拠をdocs/contract_table.mdへ事前確定(e9aa77b・20×20レビュー収束・spec-guard緑)。続けてad2_logicクレートをad2_data依存で分離し、dims寸法プリミティブをFx4整数で移植(fd47e65)、typed place APIを追加(76cf577)。smokeはdims_place_smoke items=10/dim_rec=2/tagged=2を確認(77217f0)。証明契約の付与と実寸法ケース突合が次の作業"},
     {d:"2027-01-01 11:21", t:"<b>R3-port変換器が完成 — Rust→Rattle移植の機械変換レーンへ移行</b>: convert_port.pyがRustソースを走査し、pub関数へ#[total]を注入したRattle draft・関数単位manifest・serde_json/f64/panic等のhard/review finding台帳を自動生成。全crate scanは17ファイル136関数(公開57)で4.2秒、葉移植対象dims/placeのdraft生成済み。converter自体はunit 15/15、Rattle最小crateとmethod/inline method probeでcargo rattle check緑。20×20レビュー(docs/review_r3_port_converter_20270101.md)でinline impl method未検出・crate root判定・comment/string誤計上など13欠陥を修正して収束。以後は全手転記ではなく機械変換→コンパイルエラー駆動で難所だけ修復するワークフローへ移行"},
     {d:"2027-01-01 10:23", t:"<b>R3-2: typed data→scaffolded AC1015 cp932 DXF writer接続(131466b)</b>: static_sheet 7,134 entitiesをFx4整数sceneから直接DXF化しcp932 bytesで出力(972,710bytes・sha256 9ed3e56f…b41507)。AC1015/ANSI_932 scaffold・layer/table/handle連番/HANDSEED・CRLFをchecker合格。cargo rattle prove rc=0(64.7s・Rust dialect no-UB)・typed data validate 115,029 rows合格。Unicode意味正規化後も出力sha256不変、encoding_rsとの現行corpus 412 codepointsでdivergence 0。TEXT 71/71+幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。r3-2全体は製品生成ロジックとserde_json budget 0が残るためdoing継続"},
     {d:"2027-01-01 08:54", t:"<b>R3-2: typed static_sheetをFx4 scene→minimal DXFへ出力する端到端smoke成功(8bead63)</b>: dxfwriter.rt新設 — f64/JSONを通さずFx4整数からLINE/ARC/CIRCLE/ELLIPSE/TEXTを直列化。static_sheet 7,134 primitivesをplaceし、出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。minimal DXF 792,578bytesを生成し、render画像を実目視確認 — 初回の日本語mojibakeはHEADER欠落が原因と特定しAC1021HEADERで修正。製品scaffold/cp932は未接続だが、typed dataがcompile smokeから図面出力パイプラインへ入った"},
