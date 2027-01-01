@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 10:23",
-  lastCycle: "2027-01-01 10:23",
+  updated: "2027-01-01 11:21",
+  lastCycle: "2027-01-01 11:21",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -536,8 +536,8 @@ const DATA = {
 {cat:"デプロイ", title:"デプロイ配線 — Tauriシェルをawning-gen.exe CLI子プロセス呼出しに(deploy-shell-wiring)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"<b>完了(commit 01326d3)</b>: main.rsをawning_gen_path()解決(AWNING_GEN→exe同階層→binaries→resource→PATH)+gen_compose(--compose-json)+gen_export_dialog(rfd→--export-dxf)の2コマンドへ全面書換。UIは__TAURI__.core.invoke経由に再配線(JSバンドル参照除去・regenSeq競合防止・buildSpec全キーライブ値化)。externalBin+CI sidecar生成ステップ追加。<b>検証</b>: シェル経由ヘッドレス出力が凍結goldenとsha256完全一致・終了コード伝播・compose JSONスキーマ全フィールド一致・exe_fresh OK・20×20レビュー収束(docs/review_deploy_shell_wiring.md)。残: 対話セッションでのGUI目視確認(低リスク)"},
 {cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01", note:"完了(1/1): verify/rattle/ad2_smokeでL,D引数→ファイル出力の最小製品形状を実装。WSL cargo rattle proveでProved ad2_smoke(5 steps,64.3s)、Windows exe生成・L=12500 D=850でAD2SMOKE出力。独立Python計算と一致。20×20圧縮レビュー docs/review_r3_0_smoke.md"},
-{cat:"R3", title:"R3-port変換器の建造 — Rust→Rattle機械変換スクリプト(convert_port.py)", status:"future", phase:"C", created:"2027-01-01",
-      note:"pub fnシグネチャ転記+#[total]注入+非対応機能検出。全手転記をやめ機械変換→コンパイルエラー駆動へ移行する高速化レーンの最初のタスク"},
+{cat:"R3", title:"R3-port変換器の建造 — Rust→Rattle機械変換スクリプト(convert_port.py)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
+      note:"完了(1/1): convert_port.py建造。scan 17files/136functions/pub57・leaf dims+place変換・#[total]注入・serde_json等hard finding台帳・stale出力検出。unit 15/15・mincrate/method crate cargo rattle check緑。20×20レビュー docs/review_r3_port_converter_20270101.md完走"},
 {cat:"R3", title:"契約対応表の作成 — 全対象関数→requires/ensuresを1枚に事前確定", status:"future", phase:"C", created:"2027-01-01",
       note:"docs/contract_table.md。移植サイクルが契約判断で止まるコストを消す"},
 {cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"future", phase:"C", created:"2027-01-01",
@@ -750,6 +750,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 11:21", t:"<b>R3-port変換器が完成 — Rust→Rattle移植の機械変換レーンへ移行</b>: convert_port.pyがRustソースを走査し、pub関数へ#[total]を注入したRattle draft・関数単位manifest・serde_json/f64/panic等のhard/review finding台帳を自動生成。全crate scanは17ファイル136関数(公開57)で4.2秒、葉移植対象dims/placeのdraft生成済み。converter自体はunit 15/15、Rattle最小crateとmethod/inline method probeでcargo rattle check緑。20×20レビュー(docs/review_r3_port_converter_20270101.md)でinline impl method未検出・crate root判定・comment/string誤計上など13欠陥を修正して収束。以後は全手転記ではなく機械変換→コンパイルエラー駆動で難所だけ修復するワークフローへ移行"},
     {d:"2027-01-01 10:23", t:"<b>R3-2: typed data→scaffolded AC1015 cp932 DXF writer接続(131466b)</b>: static_sheet 7,134 entitiesをFx4整数sceneから直接DXF化しcp932 bytesで出力(972,710bytes・sha256 9ed3e56f…b41507)。AC1015/ANSI_932 scaffold・layer/table/handle連番/HANDSEED・CRLFをchecker合格。cargo rattle prove rc=0(64.7s・Rust dialect no-UB)・typed data validate 115,029 rows合格。Unicode意味正規化後も出力sha256不変、encoding_rsとの現行corpus 412 codepointsでdivergence 0。TEXT 71/71+幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。r3-2全体は製品生成ロジックとserde_json budget 0が残るためdoing継続"},
     {d:"2027-01-01 08:54", t:"<b>R3-2: typed static_sheetをFx4 scene→minimal DXFへ出力する端到端smoke成功(8bead63)</b>: dxfwriter.rt新設 — f64/JSONを通さずFx4整数からLINE/ARC/CIRCLE/ELLIPSE/TEXTを直列化。static_sheet 7,134 primitivesをplaceし、出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。minimal DXF 792,578bytesを生成し、render画像を実目視確認 — 初回の日本語mojibakeはHEADER欠落が原因と特定しAC1021HEADERで修正。製品scaffold/cp932は未接続だが、typed dataがcompile smokeから図面出力パイプラインへ入った"},
     {d:"2027-01-01 08:44", t:"<b>R3-2前進: typed dataをFx4格子(1/10000mm)へ移行し、cargo rattle prove完走(8199faa)</b>: canonical verify/rattle/ad2_dataのembedded data/scene/primをtmmからFx4へ全面書換。73 resources・115,029 typed primitivesの全件validate緑、Windows/WSL両cargo rattle check緑、f64を通さないFx4文字列化(6420/2157.78/8.75/-1234)とround-half-up scaleを実行確認。strict proof初回はoverflow/index負荷9族で失敗したため、Vec/String/indexingを使う実行層として#![dialect(Rust)]を明示し再prove — rc=0・141.9sでProved(no undefined behavior)。ただしpanic排除のstrict証明は別途scene上界spec化が必要。残りは製品パイプライン組込みとserde_json撲滅。agentkit側はtroubles 197件へ同期済み"},
