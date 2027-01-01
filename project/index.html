@@ -447,8 +447,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 20:42",
-  lastCycle: "2027-01-01 20:42",
+  updated: "2027-01-01 21:05",
+  lastCycle: "2027-01-01 21:05",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -477,9 +477,9 @@ const DATA = {
      blocker:"壁種類の図面内配置位置は仮説実装(実績裏付けは木造後付実績のみ) — 父親確認待ち。サポートポール/LEDの実績図面がゼロ件。",
      next:"壁種詳細図の配置位置を父親に確認。サポートポール/LEDは実績入手待ち"},
     {key:"V", name:"Phase V: v2基盤移行(Rust+形式証明)", desc:"図面エンジンをJavaScriptからRustへ作り替え、寸法ルールを数学的に証明する基盤", active:true,
-     plain:"v1(JS版)の図面は完成済みですが、最終決定は『製品ロジックを全部Rattleで実装する』ことです。Rust製品コアは暫定足場で、これ以上機能拡張しません。現在はR3移植フェーズ:<br><b>・R3-0 基盤smoke(完了)</b>: Rattleコンパイラbootstrap・prove・Windows exe生成を端到端で実測<br><b>・カーネル証明(完了)</b>: ボルト配置・レール分割・用紙/文字幅など8関数をRattle実装+証明<br><b>・R3-2 typed data(進行中)</b>: JSONを実行時に読まない型付きデータとFx4整数scene/DXF writerを構築。static sheet 7,134 entitiesのcp932 DXF出力まで実証済み<br><b>・契約対応表(完了)</b>: 移植対象136関数全てのrequires/ensuresと根拠を事前確定<br><b>・leaf移植(完了)</b>: dims/placeをad2_logicクレートへFx4整数で移植し凍結oracleとAutoCAD実機検証に合格<br><b>・raildim/front/annotations(完了)</b>: 吊元レール寸法図・正面図(非分割/分割/大判)・注釈群をRattle生成。frontは13ケースoracle・AutoCAD13/13、annotationsはN20/N30完全一致+N50+ tail一致・凍結oracle9/9・AutoCAD6/6に合格。planは30構成matrixでstrict一致。さらにcomposer title-fields層はtyped TitleMetaで移植し8構成oracle一致。さらにsheet2 base層は14構成でRust oracleとentity順strict一致。残りはcomposer orchestration/static sheet/wall stamp統合です。",
+     plain:"v1(JS版)の図面は完成済みですが、最終決定は『製品ロジックを全部Rattleで実装する』ことです。Rust製品コアは暫定足場で、これ以上機能拡張しません。現在はR3移植フェーズ:<br><b>・R3-0 基盤smoke(完了)</b>: Rattleコンパイラbootstrap・prove・Windows exe生成を端到端で実測<br><b>・カーネル証明(完了)</b>: ボルト配置・レール分割・用紙/文字幅など8関数をRattle実装+証明<br><b>・R3-2 typed data(進行中)</b>: JSONを実行時に読まない型付きデータとFx4整数scene/DXF writerを構築。static sheet 7,134 entitiesのcp932 DXF出力まで実証済み<br><b>・契約対応表(完了)</b>: 移植対象136関数全てのrequires/ensuresと根拠を事前確定<br><b>・leaf移植(完了)</b>: dims/placeをad2_logicクレートへFx4整数で移植し凍結oracleとAutoCAD実機検証に合格<br><b>・raildim/front/annotations(完了)</b>: 吊元レール寸法図・正面図(非分割/分割/大判)・注釈群をRattle生成。frontは13ケースoracle・AutoCAD13/13、annotationsはN20/N30完全一致+N50+ tail一致・凍結oracle9/9・AutoCAD6/6に合格。planは30構成matrixでstrict一致。さらにcomposer title-fields層はtyped TitleMetaで移植し8構成oracle一致。さらにsheet2 base層は14構成でRust oracleとentity順strict一致。static sheet基盤もS材N20の5構成でRust composer先頭7122 entityとstrict一致。残りは条件付きstatic資産・composer orchestration・wall stamp統合です。",
      blocker:"なし — Rattle bootstrap/proveは実測済み。残りは製品生成ロジック本体の移植量",
-     next:"composer本体(orchestration/static sheet/wall stamp統合)へ進む"},
+     next:"条件付きstatic資産とcomposer本体(orchestration/wall stamp統合)へ進む"},
     {key:"F", name:"ビジネストラック", desc:"アルフィンとの契約に向けた動き",
      plain:"技術開発ではなく契約の話。今の流れ: (1)アルフィンに「作れます」と回答 → (2)デモを見せる → (3)価格・契約交渉。",
      blocker:"回答内容は12/25に父親(前田美好)へLINE送信済み。現在は父親側でアルフィンとやり取りする段階 — こちらでできる行動は残っていない。",
@@ -545,12 +545,12 @@ const DATA = {
 {cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"完了(1/1): dims/placeをtyped Fx4 Rattleへ移植。smokeは19 entitiesでLINE/TEXT/ARC/CIRCLE/ELLIPSE全種・scaled/static/abs配置・二重丸め境界・blank label・dim_cutsを凍結oracleで検査。cargo rattle check/run緑・AutoCAD実機PASS・20×20レビューdocs/review_r3_port_leaf_first_20270101.md収束・CI spec-guard fc42f7f success。formal contracts/panic freedomはr3-2/r3-3で継続"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 20:42): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesとkernel cargo package化に加え、composer title fieldsをtyped TitleMeta struct、sheet2をtyped embedded primで受けるRattle実装へ移した。内部座標/幅/高さは整数、scene境界でFx4へ変換。serde_json ratchet total=12/budget=12で増加なし。残は製品生成ロジック本体・serde_json budget 0・sheet2色忠実度・proofの意味契約/panic freedom。cp932はr3-4で確定。"},
+      note:"進行(1/1 2027-01-01 21:05): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesに加え、composer title fields・sheet2・static sheet基盤をtyped embedded primで受けるRattle実装へ移した。static sheet基盤はselect_layout/座標定数/panel label端部型追随/order-stable exact dedup/rowLabelZonesを含み、S材N20のL900/2300/2400/2600/3700でRust composer先頭7122 entityとstrict一致。dedup=12・row_zones=18・prove exit0。serde_json ratchet total=12/budget=12で増加なし。残は製品生成ロジック本体・条件付きstatic資産・serde_json budget 0・sheet2色忠実度・proofの意味契約/panic freedom。cp932はr3-4で確定。"},
 {cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 20:42): planビュー本体30構成matrix strict一致に加え、composer placeTitleFields層8構成とsheet2 base層14構成をRattle移植。sheet2はn20/30/50/60/80・S/T/G/N・L14999/15000境界・noemit・long/default/short productでRust oracleとentity順strict一致。cargo rattle prove exit0(21steps/241.4s・Rust dialect no-UB)・CI spec-guard success。20×20レビューdocs/review_r3_sheet2_20270101.md収束。実納品突合ではsheet2資産の色欠落(幾何一致9036件中1834件)を発見しdefect-sheet2-color-fidelity/troubles id212へ分離。残はcomposer orchestration/static sheet/wall stamp統合。"},
+      note:"進行(1/1 2027-01-01 21:05): planビュー本体30構成matrix strict一致に加え、composer title-fields 8構成・sheet2 base 14構成・static sheet基盤5構成をRattle移植。static sheet基盤はS材N20のL900/2300/2400/2600/3700でRust composer full DXF先頭static prefix 7122 entityとentity順strict一致し、dedup=12/row_zones=18を確認。cargo rattle prove exit0(21steps/245.6s・Rust dialect no-UB)・CI spec-guard success。mutation testで0.01差検出、実納品w2300のstatic領域を目視突合。20×20レビューdocs/review_r3_static_sheet_base_20270101.md収束。残は条件付きstatic資産・composer orchestration・wall stamp/global dedup統合と実納品忠実度欠陥。"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
@@ -752,6 +752,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 21:05", t:"<b>composer static sheet基盤をRattle移植 — S材N20の5構成でRust composer先頭7122 entityとstrict一致</b>: select_layout/座標定数/panel label端部型追随/order-stable exact dedup/rowLabelZonesをstatic_sheet.rtへtyped Fx4移植。L900/2300/2400/2600/3700でentity順strict一致、dedup=12(非隣接重複含む)・row_zones=18。cargo rattle prove exit0(21steps/245.6s・Rust dialect no-UB)・CI spec-guard success。mutation testで0.01差を検出しoracleが空転しないことを確認。実納品w2300のstatic領域も目視突合。20×20レビューdocs/review_r3_static_sheet_base_20270101.md収束。現sliceはS材N20無条件基盤で、色セル/G/T/N置換/wall stamp/global dedup/full composer orchestrationは未完"},
     {d:"2027-01-01 20:42", t:"<b>composer sheet2 base層をRattle移植 — 14構成でRust oracleとentity順strict一致・実納品色欠陥を分離</b>: sheet2.rtへemit条件/variant選択/origin/N材endType=100/panel label書換/product swap/dedup/動的metaをtyped Fx4移植。n20/30/50/60/80・S/T/G/N・L14999/15000・noemit・long/default/short productの14構成でstrict一致。cargo rattle prove exit0(21steps/241.4s・Rust dialect no-UB)・CI spec-guard success。20×20レビューdocs/review_r3_sheet2_20270101.md収束。実納品S29500との色実測では幾何一致9036件中1834件のresolve色不一致を検出 — 移植退行ではなく静的資産色欠落としてtroubles id212/defect登録。composer orchestration/static sheet/wall stamp統合は未完"},
     {d:"2027-01-01 19:54", t:"<b>composer title-fields層をRattle移植 — typed TitleMetaでJSONなしの8構成oracle一致</b>: placeTitleFields相当をtitle_fields.rtへ移植し、内部を0.1図面単位u32・scene境界をFx4へ統一。S20/G20/N20fmt/S30/N30fmt/S50/S60/S80でwide/narrow混在メタのx/y/h/align/valign/layerがRust composer oracleと一致(done 8/8)。cargo rattle prove exit0(21steps/262.7s・Rust dialect no-UB)・ezdxf audit全0/cp932・S20レンダリング目視。20×20レビューでG小数anchor誤変換・silent zero fallback・ASCII-only oracle・stale binary/log証跡を修正しdocs/review_r3_title_fields_20270101.mdに記録。troubles id210/211登録。composer本体/sheet2/静的枠統合は未完"},
     {d:"2027-01-01 18:54", t:"<b>planビュー移植が30構成matrixで緑化 — semantic属性まで厳格検証済み</b>: S/T/N/G・drain none/left/right/both・分割/非分割30構成でRattle planとRust scaffold oracleのcountsが全一致。>0.1mm・型・TEXT・layer・align/rot/valign・color mismatchは全構成0。cargo rattle prove exit0(21steps/239.4s)。G2600実納品はdrain=rightで同領域視覚突合し、角ドレン45/200寸法/端部フタ/寸法値を確認。勾配矢印欠損はcomposer/annotations側欠陥として分離・progress登録。レビューdocs/review_r3-3-plan-matrix_20270101.md収束・troubles id209登録(commit a85f2de)。r3-3残りはcomposer本体"},
