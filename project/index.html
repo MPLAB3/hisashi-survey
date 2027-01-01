@@ -445,12 +445,12 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 14:33",
-  lastCycle: "2027-01-01 14:33",
+  updated: "2027-01-01 14:39",
+  lastCycle: "2027-01-01 14:39",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
-  live: [{title:"R3 kernel-wire全体証明",step:"cargo rattle prove(ad2_data/kernel/logic/main)",cur:1,max:4,unit:"crates",remaining:"oracle再突合・20×20レビュー・commit",updated:"2027-01-01 14:33"}],
+  live: [],
 
 
   phases: [
@@ -543,12 +543,12 @@ const DATA = {
 {cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"完了(1/1): dims/placeをtyped Fx4 Rattleへ移植。smokeは19 entitiesでLINE/TEXT/ARC/CIRCLE/ELLIPSE全種・scaled/static/abs配置・二重丸め境界・blank label・dim_cutsを凍結oracleで検査。cargo rattle check/run緑・AutoCAD実機PASS・20×20レビューdocs/review_r3_port_leaf_first_20270101.md収束・CI spec-guard fc42f7f success。formal contracts/panic freedomはr3-2/r3-3で継続"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 10:23・commit 131466b): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesの切断面を実装。7,134 entities(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)を生成し、validate 115,029 rows・cargo rattle prove rc=0(64.7s/Rust dialect no-UB)・構造checker(HANDSEED/handle連番/CRLF/bare LF 0)・writer selftest(multiline/半角カナescape)を全緑化。typed dataのtransport escapeを意味Unicodeへ正規化し、出力sha256 9ed3e56f…b41507はnormalize前後で不変。TEXT 71/71・幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームPNGを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。残は製品生成ロジック(place/dims/views)・serde_json budget 0・proofの意味契約/panic freedom。cp932は現行corpus 412 codepointsでencoding_rs divergence 0だが全Unicode一致はr3-4で確定。"},
+      note:"進行(1/1 2027-01-01 14:39): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesの切断面に加え、ad2_kernelをcargo package化してbolt/split/panel/sheet kernelをad2_logicからpath dependency利用可能にした。cargo proveでkernel契約証明を再現(全program 21steps/165.6s・Rust dialect no-UB)。spec_guardのnested specs/proofs未監視も修正済み(troubles id201)。残は製品生成ロジック(place/dims/views)・serde_json budget 0・proofの意味契約/panic freedom。cp932はr3-4で確定。"},
 {cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
 {cat:"R3", title:"R3-3 place/dims/views移植(本丸) — 衝突回避・配置スキャン・寸法体系", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 13:55・commit 0074804): raildimビュー初移植+実納品断面修復。typedボルトスタンプ/レール5線/本体パネル帯/実測strip bottom/全角＜Ｌn＞・実納品（@199.7×n）注記を実装。3縮尺oracle・accore 4/4・WSL prove(16steps,104.7s)緑・20×20レビューdocs/review_r3_raildim_view.md収束。plan/front/annotations/composer本体は未移植。マージン寸法の外側エスケープ/alignmentは実納品手配置との意図差として後続寸法体系で統一処理"},
+      note:"進行(1/1 2027-01-01 14:39): raildimビューはkernel-computed bolt/split layoutへ接続済み。hard-coded joints/segmentsを排除し、l12500/l18000/l29500の出力hash/bytesは従来oracleと一致。数値L入力はN50+のみ(9000<L<=60000)へ制限しN30空図バグを修正。accore 4/4・ezdxf audit 4/4・cargo rattle prove緑(21steps,165.6s)。ただしproveはRust dialect no-UBであり、raildim/dims/place等42関数はno-contract — 意味契約はr3-3残務。plan/front/annotations/composer本体は未移植。w29500分割配分は父親回答待ちQ1。20×20レビューdocs/review_r3_kernel_wire.md収束"},
 {cat:"R3", title:"R3-5 Rattle製exe統合 — awning-gen相当CLIのRattle実装・Windows exe化・シェルのexe差替え", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"UI", title:"B3 タイトル欄入力+ファイル名生成(工事名/物件名/図番/【番号】形式)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25", note:"完了: デモUIに入力欄・メタ転記は全フィールド実測位置で検証ALL OK"},
     {cat:"UI", title:"B4 Tauriデスクトップアプリ(Rustシェル+JS生成エンジン)", status:"done", phase:"B", created:"2026-12-24", done:"2026-12-25",
@@ -750,6 +750,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 14:39", t:"<b>raildimが証明済みkernel計算へ接続 — hard-coded分割データを排除し3縮尺oracle一致</b>: ad2_kernelをcargo package化し、bolt_layout/split_layout/panel/sheet関数をad2_logicからpath dependencyで利用。raildim harnessはhard-coded joints/segmentsを捨てkernel出力をFx4へ変換して描く。L=12500/18000/29500で出力sha256/bytesが従来oracleと一致し、AutoCAD実機4/4・ezdxf audit 4/4・cargo rattle prove(21 steps,165.6s)緑。数値LのN30空図バグは入力domain拒否で修正。証明はRust dialect no-UBで、view関数42件の意味契約は未完 — r3-3はplan/front/annotations/composerへ継続"},
     {d:"2027-01-01 13:55", t:"<b>raildimビューがRattleで実納品断面精度へ到達 — 初のviews本体移植を3縮尺・実機・証明で検証</b>: 吊元レール寸法図に実物レール断面(0/10.4/45.4/49.4/72.9mmの5線)・typedボルト詳細・DEFPOINTS中心十字・本体パネル帯・端部フタ矩形を実装。＜Ｌn＞を全角数字・ピッチ注記を実納品の（@199.7×n）へ修正。L=12500/18000/29500で凍結oracle合格・AutoCAD実機4/4 PASS・WSL cargo rattle prove(16 steps,104.7s)緑。20×20レビュー収束(commit 0074804)。r3-3はplan/front/annotations/composerが残るため進行中"},
     {d:"2027-01-01 12:46", t:"<b>r3-3へ着手 — views用の文字幅・衝突leafをFx4整数Rattleへ前倒し移植</b>: plan.rs txt_w/utf16_len相当のtext_metricsとannotations.rs box_clear相当のcollisionを追加。MC揃え半幅の接触(114.3000mm)は非衝突・0.0001mm内側(114.2999mm)は衝突という境界を丸めなし整数で固定し、utf16 surrogate pairも実測。smoke oracleは21 entitiesで合格・cargo rattle check/run緑・AutoCAD実機PASS(commits 1a8d5e4/a6544f6)。views本体とcomposerは未移植"},
     {d:"2027-01-01 12:38", t:"<b>r3-port-leaf-first完了 — dims/placeのtyped Fx4 Rattle移植が実機・oracle・20×20レビューで収束</b>: ad2_logicのdims.rt/place.rtがLINE/TEXT/ARC/CIRCLE/ELLIPSE全種とscaled/static/abs配置を生成。二重丸め境界(85.99945→85.9995)・blank label・dim_cuts断絶を凍結oracleへ追加し19 entitiesで合格。cargo rattle check/run緑・AC1015/ANSI_932・AutoCAD実機PASS。レビューで発見したaccore検査器のZOOM E偽陽性は明示REGEN追加で根治しtroubles id200へ登録。CI spec-guard fc42f7f success。残るformal contracts/panic freedomはr3-2/r3-3の責務として明示"},
