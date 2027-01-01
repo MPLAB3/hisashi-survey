@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 17:33",
-  lastCycle: "2027-01-01 17:33",
+  updated: "2027-01-01 17:38",
+  lastCycle: "2027-01-01 17:38",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -750,7 +750,7 @@ const DATA = {
   ],
 
   events: [
-    {d:"2027-01-01 17:33", t:"<b>plan排水図もRattleで端到端一致 — S材3代表系統がoracle一致</b>: 排水時先端材寸法行をFx4整数Rattleへ移植。L2300/D1000/rightで7447 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致。これで単純L2300=7406・分割L6500=7986・排水L2300=7447の3系統がPASS。ezdxf errors=0・render目視済み(commit a446823)。drain込みprove再実行中"},
+    {d:"2027-01-01 17:33", t:"<b>plan排水図もRattleで端到端一致 — S材3代表系統がoracle一致</b>: 排水時先端材寸法行をFx4整数Rattleへ移植。L2300/D1000/rightで7447 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致。これで単純L2300=7406・分割L6500=7986・排水L2300=7447の3系統がPASS。ezdxf errors=0・render目視済み(commit a446823)。drain込みprove exit0(21steps/194.8s)"},
     {d:"2027-01-01 17:27", t:"<b>plan分割S材図もRattleで端到端一致 — L6500の7986 entitiesがoracle一致</b>: 分割時の下行寸法チェーン(スパン行+全長行)をFx4整数Rattleへ移植。L6500/D700/S/排水なしで7986 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致(±0.05mm内、0.1mm tieは既知f64 artifact)。ezdxf audit errors=0・render目視済み(commit c704af8)。prove再実行中"},
     {d:"2027-01-01 17:17", t:"<b>planビュー単純N20図がRattleで端到端一致 — views最大質量の移植へ突破</b>: draw_plan_viewの外枠/端部フタstamp/パネル区切り/ジョイント金具/排水コールアウト/パネル番号/外壁ハッチ/下端寸法チェーン/縦D寸法/単純注記をFx4整数Rattleへ移植。L2300/D700/S/排水なしで7406 entitiesがRust scaffold oracleと件数・種別・TEXT長・座標一致(±0.05mm内、0.1mm tieは既知f64 artifact)。ezdxf audit errors=0・render目視済み(commit bdc6f49)。残りは分割時下行・N/G/T分岐・排水時先端寸法行・composer"},
     {d:"2027-01-01 16:37", t:"<b>annotationsビューがRattle移植・検証完走 — 注釈群もtyped Fx4整数経路へ</b>: ラベル列・中心C/Lマーク・外観ボックス・端部フタ引出線・水勾配シェブロン・N50+焼込み構造追随を移植。N20/N30の6ケースとdrain-rightはRust scaffold oracleと件数/種別/TEXT列/座標が完全一致(max 0.0mm)、N50/N60/N80は注釈tail一致で差分はraildim実測strip bottom補正のみ。proved binaryで9ケース凍結oracle化し9/9 PASS・ezdxf audit 12/12・AutoCAD実機6/6・cargo rattle prove exit0(21 steps,206.9s)。w6500/w12500実納品と同領域レンダリングで目視突合済み。20×20レビュー収束(docs/review_r3_annotations_port_20270101.md)。証明はno-UBで意味契約は残務。r3-3残りはplan/composer"},
