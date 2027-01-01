@@ -449,8 +449,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 22:25",
-  lastCycle: "2027-01-01 22:25",
+  updated: "2027-01-01 23:02",
+  lastCycle: "2027-01-01 23:02",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -756,6 +756,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 23:02", t:"<b>バトン準備計測 — T排水tip-detail修復の受入oracleが523/523 exact PASSに到達</b>: 現役セッションの最新ワークツリー実測で `run_actual_oracle_static.py` の正式target T3500右排水tip-detailが ref_region=523/gen_region=523・exact=523・missing=0・extra=0・geom_color_mismatch=0。直近コミットは cd9612f (Improve T drain tip-zone fidelity from delivered layout)、Rattle移植ソース実測133,762行(ad2_logic+ad2_data)。troubles蓄積は217件/行動ルール15件で変化なし。まだ現役のレビュー・コミット締めが残るため、これは完了宣言ではなくバトンタッチ用の実測中間値"},
     {d:"2027-01-01 22:25", t:"<b>実納品オラクル正式化 — 実納品DXFが製品正しさの正規判定系になった</b>: compare_actual_dxf.pyがentity種別・座標・effective color・layer・TEXT内容/render positionをordering非依存で比較。unit14/14・実納品T3500 self/resave positive 527/527 exact・0.31unit mutation検出。正式target T3500右排水tip-detailは既知欠陥id216を正しく検出してMISMATCH(exact3・true_missing509/true_extra453) — この赤が次のdrain修復の受入信号。f2601084は特別オーダで除外、T1600はregion未較正。20×20レビューdocs/review_r3_actual_oracle_20270101.md収束・troubles id217登録"},
     {d:"2027-01-01 21:50", t:"<b>T材N20条件付きstaticをRattle移植 — 10/10転記oracle一致だがdrain実納品忠実度は不合格</b>: S regression5+T none/right/left/both5でRust composer先頭prefixとentity順strict一致(T none 7509・drain 7350)。cargo rattle prove exit0(21steps/313.6s)・mutation testで0.01差検出。T noneは実納品T1200と視覚整合。ただしdrain詳細は実納品T3500 DRと枠構造/縦配置が一致せず、Rust parity緑=製品正でないことを実証(troubles id216)。defect-t-drain-tipdetail-fidelityを起票し、次は実納品オラクル正式化へ進む。20×20レビューdocs/review_r3_static_cond_t_n20_20270101.md収束"},
     {d:"2027-01-01 21:05", t:"<b>composer static sheet基盤をRattle移植 — S材N20の5構成でRust composer先頭7122 entityとstrict一致</b>: select_layout/座標定数/panel label端部型追随/order-stable exact dedup/rowLabelZonesをstatic_sheet.rtへtyped Fx4移植。L900/2300/2400/2600/3700でentity順strict一致、dedup=12(非隣接重複含む)・row_zones=18。cargo rattle prove exit0(21steps/245.6s・Rust dialect no-UB)・CI spec-guard success。mutation testで0.01差を検出しoracleが空転しないことを確認。実納品w2300のstatic領域も目視突合。20×20レビューdocs/review_r3_static_sheet_base_20270101.md収束。現sliceはS材N20無条件基盤で、色セル/G/T/N置換/wall stamp/global dedup/full composer orchestrationは未完"},
