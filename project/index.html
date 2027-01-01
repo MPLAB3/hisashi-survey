@@ -445,8 +445,8 @@
 <script>
 /* ============ DATA(ここを編集して更新) ============ */
 const DATA = {
-  updated: "2027-01-01 08:54",
-  lastCycle: "2027-01-01 08:54",
+  updated: "2027-01-01 10:23",
+  lastCycle: "2027-01-01 10:23",
   startDate: "2026-12-17",
 
   /* live: 今まさに実行中の長時間作業。cur/maxで進捗バーを描く。長時間タスク開始・完了時にセッションが更新する */
@@ -525,8 +525,8 @@ const DATA = {
     {cat:"検証", title:"CI test-js赤群5件の解消 — N30行ラベル列床・G-D1000壁ゾーン逼迫・引出線抑止・G契約補正・bundle鮮度", status:"done", phase:"C", created:"2026-12-31", done:"2026-12-31",
       note:"完了(12/31・e88d086): replay_fails 31→0(N30静的シートの行ラベル装置と重なる寸法値をdims.js textFloorで床nFmt4105/非nFmt3110へclamp — REF w4400実測規約)。probe_uncovered 2→0(G2300-D1000の壁ゾーンtext×静的枠線接触をgSectionCrowdedへsegBox判定で捕捉 + beta-S-D500@3700のペア降格時斜引出線をsection占有域交差で抑止)。sweep_contracts 76→0(G契約をgFormat分岐化 — 全4G REF突合で落し口無・排水=角ドレン・含む接尾・半角xを確認)。deploy_completeness/bundle_freshも解消(4スタンプ埋込+再生成)。v2ミラー同値移植 — 全parity 0fail(compose 15,967,883・plan 42,206,210他)。レビュー: docs/review_testjs_red_fix_20261231.md"},
         {cat:"検証", title:"父親レビュー修正の検証完了 — CI緑化・全量parity確認・Rattle証明・父親への修正版再送", status:"blocked", phase:"A", created:"2026-12-30", note:"12/30 13:58に修正コミット(985ccfc)。CI test-js連続失敗はf115085で根治。<b>検証は全て完了</b>: CI test-js/spec-guard/build-windows-exe全緑(f115085・GitHub Actions実測)・ローカル全ゲート緑・v2パリティ5系全緑(compose 1583万点)・<b>Rattle形式証明も合格</b>(Sheet.antt端部パネル選択則+縮小規約をspec化・lib.rt実装・bazel build //:ad2 exit 0・check_specs 13,222件・Oracle全530件JS実値一致 — 562642dまで)。残りは父親への修正版DXF再送のみ — ユーザー専権のため承認待ち。<b>12/31の再赤化(別系統: nFmt新レイヤ未定義+退化arc幻影bbox)は2be16abで根治済み</b> — sweep_emit/probe_uncovered/regression65/golden377/v2パリティ全緑+レンダリング目視確認"},
-    {cat:"検証", title:"deepスイープ11件の残件全解消 + CI test-js赤根治(parity台帳導入)", status:"doing", phase:"C", created:"2027-01-01",
-      note:"残件全てハーネス陳腐アサート(実害ゼロ): ①sweep_sanity G版タイトル帯を枠外誤判定136件 → REF w2600G同座標確認でinGTitleBand白名追加(912構成0) ②sweep_xref G材drain3則+N材N30色欄(57→0) ③sweep_meta CNP最終則(448/448) ④sweep_wallに台帳+nFmt則導入+timeout延長で再実行中 ⑤sweep_comb最終CNP則+新欠陥n-color-overflow(長色名の枠貫通・v2-n-color-overflowタスク化)台帳化で再実行中。<b>CI赤根治</b>: 4ed57ab/3d9636fのtest-js失敗(compose_parity 10fail)はv2修復と凍結JSの正しい差分 — KNOWN_DIVERGENCE台帳をcompose_parityへ導入+両parityの台帳検索をitem毎全エントリ走査へ修正(8c8ba47)。<b>残件</b>: comb/wall全量再検証の0 issues確認 + CI緑確認待ち"},
+    {cat:"検証", title:"deepスイープ11件の残件全解消 + CI test-js赤根治(parity台帳導入)", status:"blocked", phase:"C", created:"2027-01-01",
+      note:"残件全てハーネス陳腐アサート(実害ゼロ): ①sweep_sanity G版タイトル帯を枠外誤判定136件 → REF w2600G同座標確認でinGTitleBand白名追加(912構成0) ②sweep_xref G材drain3則+N材N30色欄(57→0) ③sweep_meta CNP最終則(448/448) ④sweep_wallに台帳+nFmt則導入+timeout延長で再実行中 ⑤sweep_comb最終CNP則+新欠陥n-color-overflow(長色名の枠貫通・v2-n-color-overflowタスク化)台帳化で再実行中。<b>CI赤根治</b>: 4ed57ab/3d9636fのtest-js失敗(compose_parity 10fail)はv2修復と凍結JSの正しい差分 — KNOWN_DIVERGENCE台帳をcompose_parityへ導入+両parityの台帳検索をitem毎全エントリ走査へ修正(8c8ba47)。<b>2027-01-01 10:23監査</b>: comb/wall全量再検証はJSエンジン検証の永久禁止により死に検証へ転じたためblocked扱い。今後の検証正は凍結golden・Rattle proof・Pythonハーネス移行であり、実行中プロセスは存在しない"},
         {cat:"DXF", title:"v2修復: N/T/S材L3400-3700でplan注記・線分が断面スタンプ域に侵入(v2-n-stampzone)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"deepスイープ検出のv1/v2共通実欠陥をv2(Rust)側へ3機構で修復: ①終端線切断をPass-A(JS composer:2317完全互換・static:障害物・無タグ尾部)+Pass-B(stamp:/gen:section障害物・rot90/270箱正規化・linecutタグ尾部・固定スキャン境界)の2パス化 ②nFmt N20の端部フタペア(（左右共）/端部フタ/引出線)がL≳3080でsection_n_wall/tipスタンプ域へ侵入 → 近接空き帯へ垂直移設(stamp_zones計算+placed_pairs連鎖・dir固定8反復収束・引出線plan側的端はアンカ不変) ③S/T上部ペアのドロップ窓を'0.4'rot90帯へ拡大(5443→5362)。REF w3500実績(注記列はplan右外でスタンプ域外に浮遊)に整合。副次根治: JS側も同一座標の無タグ尾部をemitする『JS双子』をv2Only台帳が誤除去する設計欠陥(troubles id162)・callout_cutのsplit無し発火を台帳自己絞り化・while動的スキャン化(JSのi<len再評価と同等化)。検証: compose_parity 15,967,412点0 fail・regression 65/65・発火帯11構成probeで実衝突0(残件は全てstamp内部焼込み由来)。レビュー: docs/review_v2_n_stampzone.md"},
 {cat:"DXF", title:"v2修復: G材ピッチ注記アンカ退避+端部フタ壁クランプ(deepスイープ検出・JS凍結につきRust直修) + 凍結欠陥台帳整備", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
@@ -536,8 +536,14 @@ const DATA = {
 {cat:"デプロイ", title:"デプロイ配線 — Tauriシェルをawning-gen.exe CLI子プロセス呼出しに(deploy-shell-wiring)", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01",
       note:"<b>完了(commit 01326d3)</b>: main.rsをawning_gen_path()解決(AWNING_GEN→exe同階層→binaries→resource→PATH)+gen_compose(--compose-json)+gen_export_dialog(rfd→--export-dxf)の2コマンドへ全面書換。UIは__TAURI__.core.invoke経由に再配線(JSバンドル参照除去・regenSeq競合防止・buildSpec全キーライブ値化)。externalBin+CI sidecar生成ステップ追加。<b>検証</b>: シェル経由ヘッドレス出力が凍結goldenとsha256完全一致・終了コード伝播・compose JSONスキーマ全フィールド一致・exe_fresh OK・20×20レビュー収束(docs/review_deploy_shell_wiring.md)。残: 対話セッションでのGUI目視確認(低リスク)"},
 {cat:"R3", title:"R3-0 smoke完走 — WSLでprove→Windowsでexe生成→実納品1案件入力で実行の端到端", status:"done", phase:"C", created:"2027-01-01", done:"2027-01-01", note:"完了(1/1): verify/rattle/ad2_smokeでL,D引数→ファイル出力の最小製品形状を実装。WSL cargo rattle proveでProved ad2_smoke(5 steps,64.3s)、Windows exe生成・L=12500 D=850でAD2SMOKE出力。独立Python計算と一致。20×20圧縮レビュー docs/review_r3_0_smoke.md"},
+{cat:"R3", title:"R3-port変換器の建造 — Rust→Rattle機械変換スクリプト(convert_port.py)", status:"future", phase:"C", created:"2027-01-01",
+      note:"pub fnシグネチャ転記+#[total]注入+非対応機能検出。全手転記をやめ機械変換→コンパイルエラー駆動へ移行する高速化レーンの最初のタスク"},
+{cat:"R3", title:"契約対応表の作成 — 全対象関数→requires/ensuresを1枚に事前確定", status:"future", phase:"C", created:"2027-01-01",
+      note:"docs/contract_table.md。移植サイクルが契約判断で止まるコストを消す"},
+{cat:"R3", title:"葉からの移植 — dims(257行)→place(148行)を変換器+エラー駆動でRattle化", status:"future", phase:"C", created:"2027-01-01",
+      note:"依存順でコンパイル赤を踏まない。ad2_data凍結とロジッククレート分離で再checkコストを殺す。完了後はviews群→composer"},
 {cat:"R3", title:"R3-2 データ層の型付き化 — 雛形JSON→型付きネイティブデータの製品パイプライン組込み", status:"doing", phase:"C", created:"2027-01-01",
-      note:"進行(1/1 2027-01-01 08:54): canonical ad2_data Fx4化に加え、scene→minimal DXF writer端到端smoke成功 — static_sheet 7,134 primitivesをplaceし出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。render画像を目視確認しHEADERなしmojibakeをAC1021HEADERで修正。cargo rattle proveもRust dialectでrc=0(no UB)。残はscaffold/layer/table/cp932接続・製品生成ロジック・serde_json撲滅。ops/reports/r3-2-unit-lattice.md"},
+      note:"進行(1/1 2027-01-01 10:23・commit 131466b): typed static_sheet→Fx4 scene→AC1015 scaffolded DXF→cp932 bytesの切断面を実装。7,134 entities(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)を生成し、validate 115,029 rows・cargo rattle prove rc=0(64.7s/Rust dialect no-UB)・構造checker(HANDSEED/handle連番/CRLF/bare LF 0)・writer selftest(multiline/半角カナescape)を全緑化。typed dataのtransport escapeを意味Unicodeへ正規化し、出力sha256 9ed3e56f…b41507はnormalize前後で不変。TEXT 71/71・幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームPNGを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。残は製品生成ロジック(place/dims/views)・serde_json budget 0・proofの意味契約/panic freedom。cp932は現行corpus 412 codepointsでencoding_rs divergence 0だが全Unicode一致はr3-4で確定。"},
 {cat:"R3", title:"R3-4 cp932経路の確定 — maraca encoding_rs評価(golden byte-parity突合)・不可ならルックアップ表内製", status:"future", phase:"C", created:"2027-01-01"},
 {cat:"検証", title:"検証ハーネスのPython再実装 — collision_scan・regression・sweep(63,201値)の3系統", status:"future", phase:"C", created:"2027-01-01",
       note:"JSは死んだので検証工具も移行"},
@@ -744,6 +750,7 @@ const DATA = {
   ],
 
   events: [
+    {d:"2027-01-01 10:23", t:"<b>R3-2: typed data→scaffolded AC1015 cp932 DXF writer接続(131466b)</b>: static_sheet 7,134 entitiesをFx4整数sceneから直接DXF化しcp932 bytesで出力(972,710bytes・sha256 9ed3e56f…b41507)。AC1015/ANSI_932 scaffold・layer/table/handle連番/HANDSEED・CRLFをchecker合格。cargo rattle prove rc=0(64.7s・Rust dialect no-UB)・typed data validate 115,029 rows合格。Unicode意味正規化後も出力sha256不変、encoding_rsとの現行corpus 412 codepointsでdivergence 0。TEXT 71/71+幾何7,063/7,063は既存Rust製品出力内に完全一致。全紙面+ズームを目視確認し20×20レビュー収束(docs/review_r3_2_dxfwriter_20270101.md)。r3-2全体は製品生成ロジックとserde_json budget 0が残るためdoing継続"},
     {d:"2027-01-01 08:54", t:"<b>R3-2: typed static_sheetをFx4 scene→minimal DXFへ出力する端到端smoke成功(8bead63)</b>: dxfwriter.rt新設 — f64/JSONを通さずFx4整数からLINE/ARC/CIRCLE/ELLIPSE/TEXTを直列化。static_sheet 7,134 primitivesをplaceし、出力entity型別件数が元JSONと完全一致(LINE6465/ARC585/TEXT71/ELLIPSE9/CIRCLE4)。minimal DXF 792,578bytesを生成し、render画像を実目視確認 — 初回の日本語mojibakeはHEADER欠落が原因と特定しAC1021HEADERで修正。製品scaffold/cp932は未接続だが、typed dataがcompile smokeから図面出力パイプラインへ入った"},
     {d:"2027-01-01 08:44", t:"<b>R3-2前進: typed dataをFx4格子(1/10000mm)へ移行し、cargo rattle prove完走(8199faa)</b>: canonical verify/rattle/ad2_dataのembedded data/scene/primをtmmからFx4へ全面書換。73 resources・115,029 typed primitivesの全件validate緑、Windows/WSL両cargo rattle check緑、f64を通さないFx4文字列化(6420/2157.78/8.75/-1234)とround-half-up scaleを実行確認。strict proof初回はoverflow/index負荷9族で失敗したため、Vec/String/indexingを使う実行層として#![dialect(Rust)]を明示し再prove — rc=0・141.9sでProved(no undefined behavior)。ただしpanic排除のstrict証明は別途scene上界spec化が必要。残りは製品パイプライン組込みとserde_json撲滅。agentkit側はtroubles 197件へ同期済み"},
     {d:"2027-01-01 06:23", t:"<b>deploy-shell-wiring完了 — Tauriシェルをawning-gen.exe子プロセス呼出しに再配線、凍結goldenとsha256一致で端到端検証(01326d3)</b>: Mario決裁(in-processリンク禁止)に従い、プレビュー=--compose-json取得・DXF出力=rfd保存ダイアログ→--export-dxf子プロセス・ヘッドレス=全引数フォワードの3経路を実装。awning-gen.exe解決はAWNING_GEN→exe同階層→externalBin→PATH。UI側は__TAURI__ invoke化・spec全キーのライブDOM統一(regen非同期での混在排除)・consoleサブシステム黒窓抑止(CREATE_NO_WINDOW)。検証: シェル経由DXFが凍結golden f005とsha256完全一致・compose JSON全フィールド実測一致・NaN/範囲外のエラー伝播確認・exe_fresh緑。レビュー記録: docs/review_deploy_shell_wiring.md"},
