@@ -193,10 +193,13 @@
   .rtbar>div:first-child{border-radius:10px 0 0 10px}
   .rtbar>div:last-child{border-radius:0 10px 10px 0}
   .rtbar>div{height:100%;transition:width .4s}
-  .rtbar .sg-done{background:#3d9e63}
-  .rtbar .sg-doing{background:linear-gradient(90deg,#2f7fd6,#4fa3ff);animation:livepulse 1.6s ease-in-out infinite}
-  .rtbar .sg-blocked{background:#e08a3c}
-  .rtbar .sg-pending{background:#c6d0dc}
+  .rtbar .sgfill{height:100%}
+  .rtbar>div:first-child .sgfill{border-radius:10px 0 0 10px}
+  .rtbar>div:last-child .sgfill{border-radius:0 10px 10px 0}
+  .rtbar .sgfill.sg-done{background:#3d9e63}
+  .rtbar .sgfill.sg-doing{background:linear-gradient(90deg,#2f7fd6,#4fa3ff);animation:livepulse 1.6s ease-in-out infinite}
+  .rtbar .sgfill.sg-blocked{background:#e08a3c}
+  .rtbar .sgfill.sg-pending{background:#c6d0dc}
   .rtlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#5b6b7f;margin-bottom:8px}
   .rtlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
   .rtcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:10px 0}
@@ -1621,7 +1624,8 @@ $("#specs").innerHTML = "<table>" + DATA.specs.map(([k,v])=>
     if(!count)return"";
     var w=(100*count/tot).toFixed(1);
     var list=items.map(function(t){return"・"+esc(t.plain)}).join("<br>")||"(なし)";
-    return"<div class=\"rttip "+cls+"\" style=\"width:"+w+"%\">"+
+    return"<div class=\"rttip\" style=\"width:"+w+"%\">"+
+      "<div class=\"sgfill "+cls+"\"></div>"+
       "<div class=tipbody><b>"+label+"("+count+"件)</b><br>"+list+"</div></div>";
   }
   var doingT=RATTLE.all.filter(function(t){return t.status==="doing"});
